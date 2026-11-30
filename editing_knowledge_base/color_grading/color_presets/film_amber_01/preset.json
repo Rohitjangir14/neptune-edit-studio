@@ -1,0 +1,83 @@
+{
+  "preset_id": "film_amber_01",
+  "display_name": "Film Amber 01",
+  "category": "film",
+  "family": "film",
+  "strength_class": "MEDIUM",
+  "lut_file": "look.cube",
+  "description": "Print-like toe, warm paper highlights and quiet cyan shadows.",
+  "moods": [
+    "cinematic",
+    "nostalgic",
+    "warm"
+  ],
+  "genres": [
+    "film",
+    "documentary",
+    "travel"
+  ],
+  "subjects": [
+    "person",
+    "outdoor"
+  ],
+  "best_for": [
+    "NEEDS_MEDIUM_GRADE",
+    "NEEDS_STRONG_GRADE",
+    "FLAT",
+    "VERY_FLAT"
+  ],
+  "avoid_when": [
+    "OVEREXPOSED"
+  ],
+  "preferred_subjects": [
+    "person",
+    "outdoor"
+  ],
+  "character": {
+    "contrast": "balanced",
+    "saturation": "balanced",
+    "warmth": "warm",
+    "black_depth": "balanced"
+  },
+  "min_intensity": 0.0,
+  "default_intensity": 1.0,
+  "max_intensity": 1.0,
+  "skin_safe": true,
+  "highlight_aggression": "low",
+  "red_aggression": "low",
+  "version": "3.0.0",
+  "enabled": true,
+  "license_source": "Neptune Edit Studio original asset; CC0-1.0",
+  "license_verified": true,
+  "reference_asset": false,
+  "library_role": "production_curated",
+  "stylization": "moderate",
+  "search_intensities": [
+    0.8,
+    0.9,
+    1.0
+  ],
+  "replace_or_supplement_with_licensed": false,
+  "input_primaries": "bt709",
+  "input_transfer": "bt709",
+  "temperature_character": "warm",
+  "contrast_character": "balanced",
+  "saturation_character": "balanced",
+  "skin_behavior": "protected by shared compositor",
+  "highlight_behavior": "soft shoulder",
+  "shadow_behavior": "textured",
+  "red_behavior": "controlled",
+  "green_behavior": "controlled",
+  "preferred_source_conditions": [
+    "FLAT",
+    "LOW_SATURATION",
+    "LOW_CONTRAST",
+    "WASHED_BLACKS"
+  ],
+  "autonomous_min_intensity": 0.8,
+  "autonomous_max_intensity": 1.0,
+  "license": "CC0-1.0",
+  "source": "Neptune Edit Studio",
+  "hash": "56a6d834bd2d8586ea8483d9c819cf9297595d3c09fb14926cef94dea6912326",
+  "preview_file": "preview.png"
+}

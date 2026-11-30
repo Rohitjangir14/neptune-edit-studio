@@ -1,0 +1,17 @@
+__pycache__/
+.venv/
+.env
+*.log
+/projects/
+/data/
+/reference_library/
+/uploads/*
+!/uploads/.gitkeep
+/assets/*
+!/assets/.gitkeep
+/background music/*
+!/background music/.gitkeep
+/input_videos/*
+!/input_videos/.gitkeep
+/output_videos/*
+!/output_videos/.gitkeep

@@ -1,0 +1,47 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Neptune quick review</title>
+<style>body{margin:0;background:#0c111a;color:#eef2f8;font:16px system-ui;padding:32px}main{max-width:1000px;margin:auto}nav{display:flex;gap:12px;align-items:center}a{color:#acbfff}button{background:#294cb5;color:white;border:0;border-radius:8px;padding:12px;cursor:pointer}button:disabled{opacity:.5}#stage{height:65vh;background:#06090e;display:grid;place-items:center;border-radius:12px;margin:24px 0}img,video{max-width:100%;max-height:65vh}#status{color:#b6c3d9}details{margin-top:20px}pre{white-space:pre-wrap}</style>
+<main><nav><a href="/">← Studio</a><h1>Quick review</h1></nav><p>Review the current edit while its soundtrack is prepared. Small changes reuse unchanged work.</p>
+<button id="preview">Prepare preview</button> <button id="final">Export at project quality</button> <button id="cancel" disabled>Cancel</button><p id="status">Ready.</p>
+<div id="stage">Your preview will appear here.</div><details id="processingDetails" hidden><summary>Timing and processing details</summary><p data-performance-summary></p><pre data-performance-times></pre><pre id="metrics" hidden></pre></details></main>
+<script src="/static/render-performance.js?v=1"></script>
+<script>
+let job=null,timer=null,revision=null,phase=null,generation=0,starting=false,cancelling=false;const $=id=>document.getElementById(id);
+const terminal=new Set(['completed','failed','cancelled','interrupted','recovery_required']);
+try{job=localStorage.getItem('neptune-quick-review-job')||null;}catch(_){}
+async function json(url,options){const r=await fetch(url,options);const v=await r.json();if(!r.ok)throw Error(v.detail||v.message||'Request failed');return v}
+function controls(){const active=!!job&&!terminal.has(phase);$('preview').disabled=starting||active||phase==='recovery_required';$('final').disabled=starting||active||phase==='recovery_required';$('cancel').disabled=cancelling||!active||phase==='cancel_requested';}
+async function start(final){
+  if(starting||phase==='recovery_required'||job&&!terminal.has(phase))return;
+  starting=true;generation++;clearTimeout(timer);controls();
+  try{
+    const s=await json('/api/project');const state=s.state||s;revision=state.revision;
+    const j=await json('/api/performance/preview',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({expected_revision:revision,max_side:640,final})});
+    if(!j.id)throw Error('No preview job identity was returned. Inspect the request before retrying.');
+    job=j.id;phase=j.phase||'queued';try{localStorage.setItem('neptune-quick-review-job',job);}catch(_){}
+    $('stage').replaceChildren(document.createTextNode('Preparing the current edit…'));delete $('stage').dataset.video;delete $('stage').dataset.first;$('metrics').textContent='';
+    $('status').textContent='Queued · Preparing picture and soundtrack…';poll();
+  }catch(e){$('status').textContent=e.message;}finally{starting=false;controls();}
+}
+async function stop(){
+  if(!job||cancelling||terminal.has(phase))return;
+  const id=job;cancelling=true;controls();
+  try{await json(`/api/performance/jobs/${encodeURIComponent(id)}/cancel`,{method:'POST'});if(id===job){generation++;clearTimeout(timer);poll();}}
+  catch(e){$('status').textContent='Cancellation could not be confirmed: '+e.message;}
+  finally{cancelling=false;controls();}
+}
+async function poll(){
+  if(!job)return;const id=job,token=generation;clearTimeout(timer);
+  try{
+    const j=await json(`/api/performance/jobs/${encodeURIComponent(id)}`);if(id!==job||token!==generation)return;
+    if(j.id!==id)throw Error('Preview status returned a different job identity.');phase=j.phase;
+    window.NeptunePerformance.render($('processingDetails'),j.metrics);const stage=$('stage'),files=j.files||{};
+    if(!j.stale&&files.video&&stage.dataset.video!==id){stage.replaceChildren();const v=document.createElement('video');v.controls=true;v.src=`/api/performance/jobs/${encodeURIComponent(id)}/files/video`;stage.append(v);stage.dataset.video=id;}
+    else if(!j.stale&&files.first&&!stage.querySelector('video')&&stage.dataset.first!==id){stage.replaceChildren();const img=document.createElement('img');img.alt='Current edit preview';img.src=`/api/performance/jobs/${encodeURIComponent(id)}/files/first`;stage.append(img);stage.dataset.first=id;}
+    const label={cancel_requested:'Cancellation requested',recovery_required:'Recovery required'}[phase]||String(phase||'Status unavailable').replaceAll('_',' ');
+    $('status').textContent=`${label}${j.error?' · '+j.error:''}${j.stale?' · Project changed. Prepare the current edit after this worker stops.':''}${typeof j.first_preview_seconds==='number'?' · first picture '+j.first_preview_seconds.toFixed(1)+'s':''}`;
+    controls();if(terminal.has(phase))return;
+  }catch(e){if(id!==job||token!==generation)return;$('status').textContent='Job status unavailable: '+e.message+'. Monitoring the same job.';}
+  if(id===job&&token===generation)timer=setTimeout(poll,600);
+}
+$('preview').onclick=()=>start(false);$('final').onclick=()=>start(true);$('cancel').onclick=stop;controls();if(job)poll();
+</script></html>

@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0.0",
+  "scoring": {
+    "version": "global_scoring_v1",
+    "minimum_automatic_score": 0.58,
+    "soft_limit_override_score": 0.82,
+    "weights": {
+      "confidence": 0.20,
+      "benefit": 0.23,
+      "evidence": 0.10,
+      "story_alignment": 0.16,
+      "pacing_alignment": 0.13,
+      "timing_quality": 0.10,
+      "novelty": 0.08
+    },
+    "penalty_weights": {
+      "uncertainty": 0.10,
+      "weak_evidence": 0.05,
+      "redundancy": 0.09,
+      "nearby_automatic_edits": 0.06,
+      "excessive_density": 0.08,
+      "repetition": 0.05,
+      "over_editing_risk": 0.12
+    },
+    "nearby_window_us": 3000000
+  },
+  "conflicts": {
+    "version": "global_conflicts_v1"
+  },
+  "budgets": {
+    "version": "editing_budgets_v1",
+    "default_profile": "balanced_v1",
+    "profiles": {
+      "balanced_v1": {
+        "global": {"soft_per_minute": 8, "hard_per_minute": 12, "minimum_soft": 2, "minimum_hard": 3},
+        "cuts": {"soft_per_minute": 6, "hard_per_minute": 9, "minimum_soft": 2, "minimum_hard": 3, "minimum_spacing_us": 1000000, "rolling_window_us": 6000000, "max_in_window": 2, "fast_pacing_window_bonus": 1},
+        "camera": {"soft_per_minute": 4, "hard_per_minute": 6, "minimum_soft": 1, "minimum_hard": 2, "minimum_spacing_us": 2500000, "rolling_window_us": 10000000, "max_in_window": 2},
+        "visual": {"soft_per_minute": 4, "hard_per_minute": 6, "minimum_soft": 1, "minimum_hard": 2},
+        "overlay": {"soft_per_minute": 4, "hard_per_minute": 6, "minimum_soft": 1, "minimum_hard": 2},
+        "mask": {"soft_per_minute": 4, "hard_per_minute": 6, "minimum_soft": 1, "minimum_hard": 2},
+        "graphics": {"soft_per_minute": 4, "hard_per_minute": 6, "minimum_soft": 1, "minimum_hard": 2},
+        "broll": {"soft_per_minute": 4, "hard_per_minute": 6, "minimum_soft": 1, "minimum_hard": 2},
+        "captions": {"soft_per_minute": 6, "hard_per_minute": 10, "minimum_soft": 2, "minimum_hard": 3},
+        "audio": {"soft_per_minute": 4, "hard_per_minute": 8, "minimum_soft": 1, "minimum_hard": 2},
+        "sfx": {"soft_per_minute": 4, "hard_per_minute": 6, "minimum_soft": 1, "minimum_hard": 2},
+        "transitions": {"soft_per_minute": 3, "hard_per_minute": 4, "minimum_soft": 1, "minimum_hard": 1}
+      }
+    }
+  },
+  "supported_candidate_capabilities": [
+    "timeline_cut", "audio_ripple", "transform", "broll_overlay",
+    "caption_style", "audio_level", "advanced_composition", "keyframes", "masks", "tracking_binding", "cutout_layer"
+  ],
+  "rule_priorities": {
+    "pacing.remove_dead_air": 700,
+    "pacing.tighten_hesitation": 680,
+    "camera.subtle_hook_punch": 720,
+    "camera.key_statement_emphasis": 790,
+    "camera.static_section_movement": 700,
+    "camera.section_reset": 660
+  }
+}

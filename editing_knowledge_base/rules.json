@@ -1,0 +1,1247 @@
+{
+  "rules": [
+    {
+      "rule_id": "BROLL_CONCRETE_ENTITY_TRIGGER_01",
+      "name": "Contextual B-Roll on Concrete Physical Entities",
+      "category": "b_roll",
+      "provenance": "source_backed_research",
+      "description": "When the speaker explicitly mentions a concrete physical object, place, vehicle, tool, or person, B-roll visualization dramatically increases conceptual retention.",
+      "compatible_styles": ["high_retention_kinetic", "educational_explainer", "storytelling_narrative", "product_showcase", "documentary_deep_dive", "tutorial_step_by_step"],
+      "intensity_support": {
+        "clean": false,
+        "balanced": true,
+        "high_retention": true
+      },
+      "priority": 85,
+      "confidence_base": 0.90,
+      "renderer_status": "supported",
+      "conditions": {
+        "semantic_categories": ["concrete_noun", "physical_entity", "location", "device"],
+        "semantic_keywords": [
+          "phone", "money", "dollar", "car", "house", "computer", "chart", "book",
+          "coffee", "office", "camera", "planet", "venus", "screen", "artistic",
+          "painting", "music", "fashion", "luxury", "beauty", "jewelry", "dance",
+          "designer", "career", "creative", "romantic"
+        ],
+        "static_duration_threshold_sec": 1.2,
+        "position": "any"
+      },
+      "negative_guards": [
+        "suppress_if_emotional_vulnerability_detected",
+        "suppress_if_recent_broll_within_sec < 2.5",
+        "suppress_if_in_final_cta_seconds"
+      ],
+      "action": {
+        "type": "insert_b_roll",
+        "parameters": {
+          "duration_range_sec": [1.5, 2.8],
+          "motion": "ken_burns",
+          "crossfade_sec": 0.25,
+          "source_library": "pixabay"
+        }
+      },
+      "reasoning_template": "Speaker introduced concrete physical entity '{keyword}' after {static_time:.1f}s of static framing; B-roll reinforces visual grounding.",
+      "version": "1.0.0",
+      "last_updated": "2026-09-02"
+    },
+    {
+      "rule_id": "BROLL_METAPHORIC_CONCEPT_02",
+      "name": "Metaphoric & Analogy B-Roll Illustration",
+      "category": "b_roll",
+      "provenance": "observed_pattern",
+      "description": "When a speaker introduces an abstract analogy (e.g., 'running on a treadmill', 'climbing a mountain', 'fire', 'iceberg'), visual metaphor triggers high engagement.",
+      "compatible_styles": ["educational_explainer", "motivational_manifesto", "contrarian_take", "storytelling_narrative"],
+      "intensity_support": {
+        "clean": false,
+        "balanced": true,
+        "high_retention": true
+      },
+      "priority": 78,
+      "confidence_base": 0.82,
+      "renderer_status": "supported",
+      "conditions": {
+        "semantic_categories": ["metaphor", "analogy", "struggle", "breakthrough"],
+        "semantic_keywords": ["mountain", "trap", "cage", "fire", "journey", "bridge", "storm", "rocket", "ocean", "darkness", "light"],
+        "static_duration_threshold_sec": 2.5,
+        "position": "body"
+      },
+      "negative_guards": [
+        "suppress_if_recent_broll_within_sec < 3.0",
+        "suppress_if_clean_intensity_mode"
+      ],
+      "action": {
+        "type": "insert_b_roll",
+        "parameters": {
+          "duration_range_sec": [1.8, 3.2],
+          "motion": "ken_burns",
+          "crossfade_sec": 0.3,
+          "source_library": "pixabay"
+        }
+      },
+      "reasoning_template": "Speaker used metaphorical analogy '{keyword}'; visual illustration prevents conceptual fatigue.",
+      "version": "1.0.0",
+      "last_updated": "2026-09-02"
+    },
+    {
+      "rule_id": "GUARD_EMOTIONAL_FACE_PRESERVATION_03",
+      "name": "Vulnerability & Micro-Expression Protection (Do Not Cover Face)",
+      "category": "negative_guard",
+      "provenance": "source_backed_research",
+      "description": "Micro-expressions, eye contact, and emotional hesitation are the highest drivers of viewer empathy. Never cover these moments with B-roll or oversized text.",
+      "compatible_styles": ["*"],
+      "intensity_support": {
+        "clean": true,
+        "balanced": true,
+        "high_retention": true
+      },
+      "priority": 99,
+      "confidence_base": 0.98,
+      "renderer_status": "supported",
+      "conditions": {
+        "semantic_categories": ["confession", "vulnerability", "intense_conviction", "grief"],
+        "semantic_keywords": ["i felt", "honestly", "broke down", "cried", "admit", "scared", "terrified", "ashamed", "pain", "loss", "truth is"],
+        "position": "any"
+      },
+      "negative_guards": [],
+      "action": {
+        "type": "preserve_original",
+        "parameters": {
+          "suppress_b_roll": true,
+          "suppress_aggressive_zooms": true,
+          "subtitle_position": "low_margin"
+        }
+      },
+      "reasoning_template": "Preserved raw camera shot without B-roll because speaker conveyed personal emotion/vulnerability ('{keyword}'); facial contact takes absolute precedence.",
+      "version": "1.0.0",
+      "last_updated": "2026-09-02"
+    },
+    {
+      "rule_id": "PACING_RUTHLESS_BREATH_TRIM_04",
+      "name": "Ruthless Breath & Dead Air Trimming",
+      "category": "pacing",
+      "provenance": "source_backed_research",
+      "description": "In high-retention formats, dead pauses >0.35s between thoughts cause immediate viewer swipe-away and should be shortened to a natural breath (0.15s).",
+      "compatible_styles": ["high_retention_kinetic", "kinetic_typography", "contrarian_take", "product_showcase", "beat_synced"],
+      "intensity_support": {
+        "clean": false,
+        "balanced": true,
+        "high_retention": true
+      },
+      "priority": 80,
+      "confidence_base": 0.92,
+      "renderer_status": "supported",
+      "conditions": {
+        "pause_duration_range_sec": [0.35, 3.0],
+        "position": "any"
+      },
+      "negative_guards": [
+        "suppress_if_pause_follows_rhetorical_question",
+        "suppress_if_punchline_comedic_timing"
+      ],
+      "action": {
+        "type": "trim_silence",
+        "parameters": {
+          "min_silence_len": 0.35,
+          "keep_silence": 0.15,
+          "noise_db": "-30dB"
+        }
+      },
+      "reasoning_template": "Trimmed {pause_dur:.2f}s dead hesitation gap to 0.15s to sustain rapid kinetic rhythm.",
+      "version": "1.0.0",
+      "last_updated": "2026-09-02"
+    },
+    {
+      "rule_id": "PACING_DRAMATIC_SILENCE_HOLD_05",
+      "name": "The Breath of Impact (Intentional Dramatic Silence Hold)",
+      "category": "pacing",
+      "provenance": "source_backed_research",
+      "description": "When a profound rhetorical question or climax revelation is spoken, deleting the pause makes the speaker sound rushed and destroys gravitas. Preserve 0.6s–1.0s of silence.",
+      "compatible_styles": ["storytelling_narrative", "podcast_interview", "cinematic_luxury", "educational_explainer", "comedy_deadpan"],
+      "intensity_support": {
+        "clean": true,
+        "balanced": true,
+        "high_retention": false
+      },
+      "priority": 95,
+      "confidence_base": 0.94,
+      "renderer_status": "supported",
+      "conditions": {
+        "semantic_categories": ["rhetorical_question", "philosophical_takeaway", "punchline"],
+        "semantic_keywords": ["why", "think about that", "what happens next", "never again", "and then", "nothing", "silence", "the reason is"],
+        "pause_duration_range_sec": [0.4, 2.0],
+        "position": "any"
+      },
+      "negative_guards": [
+        "suppress_if_high_retention_intensity_mode"
+      ],
+      "action": {
+        "type": "hold_silence",
+        "parameters": {
+          "preserved_silence_sec": [0.6, 0.9],
+          "duck_bgm_depth": 0.3
+        }
+      },
+      "reasoning_template": "Held {preserved_silence:.2f}s intentional silence after profound statement '{keyword}' to allow insight to resonate with audience.",
+      "version": "1.0.0",
+      "last_updated": "2026-09-02"
+    },
+    {
+      "rule_id": "REFRAME_JUMPCUT_DISGUISE_06",
+      "name": "Jump-Cut Disguise via Alternating Punch-In",
+      "category": "reframing",
+      "provenance": "observed_pattern",
+      "description": "When a jump cut occurs in a single-camera talking head, switching from 1.0x to 1.10x scale makes the edit feel intentional like an A/B multi-camera setup.",
+      "compatible_styles": ["high_retention_kinetic", "educational_explainer", "contrarian_take", "motivational_manifesto"],
+      "intensity_support": {
+        "clean": false,
+        "balanced": true,
+        "high_retention": true
+      },
+      "priority": 72,
+      "confidence_base": 0.85,
+      "renderer_status": "supported",
+      "conditions": {
+        "acoustic_triggers": ["jump_cut_detected"],
+        "static_duration_threshold_sec": 2.5,
+        "position": "any"
+      },
+      "negative_guards": [
+        "suppress_if_active_broll_covering_cut",
+        "suppress_if_speaker_head_too_close_to_top"
+      ],
+      "action": {
+        "type": "punch_in",
+        "parameters": {
+          "scale_range": [1.08, 1.14],
+          "hold_duration_sec": [3.0, 5.0],
+          "center_focus": "upper_third_face"
+        }
+      },
+      "reasoning_template": "Applied 1.10x punch-in at jump cut ({timestamp:.1f}s) to simulate a dynamic secondary camera angle.",
+      "version": "1.0.0",
+      "last_updated": "2026-09-02"
+    },
+    {
+      "rule_id": "REFRAME_IMPORTANT_STATEMENT_EMPHASIS_07",
+      "name": "Important Statement Punch-In Emphasis",
+      "category": "reframing",
+      "provenance": "source_backed_research",
+      "description": "Pushing in subtly (1.08x) when an emphatic thesis or climax begins signals to the subconscious that critical information is arriving.",
+      "compatible_styles": ["clean_talking_head", "educational_explainer", "storytelling_narrative", "motivational_manifesto"],
+      "intensity_support": {
+        "clean": true,
+        "balanced": true,
+        "high_retention": true
+      },
+      "priority": 70,
+      "confidence_base": 0.86,
+      "renderer_status": "supported",
+      "conditions": {
+        "semantic_categories": ["core_thesis", "emphasis_claim"],
+        "semantic_keywords": ["the most important", "remember this", "here is the secret", "the truth is", "never forget", "this changes everything"],
+        "static_duration_threshold_sec": 3.0,
+        "position": "any"
+      },
+      "negative_guards": [
+        "suppress_if_active_zoom_already_engaged",
+        "suppress_if_broll_active"
+      ],
+      "action": {
+        "type": "punch_in",
+        "parameters": {
+          "scale_range": [1.06, 1.12],
+          "hold_duration_sec": [2.5, 4.5]
+        }
+      },
+      "reasoning_template": "Applied subtle punch-in emphasis because speaker stated high-importance thesis '{keyword}'.",
+      "version": "1.0.0",
+      "last_updated": "2026-09-02"
+    },
+    {
+      "rule_id": "RETENTION_STAGNATION_BREAKER_08",
+      "name": "Visual Stagnation Breaker (The 3.5-Second Rule)",
+      "category": "reframing",
+      "provenance": "source_backed_research",
+      "description": "If framing has remained static for >3.5 seconds with no cuts or B-roll in a high-retention edit, force a subtle visual reset to prevent drop-off.",
+      "compatible_styles": ["high_retention_kinetic", "beat_synced", "contrarian_take"],
+      "intensity_support": {
+        "clean": false,
+        "balanced": false,
+        "high_retention": true
+      },
+      "priority": 60,
+      "confidence_base": 0.80,
+      "renderer_status": "supported",
+      "conditions": {
+        "static_duration_threshold_sec": 3.5,
+        "position": "body"
+      },
+      "negative_guards": [
+        "suppress_if_clean_or_balanced_mode",
+        "suppress_if_broll_covering"
+      ],
+      "action": {
+        "type": "punch_in",
+        "parameters": {
+          "scale_range": [1.06, 1.10],
+          "hold_duration_sec": [2.0, 3.5]
+        }
+      },
+      "reasoning_template": "Triggered subtle reframing after {static_time:.1f}s of static visual monotony in High-Retention mode.",
+      "version": "1.0.0",
+      "last_updated": "2026-09-02"
+    },
+    {
+      "rule_id": "CAPTION_KARAOKE_ACTIVE_BADGE_09",
+      "name": "Word-by-Word Karaoke Badge Highlighting",
+      "category": "caption",
+      "provenance": "source_backed_research",
+      "description": "Soundless mobile viewing accounts for >60% of short-form feeds. Pop-in color badges on spoken words keep visual fixation locked to the screen center.",
+      "compatible_styles": ["high_retention_kinetic", "educational_explainer", "motivational_manifesto", "contrarian_take", "beat_synced"],
+      "intensity_support": {
+        "clean": false,
+        "balanced": true,
+        "high_retention": true
+      },
+      "priority": 90,
+      "confidence_base": 0.95,
+      "renderer_status": "supported",
+      "conditions": {
+        "position": "any"
+      },
+      "negative_guards": [
+        "suppress_if_clean_talking_head_style",
+        "suppress_if_cinematic_luxury_style"
+      ],
+      "action": {
+        "type": "set_karaoke_badge",
+        "parameters": {
+          "active_badge": true,
+          "highlight_color": "#EB0F6E",
+          "max_words_per_phrase": 4
+        }
+      },
+      "reasoning_template": "Enabled real-time karaoke active-word badging for rapid visual tracking.",
+      "version": "1.0.0",
+      "last_updated": "2026-09-02"
+    },
+    {
+      "rule_id": "CAPTION_ITALIC_INNER_THOUGHT_10",
+      "name": "Italic Typography for Inner Thoughts & Quotes",
+      "category": "caption",
+      "provenance": "observed_pattern",
+      "description": "When a speaker quotes someone else or expresses internal monologue ('And I asked myself...'), switching subtitle style to Georgia/Playfair Italic clarifies voice perspective.",
+      "compatible_styles": ["educational_explainer", "storytelling_narrative", "cinematic_luxury", "minimalist_editorial"],
+      "intensity_support": {
+        "clean": true,
+        "balanced": true,
+        "high_retention": true
+      },
+      "priority": 75,
+      "confidence_base": 0.85,
+      "renderer_status": "supported",
+      "conditions": {
+        "semantic_categories": ["quoted_speech", "inner_thought", "questioning"],
+        "semantic_keywords": ["i thought", "he said", "she told me", "wondered", "whispered", "asked myself"],
+        "position": "any"
+      },
+      "negative_guards": [],
+      "action": {
+        "type": "italic_accent",
+        "parameters": {
+          "italic": true,
+          "font_family": "Georgia",
+          "underline": false
+        }
+      },
+      "reasoning_template": "Applied serif italic formatting to distinguish inner monologue quote '{keyword}'.",
+      "version": "1.0.0",
+      "last_updated": "2026-09-02"
+    },
+    {
+      "rule_id": "HEADING_CONTEXT_ANCHOR_11",
+      "name": "Top Anchor Heading Banner for Topic Context",
+      "category": "caption",
+      "provenance": "source_backed_research",
+      "description": "A clean top pill banner explaining the overarching topic/episode gives instant context to scrollers arriving midway through a video.",
+      "compatible_styles": ["educational_explainer", "documentary_deep_dive", "product_showcase", "contrarian_take", "tutorial_step_by_step"],
+      "intensity_support": {
+        "clean": false,
+        "balanced": true,
+        "high_retention": true
+      },
+      "priority": 88,
+      "confidence_base": 0.91,
+      "renderer_status": "supported",
+      "conditions": {
+        "position": "any"
+      },
+      "negative_guards": [
+        "suppress_if_storytelling_style",
+        "suppress_if_comedy_deadpan_style"
+      ],
+      "action": {
+        "type": "enable_heading_banner",
+        "parameters": {
+          "top_offset": 120,
+          "pill_h": 100,
+          "title_color": "#B40028",
+          "pill_bg": "#FFDCE6EB"
+        }
+      },
+      "reasoning_template": "Enabled persistent context banner to ground viewer in '{topic}' during feed scrolling.",
+      "version": "1.0.0",
+      "last_updated": "2026-09-02"
+    },
+    {
+      "rule_id": "AUDIO_DYNAMIC_BGM_DUCKING_12",
+      "name": "Intelligent Speech Density Audio Ducking",
+      "category": "audio",
+      "provenance": "source_backed_research",
+      "description": "Background music should duck by 45–60% during complex speech to maximize vocal clarity, swelling slightly during pauses.",
+      "compatible_styles": ["*"],
+      "intensity_support": {
+        "clean": true,
+        "balanced": true,
+        "high_retention": true
+      },
+      "priority": 92,
+      "confidence_base": 0.94,
+      "renderer_status": "supported",
+      "conditions": {
+        "position": "any"
+      },
+      "negative_guards": [],
+      "action": {
+        "type": "duck_audio",
+        "parameters": {
+          "voice_volume": 1.0,
+          "bgm_volume_speaking": 0.25,
+          "bgm_volume_pause": 0.45,
+          "fade_duration_sec": 0.35
+        }
+      },
+      "reasoning_template": "Dynamically ducked background music to 25% during speech to ensure voice intelligibility.",
+      "version": "1.0.0",
+      "last_updated": "2026-09-02"
+    },
+    {
+      "rule_id": "GUARD_NO_BROLL_OVER_RAPID_GESTURES_13",
+      "name": "Hand Gesture Boundary Preservation",
+      "category": "negative_guard",
+      "provenance": "aura_heuristic",
+      "description": "When speaker is physically demonstrating a size, shape, or action with rapid hand gestures, covering the video with B-roll creates a disorienting audio-visual disconnect.",
+      "compatible_styles": ["*"],
+      "intensity_support": {
+        "clean": true,
+        "balanced": true,
+        "high_retention": true
+      },
+      "priority": 84,
+      "confidence_base": 0.81,
+      "renderer_status": "supported",
+      "conditions": {
+        "semantic_keywords": ["this big", "like this", "over here", "look at this", "watch this", "shape", "size"]
+      },
+      "negative_guards": [],
+      "action": {
+        "type": "preserve_original",
+        "parameters": {
+          "suppress_b_roll": true
+        }
+      },
+      "reasoning_template": "Suppressed B-roll overlay because speaker is demonstrating a physical gesture ('{keyword}').",
+      "version": "1.0.0",
+      "last_updated": "2026-09-02"
+    },
+    {
+      "rule_id": "GUARD_ANTI_CLUTTER_SPACING_14",
+      "name": "Minimum Spacing Between B-Roll Elements",
+      "category": "negative_guard",
+      "provenance": "source_backed_research",
+      "description": "Inserting back-to-back B-roll overlays within <2.0s without returning to the anchor speaker causes viewer disorientation and feels like random stock footage.",
+      "compatible_styles": ["*"],
+      "intensity_support": {
+        "clean": true,
+        "balanced": true,
+        "high_retention": true
+      },
+      "priority": 96,
+      "confidence_base": 0.96,
+      "renderer_status": "supported",
+      "conditions": {
+        "acoustic_triggers": ["recent_overlay_gap_sec < 2.0"]
+      },
+      "negative_guards": [],
+      "action": {
+        "type": "preserve_original",
+        "parameters": {
+          "suppress_b_roll": true
+        }
+      },
+      "reasoning_template": "Rejected overlapping B-roll candidate to prevent visual clutter and maintain anchor connection.",
+      "version": "1.0.0",
+      "last_updated": "2026-09-02"
+    },
+    {
+      "rule_id": "SPEEDRAMP_TRANSITION_ACCEL_15",
+      "name": "Action Speed-Ramp Transition",
+      "category": "reframing",
+      "provenance": "observed_pattern",
+      "description": "Accelerating playback (2.5x) through physical setups or tool adjustments before snapping back to real-time speech keeps energy high.",
+      "compatible_styles": ["*"],
+      "intensity_support": {
+        "clean": false,
+        "balanced": true,
+        "high_retention": true
+      },
+      "priority": 85,
+      "confidence_base": 0.92,
+      "renderer_status": "supported",
+      "conditions": {
+        "semantic_keywords": ["now i set up", "plug it in", "fast forward", "in a second", "twisties", "speed", "curves", "ride", "mountain"]
+      },
+      "negative_guards": [],
+      "action": {
+        "type": "speed_ramp",
+        "parameters": {
+          "speed_multiplier": 1.67,
+          "pts_filter": "0.6*PTS"
+        }
+      },
+      "reasoning_template": "Applied 1.67x action speed-ramp through visual motion window.",
+      "version": "1.1.0",
+      "last_updated": "2026-09-03"
+    },
+    {
+      "rule_id": "SFX_WHOOSH_ON_TRANSITION_16",
+      "name": "Subtle Whoosh on Perspective Shift",
+      "category": "audio",
+      "provenance": "source_backed_research",
+      "description": "A very low-volume (-14dB) textural swoosh or paper glide on angle punch-ins guides the ear and cements the visual cut.",
+      "compatible_styles": ["*"],
+      "intensity_support": {
+        "clean": true,
+        "balanced": true,
+        "high_retention": true
+      },
+      "priority": 86,
+      "confidence_base": 0.94,
+      "renderer_status": "supported",
+      "conditions": {
+        "acoustic_triggers": ["camera_punch_in_triggered", "perspective_shift", "cut_transition"]
+      },
+      "negative_guards": [],
+      "action": {
+        "type": "insert_sfx",
+        "parameters": {
+          "sfx_type": "sfx_whoosh.wav",
+          "volume_db": -14
+        }
+      },
+      "reasoning_template": "Mixed directional whoosh SFX on transition cut.",
+      "version": "1.1.0",
+      "last_updated": "2026-09-03"
+    },
+    {
+      "rule_id": "PACING_HOOK_ACCELERATION_17",
+      "name": "Hook Acceleration Rhythm (0-3s)",
+      "category": "pacing",
+      "provenance": "source_backed_research",
+      "description": "The first 3 seconds require rapid information pacing (1.2s-2.0s cuts) to clear the critical swipe-away threshold before opening into body rhythm.",
+      "compatible_styles": ["high_retention_kinetic", "educational_explainer", "contrarian_take", "motivational_manifesto"],
+      "intensity_support": {
+        "clean": false,
+        "balanced": true,
+        "high_retention": true
+      },
+      "priority": 88,
+      "confidence_base": 0.93,
+      "renderer_status": "supported",
+      "conditions": {
+        "position": "hook"
+      },
+      "negative_guards": [
+        "suppress_if_clean_talking_head_style",
+        "suppress_if_cinematic_luxury_style"
+      ],
+      "action": {
+        "type": "trim_silence",
+        "parameters": {
+          "keep_silence": 0.10,
+          "target_cut_interval_sec": 1.5
+        }
+      },
+      "reasoning_template": "Applied hook acceleration pacing in opening seconds to clear initial retention threshold.",
+      "version": "1.1.0",
+      "last_updated": "2026-09-03"
+    },
+    {
+      "rule_id": "PACING_CTA_RETENTION_LOCK_18",
+      "name": "Call-to-Action Retention Lock",
+      "category": "negative_guard",
+      "provenance": "source_backed_research",
+      "description": "During the final 5 seconds (call to action), avoid disruptive B-roll cutaways to ensure audience connection remains locked on the speaker's direct closing instruction.",
+      "compatible_styles": ["*"],
+      "intensity_support": {
+        "clean": true,
+        "balanced": true,
+        "high_retention": true
+      },
+      "priority": 97,
+      "confidence_base": 0.96,
+      "renderer_status": "supported",
+      "conditions": {
+        "position": "cta"
+      },
+      "negative_guards": [],
+      "action": {
+        "type": "preserve_original",
+        "parameters": {
+          "suppress_b_roll": true,
+          "suppress_aggressive_zooms": true
+        }
+      },
+      "reasoning_template": "Suppressed B-roll in final call-to-action seconds to preserve direct speaker connection.",
+      "version": "1.1.0",
+      "last_updated": "2026-09-03"
+    },
+    {
+      "rule_id": "REFRAME_HOOK_POP_IN_19",
+      "name": "Instant Hook Visual Reset (0.8s Pop-In)",
+      "category": "reframing",
+      "provenance": "source_backed_research",
+      "description": "A rapid subtle punch-in (1.12x) around second 0.8 breaks the opening thumbnail freeze and signals that an active video is underway.",
+      "compatible_styles": ["high_retention_kinetic", "contrarian_take", "product_showcase"],
+      "intensity_support": {
+        "clean": false,
+        "balanced": true,
+        "high_retention": true
+      },
+      "priority": 82,
+      "confidence_base": 0.87,
+      "renderer_status": "supported",
+      "conditions": {
+        "position": "hook",
+        "static_duration_threshold_sec": 0.8
+      },
+      "negative_guards": [
+        "suppress_if_clean_talking_head_style"
+      ],
+      "action": {
+        "type": "punch_in",
+        "parameters": {
+          "scale_range": [1.08, 1.14],
+          "hold_duration_sec": [1.5, 2.5]
+        }
+      },
+      "reasoning_template": "Applied 1.12x hook punch-in at second 0.8 to snap viewer attention.",
+      "version": "1.1.0",
+      "last_updated": "2026-09-03"
+    },
+    {
+      "rule_id": "BROLL_STATISTIC_CHART_TRIGGER_20",
+      "name": "Statistical Data & Numerical Chart Trigger",
+      "category": "b_roll",
+      "provenance": "source_backed_research",
+      "description": "When percentages, multiples, or financial figures are spoken ('80%', '10x', 'thousands', 'revenue'), data chart visualization provides immediate credibility.",
+      "compatible_styles": ["educational_explainer", "documentary_deep_dive", "high_retention_kinetic", "product_showcase"],
+      "intensity_support": {
+        "clean": false,
+        "balanced": true,
+        "high_retention": true
+      },
+      "priority": 86,
+      "confidence_base": 0.91,
+      "renderer_status": "supported",
+      "conditions": {
+        "semantic_keywords": ["percent", "percentage", "statistics", "data", "revenue", "metric", "graph", "growth", "numbers", "study showed"],
+        "position": "any"
+      },
+      "negative_guards": [
+        "suppress_if_recent_broll_within_sec < 2.5"
+      ],
+      "action": {
+        "type": "insert_b_roll",
+        "parameters": {
+          "duration_range_sec": [1.8, 3.0],
+          "motion": "ken_burns",
+          "query_suffix": "data chart analytics"
+        }
+      },
+      "reasoning_template": "Speaker referenced empirical data '{keyword}'; scheduled analytical visualization.",
+      "version": "1.1.0",
+      "last_updated": "2026-09-03"
+    },
+    {
+      "rule_id": "BROLL_LOCATION_SCENERY_TRIGGER_21",
+      "name": "Geographic & Environmental Scenery Trigger",
+      "category": "b_roll",
+      "provenance": "source_backed_research",
+      "description": "When specific environments, cities, or natural settings are named, environmental B-roll transports the viewer and establishes scene atmosphere.",
+      "compatible_styles": ["storytelling_narrative", "cinematic_luxury", "documentary_deep_dive", "educational_explainer"],
+      "intensity_support": {
+        "clean": false,
+        "balanced": true,
+        "high_retention": true
+      },
+      "priority": 83,
+      "confidence_base": 0.89,
+      "renderer_status": "supported",
+      "conditions": {
+        "semantic_keywords": ["city", "ocean", "nature", "forest", "sky", "space", "earth", "world", "tokyo", "new york", "travel", "landscape"],
+        "position": "body"
+      },
+      "negative_guards": [
+        "suppress_if_recent_broll_within_sec < 2.5"
+      ],
+      "action": {
+        "type": "insert_b_roll",
+        "parameters": {
+          "duration_range_sec": [2.0, 3.2],
+          "motion": "ken_burns",
+          "query_suffix": "scenic landscape 4k"
+        }
+      },
+      "reasoning_template": "Speaker invoked geographic setting '{keyword}'; scheduled atmospheric scenery cutaway.",
+      "version": "1.1.0",
+      "last_updated": "2026-09-03"
+    },
+    {
+      "rule_id": "CAPTION_WARNING_RED_ACCENT_22",
+      "name": "High-Urgency Warning Red Keyword Accent",
+      "category": "caption",
+      "provenance": "observed_pattern",
+      "description": "Highlighting danger, mistake, or warning terms in bold crimson (#EF4444) taps into innate human threat detection and resets visual fixation.",
+      "compatible_styles": ["contrarian_take", "high_retention_kinetic", "motivational_manifesto"],
+      "intensity_support": {
+        "clean": false,
+        "balanced": true,
+        "high_retention": true
+      },
+      "priority": 76,
+      "confidence_base": 0.86,
+      "renderer_status": "supported",
+      "conditions": {
+        "semantic_keywords": ["danger", "mistake", "warning", "trap", "never", "ruin", "destroy", "fatal", "toxic", "worst"],
+        "position": "any"
+      },
+      "negative_guards": [],
+      "action": {
+        "type": "set_highlight_color",
+        "parameters": {
+          "highlight_color": "#EF4444"
+        }
+      },
+      "reasoning_template": "Applied urgent crimson badge highlight to emphasize warning term '{keyword}'.",
+      "version": "1.1.0",
+      "last_updated": "2026-09-03"
+    },
+    {
+      "rule_id": "COLOR_35MM_FILM_GRAIN_23",
+      "name": "Cinematic 35mm Film Grain Texture",
+      "category": "color_texture",
+      "provenance": "source_backed_research",
+      "description": "Adding fine-grain analogue texture softens sterile digital smartphone sensors and elevates perceived production budget (Iman Gadzhi aesthetic).",
+      "compatible_styles": ["cinematic_luxury", "storytelling_narrative", "documentary_deep_dive"],
+      "intensity_support": {
+        "clean": true,
+        "balanced": true,
+        "high_retention": true
+      },
+      "priority": 65,
+      "confidence_base": 0.90,
+      "renderer_status": "supported",
+      "conditions": {
+        "position": "any"
+      },
+      "negative_guards": [
+        "suppress_if_ugc_native_style",
+        "suppress_if_tutorial_style"
+      ],
+      "action": {
+        "type": "apply_film_grain",
+        "parameters": {
+          "grain_intensity": 12,
+          "grain_blend": "overlay"
+        }
+      },
+      "reasoning_template": "Applied subtle 35mm analogue grain to match cinematic luxury aesthetic.",
+      "version": "1.1.0",
+      "last_updated": "2026-09-03"
+    },
+    {
+      "rule_id": "COLOR_WARM_KODACHROME_24",
+      "name": "Golden Kodachrome Warmth Grade",
+      "category": "color_texture",
+      "provenance": "observed_pattern",
+      "description": "Warming skin tones and rolling off harsh digital specular highlights creates a rich, nostalgic 70s Kodachrome presence.",
+      "compatible_styles": ["cinematic_luxury", "storytelling_narrative"],
+      "intensity_support": {
+        "clean": false,
+        "balanced": true,
+        "high_retention": true
+      },
+      "priority": 62,
+      "confidence_base": 0.85,
+      "renderer_status": "supported",
+      "conditions": {
+        "position": "any"
+      },
+      "negative_guards": [
+        "suppress_if_minimalist_editorial_style"
+      ],
+      "action": {
+        "type": "apply_color_grade",
+        "parameters": {
+          "preset": "vintage_kodachrome_warm",
+          "saturation": 1.15
+        }
+      },
+      "reasoning_template": "Applied warm Kodachrome color grade for nostalgic storytelling tone.",
+      "version": "1.1.0",
+      "last_updated": "2026-09-03"
+    },
+    {
+      "rule_id": "AUDIO_MUTED_DEADPAN_DROP_25",
+      "name": "Deadpan Comedic Audio Drop to Silence",
+      "category": "audio",
+      "provenance": "observed_pattern",
+      "description": "Cutting the background music abruptly to zero on a dry punchline or awkward pause instantly accentuates situational humor.",
+      "compatible_styles": ["comedy_deadpan", "contrarian_take"],
+      "intensity_support": {
+        "clean": true,
+        "balanced": true,
+        "high_retention": true
+      },
+      "priority": 90,
+      "confidence_base": 0.94,
+      "renderer_status": "supported",
+      "conditions": {
+        "semantic_keywords": ["really", "seriously", "what", "awkward", "oops", "fail", "why though"],
+        "position": "body"
+      },
+      "negative_guards": [],
+      "action": {
+        "type": "drop_audio_to_zero",
+        "parameters": {
+          "fade_out_ms": 50,
+          "hold_sec": 1.2
+        }
+      },
+      "reasoning_template": "Muted background music to zero to punctuate deadpan punchline '{keyword}'.",
+      "version": "1.1.0",
+      "last_updated": "2026-09-03"
+    },
+    {
+      "rule_id": "SUBTITLE_HOOK_POV_IMMERSIVE_26",
+      "name": "POV & Situational Hook Kinetic Subtitle Framing",
+      "category": "subtitles",
+      "provenance": "source_backed_research",
+      "description": "When video opens with a POV or situational setup, place text at 72-75% vertical height with bold comic badge styling and gold/yellow keyword highlighting to establish immediate viewer immersion.",
+      "compatible_styles": ["*"],
+      "intensity_support": {
+        "clean": true,
+        "balanced": true,
+        "high_retention": true
+      },
+      "priority": 95,
+      "confidence_base": 0.95,
+      "renderer_status": "supported",
+      "conditions": {
+        "semantic_keywords": ["pov", "rented", "renting", "tried", "went to", "bro said", "when you", "day 1", "nobody told me"],
+        "position": "hook_0_3s"
+      },
+      "negative_guards": [],
+      "action": {
+        "type": "apply_subtitle_template",
+        "parameters": {
+          "template_id": "hook_pov_adventure",
+          "words_per_burst": [2, 3],
+          "highlight_color": "#FFE600",
+          "pop_scale": 1.14
+        }
+      },
+      "reasoning_template": "Detected situational POV hook '{keyword}'; applied high-immersion comic badge subtitle styling.",
+      "version": "1.0.0",
+      "last_updated": "2026-09-03"
+    },
+    {
+      "rule_id": "SUBTITLE_HOOK_CONTRARIAN_ALERT_27",
+      "name": "Contrarian Warning Red Kinetic Subtitle Accent",
+      "category": "subtitles",
+      "provenance": "source_backed_research",
+      "description": "When a hook challenges common beliefs or issues a warning, trigger high-voltage warning red (#EF4444) text accents and punchy 1-2 word rapid bursts to spike scroll-stopping tension.",
+      "compatible_styles": ["*"],
+      "intensity_support": {
+        "clean": true,
+        "balanced": true,
+        "high_retention": true
+      },
+      "priority": 96,
+      "confidence_base": 0.96,
+      "renderer_status": "supported",
+      "conditions": {
+        "semantic_keywords": ["stop", "never", "mistake", "wrong", "lie", "danger", "warning", "trap", "don't", "avoid", "worst"],
+        "position": "hook_0_3s"
+      },
+      "negative_guards": [],
+      "action": {
+        "type": "apply_subtitle_template",
+        "parameters": {
+          "template_id": "hook_contrarian_alert",
+          "words_per_burst": [1, 2],
+          "highlight_color": "#EF4444",
+          "pop_scale": 1.18
+        }
+      },
+      "reasoning_template": "Detected high-friction contrarian hook '{keyword}'; applied urgent warning red rapid burst subtitle formatting.",
+      "version": "1.0.0",
+      "last_updated": "2026-09-03"
+    },
+    {
+      "rule_id": "SUBTITLE_HOOK_CURIOSITY_OPEN_LOOP_28",
+      "name": "Curiosity Open-Loop Neon Cyan Subtitle Glow",
+      "category": "subtitles",
+      "provenance": "source_backed_research",
+      "description": "When a speaker opens an information gap or reveals an insider secret, apply electric neon cyan (#00F5FF) progressive glow typography to tease resolution.",
+      "compatible_styles": ["*"],
+      "intensity_support": {
+        "clean": true,
+        "balanced": true,
+        "high_retention": true
+      },
+      "priority": 93,
+      "confidence_base": 0.92,
+      "renderer_status": "supported",
+      "conditions": {
+        "semantic_keywords": ["secret", "what if", "truth about", "the reason why", "nobody knows", "hidden", "algorithm", "hack"],
+        "position": "hook_0_3s"
+      },
+      "negative_guards": [],
+      "action": {
+        "type": "apply_subtitle_template",
+        "parameters": {
+          "template_id": "hook_curiosity_gap",
+          "words_per_burst": [2, 4],
+          "highlight_color": "#00F5FF",
+          "glow_radius": 16
+        }
+      },
+      "reasoning_template": "Detected curiosity open-loop '{keyword}'; applied neon cyan progressive glow styling.",
+      "version": "1.0.0",
+      "last_updated": "2026-09-03"
+    },
+    {
+      "rule_id": "SUBTITLE_SEMANTIC_COLOR_PSYCHOLOGY_29",
+      "name": "Emotional Color Psychology Dynamic Word Coloring",
+      "category": "subtitles",
+      "provenance": "source_backed_research",
+      "description": "Intelligently map word highlighting colors based on psychological triggers: Red for danger/mistakes, Green for money/growth/success, Cyan for tech/secrets, Gold for travel/scenery, and Electric Yellow for general core emphasis.",
+      "compatible_styles": ["*"],
+      "intensity_support": {
+        "clean": false,
+        "balanced": true,
+        "high_retention": true
+      },
+      "priority": 88,
+      "confidence_base": 0.90,
+      "renderer_status": "supported",
+      "conditions": {
+        "semantic_categories": ["danger", "growth", "entity", "tech", "location"],
+        "position": "any"
+      },
+      "negative_guards": [],
+      "action": {
+        "type": "apply_color_psychology",
+        "parameters": {
+          "red_palette": "#EF4444",
+          "green_palette": "#22C55E",
+          "cyan_palette": "#00F5FF",
+          "gold_palette": "#FBBF24",
+          "yellow_palette": "#FFE600"
+        }
+      },
+      "reasoning_template": "Applied psychological keyword coloring for semantic trigger '{keyword}'.",
+      "version": "1.0.0",
+      "last_updated": "2026-09-03"
+    },
+    {
+      "rule_id": "SUBTITLE_SAFE_ZONE_UI_AVOIDANCE_30",
+      "name": "Strict Vertical 9:16 Social UI Safe-Zone Avoidance",
+      "category": "subtitles",
+      "provenance": "source_backed_research",
+      "description": "Never allow subtitles to be obscured by platform UI overlays: preserve 280px bottom safe zone (captions, audio title, profile), 140px right safe zone (likes, comments, share buttons), and 120px top margin (search and status).",
+      "compatible_styles": ["*"],
+      "intensity_support": {
+        "clean": true,
+        "balanced": true,
+        "high_retention": true
+      },
+      "priority": 100,
+      "confidence_base": 0.99,
+      "renderer_status": "supported",
+      "conditions": {
+        "position": "any"
+      },
+      "negative_guards": [],
+      "action": {
+        "type": "enforce_safe_zone",
+        "parameters": {
+          "min_bottom_margin_px": 280,
+          "min_right_margin_px": 140,
+          "min_left_margin_px": 60,
+          "max_line_width_px": 880
+        }
+      },
+      "reasoning_template": "Constrained subtitle render bounds to social platform UI safe zones.",
+      "version": "1.0.0",
+      "last_updated": "2026-09-03"
+    },
+    {
+      "rule_id": "SUBTITLE_MICRO_BURST_PACING_31",
+      "name": "Micro-Burst Word Chunking Pacing Constraint",
+      "category": "subtitles",
+      "provenance": "source_backed_research",
+      "description": "Limit subtitle cards to maximum 2 lines with 20-27 characters per line and 1-3 words per burst during the first 3 seconds, preventing visual clutter and ensuring effortless readability.",
+      "compatible_styles": ["*"],
+      "intensity_support": {
+        "clean": true,
+        "balanced": true,
+        "high_retention": true
+      },
+      "priority": 94,
+      "confidence_base": 0.95,
+      "renderer_status": "supported",
+      "conditions": {
+        "position": "any"
+      },
+      "negative_guards": [],
+      "action": {
+        "type": "enforce_micro_bursts",
+        "parameters": {
+          "hook_words_per_burst": [1, 3],
+          "body_words_per_burst": [3, 5],
+          "max_lines": 2,
+          "max_chars_per_line": 27
+        }
+      },
+      "reasoning_template": "Restricted word chunking to micro-bursts for optimal mobile reading pacing.",
+      "version": "1.0.0",
+      "last_updated": "2026-09-03"
+    },
+    {
+      "rule_id": "AUDIO_SUB_BASS_BOOM_IMPACT_32",
+      "name": "Sub-Bass Boom Impact on Dramatic Climax",
+      "category": "audio",
+      "provenance": "source_backed_research",
+      "description": "Triggering a 35-70 Hz sub-bass boom impact on peak plot reveals, climax beats, or sudden obstacles physically engages the viewer and heightens emotional release.",
+      "compatible_styles": ["*"],
+      "intensity_support": {
+        "clean": false,
+        "balanced": true,
+        "high_retention": true
+      },
+      "priority": 93,
+      "confidence_base": 0.95,
+      "renderer_status": "supported",
+      "conditions": {
+        "semantic_keywords": ["boss", "truck", "danger", "boom", "climax", "suddenly", "drop", "incoming"]
+      },
+      "negative_guards": [],
+      "action": {
+        "type": "insert_sfx",
+        "parameters": {
+          "sfx_type": "sfx_sub_boom.wav",
+          "volume_db": -6,
+          "freq_range_hz": [35, 80]
+        }
+      },
+      "reasoning_template": "Triggered visceral sub-bass impact on climax event '{keyword}'.",
+      "version": "1.0.0",
+      "last_updated": "2026-09-03"
+    },
+    {
+      "rule_id": "TRANSITION_WHIP_WHOOSH_MATCH_CUT_33",
+      "name": "Directional Whip Match-Cut with Spatial Audio",
+      "category": "reframing",
+      "provenance": "source_backed_research",
+      "description": "Matching continuous screen velocity across cut points with a 12-frame directional motion blur whip and audio whoosh guarantees seamless visual flow.",
+      "compatible_styles": ["*"],
+      "intensity_support": {
+        "clean": false,
+        "balanced": true,
+        "high_retention": true
+      },
+      "priority": 91,
+      "confidence_base": 0.94,
+      "renderer_status": "supported",
+      "conditions": {
+        "acoustic_triggers": ["cut_transition", "perspective_shift"]
+      },
+      "negative_guards": [],
+      "action": {
+        "type": "apply_whip_cut",
+        "parameters": {
+          "direction": "pan_right",
+          "blur_frames": 8,
+          "whoosh_sync_ms": -30
+        }
+      },
+      "reasoning_template": "Applied directional motion blur whip cut across scene transition.",
+      "version": "1.0.0",
+      "last_updated": "2026-09-03"
+    },
+    {
+      "rule_id": "PACING_SEAMLESS_RETENTION_LOOP_34",
+      "name": "Seamless Golden Retention Loop",
+      "category": "pacing",
+      "provenance": "source_backed_research",
+      "description": "Designing the final 1.5 seconds of visual framing and sentence cadence to complete or match the opening 0.8s hook prompts immediate subconscious rewatching.",
+      "compatible_styles": ["*"],
+      "intensity_support": {
+        "clean": true,
+        "balanced": true,
+        "high_retention": true
+      },
+      "priority": 97,
+      "confidence_base": 0.97,
+      "renderer_status": "supported",
+      "conditions": {
+        "position": "cta"
+      },
+      "negative_guards": [],
+      "action": {
+        "type": "engineer_loop",
+        "parameters": {
+          "audio_reverb_decay_tail_sec": 0.4,
+          "visual_match_first_frame": true
+        }
+      },
+      "reasoning_template": "Engineered seamless infinite retention loop connecting outro directly to intro hook.",
+      "version": "1.0.0",
+      "last_updated": "2026-09-03"
+    },
+    {
+      "rule_id": "FX_OPTICAL_HALATION_BLOOM_35",
+      "name": "Optical Halation & Specular Highlight Bloom",
+      "category": "color_texture",
+      "provenance": "source_backed_research",
+      "description": "Diffusing specular highlights through a soft gaussian blur bloom (sigma=12) with additive blending creates an authentic analog film emulsion look that softens harsh digital sensors.",
+      "compatible_styles": ["*"],
+      "intensity_support": {
+        "clean": true,
+        "balanced": true,
+        "high_retention": true
+      },
+      "priority": 89,
+      "confidence_base": 0.93,
+      "renderer_status": "supported",
+      "conditions": {
+        "position": "any"
+      },
+      "negative_guards": [],
+      "action": {
+        "type": "apply_optical_bloom",
+        "parameters": {
+          "sigma": 12,
+          "blend_mode": "addition",
+          "opacity": 0.35
+        }
+      },
+      "reasoning_template": "Applied optical halation bloom to diffuse specular sunlight and headlights.",
+      "version": "1.0.0",
+      "last_updated": "2026-09-03"
+    },
+    {
+      "rule_id": "AUDIO_LAYERED_ENVIRONMENTAL_FOLEY_36",
+      "name": "Layered Environmental Foley Realism",
+      "category": "audio",
+      "provenance": "source_backed_research",
+      "description": "Pairing background music with low-pass filtered environmental foley (road rumble, wind, footsteps) mixed at 18-25% volume anchors the viewer in realistic physical space.",
+      "compatible_styles": ["*"],
+      "intensity_support": {
+        "clean": true,
+        "balanced": true,
+        "high_retention": true
+      },
+      "priority": 87,
+      "confidence_base": 0.92,
+      "renderer_status": "supported",
+      "conditions": {
+        "position": "any"
+      },
+      "negative_guards": [],
+      "action": {
+        "type": "layer_foley",
+        "parameters": {
+          "low_pass_cutoff_hz": 2200,
+          "mix_volume_ratio": 0.22
+        }
+      },
+      "reasoning_template": "Layered realistic environmental foley under background music.",
+      "version": "1.0.0",
+      "last_updated": "2026-09-03"
+    },
+    {
+      "rule_id": "REFRAME_DYNAMIC_BEAT_PULSE_ZOOM_37",
+      "name": "Dynamic Subconscious Beat Pulse Zoom",
+      "category": "reframing",
+      "provenance": "source_backed_research",
+      "description": "Applying a micro 1.04x-1.06x zoom pulse synced to downbeats and energetic speech transients stimulates the visual cortex every 2-3 seconds without inducing motion sickness.",
+      "compatible_styles": ["*"],
+      "intensity_support": {
+        "clean": false,
+        "balanced": true,
+        "high_retention": true
+      },
+      "priority": 88,
+      "confidence_base": 0.91,
+      "renderer_status": "supported",
+      "conditions": {
+        "acoustic_triggers": ["downbeat", "speech_stress"]
+      },
+      "negative_guards": [],
+      "action": {
+        "type": "pulse_zoom",
+        "parameters": {
+          "scale": 1.05,
+          "duration_ms": 140
+        }
+      },
+      "reasoning_template": "Applied subtle 1.05x dynamic beat pulse zoom.",
+      "version": "1.0.0",
+      "last_updated": "2026-09-03"
+    },
+    {
+      "rule_id": "PACING_BIMODAL_SPEED_CONTRAST_38",
+      "name": "Bimodal Velocity Contrast Pacing",
+      "category": "pacing",
+      "provenance": "source_backed_research",
+      "description": "Enforcing dynamic contrast between slow contemplative moments (0.85x) and high-octane velocity bursts (1.5x-2.2x) maximizes emotional engagement and perceived production value.",
+      "compatible_styles": ["*"],
+      "intensity_support": {
+        "clean": false,
+        "balanced": true,
+        "high_retention": true
+      },
+      "priority": 92,
+      "confidence_base": 0.94,
+      "renderer_status": "supported",
+      "conditions": {
+        "semantic_keywords": ["twisties", "fast", "speed", "zoomies", "rush", "action", "ride"]
+      },
+      "negative_guards": [],
+      "action": {
+        "type": "bimodal_ramp",
+        "parameters": {
+          "slow_speed": 0.85,
+          "fast_speed": 1.67
+        }
+      },
+      "reasoning_template": "Applied bimodal speed contrast across calm vs action narrative acts.",
+      "version": "1.0.0",
+      "last_updated": "2026-09-03"
+    }
+  ]
+}

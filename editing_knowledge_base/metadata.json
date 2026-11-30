@@ -1,0 +1,20 @@
+{
+  "version": "1.1.0",
+  "name": "Aura Studio Short-Form Reel Editing Knowledge Base",
+  "description": "Contextual editing rules, macro-styles, pacing profiles, and negative guards for short-form video (up to 2 minutes).",
+  "last_updated": "2026-09-03",
+  "authors": ["Aura Studio Research & Engineering"],
+  "provenance_categories": {
+    "source_backed_research": "Derived from published viewer retention studies, platform drop-off curves, or academic media psychology research.",
+    "observed_pattern": "Common recurring editing syntax observed across top-performing short-form creators (Hormozi, Gadzhi, Abdaal, Vox, Podclips).",
+    "aura_heuristic": "Algorithmic heuristics engineered specifically for Aura Studio's multi-track compositor pipeline."
+  },
+  "research_references": [
+    "Walter Murch - In the Blink of an Eye: Rule of Six in visual cuts",
+    "Alex Hormozi Retention-First short form framework (center kinetic subtitles, jump cuts)",
+    "Vox / Johnny Harris visual explainer taxonomy (heading context banners, document popups)",
+    "Iman Gadzhi aesthetic editing guide (film grain, Playfair serif typography, atmospheric pacing)",
+    "Ali Abdaal editorial stylebook (conversational whitespace, selective phrase highlighting, acoustic texture)",
+    "Short-form mobile video retention studies (2.5s hook drop-off threshold, 3.5s visual desensitization curve)"
+  ]
+}

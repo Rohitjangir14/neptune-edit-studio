@@ -1,0 +1,371 @@
+{
+  "catalog_version": "1.0.0",
+  "system": "Aura CapCut-Style Edit Template System",
+  "total_templates": 11,
+  "templates": [
+    {
+      "template_id": "tpl_videotto_podcast_clipper",
+      "name": "Videotto AI Podcast Clipper",
+      "category": "Podcast",
+      "description": "High-retention conversational podcast clipping with automatic jump cuts on silences, active speaker 9:16 reframing, real-time tightening HUD, and speech-gated captions.",
+      "target_aspect_ratio": "9:16",
+      "target_duration_range": [15, 60],
+      "style_binding": "podcast_videotto_clipping",
+      "rules_applied": [
+        "RULE_HOOK_01",
+        "RULE_VIDEOTTO_JUMPCUT_01",
+        "RULE_VIDEOTTO_BADTAKE_02",
+        "RULE_VIDEOTTO_SPEAKER_03",
+        "RULE_SUBTITLE_03"
+      ],
+      "subtitle_template_binding": "minimal_pill",
+      "color_grade_profile": "studio_broadcast_contrast",
+      "motion_graphics": {
+        "enable_hud": true,
+        "hud_type": "jumpcut_timeline_status",
+        "enable_brand_pill": true,
+        "brand_color": "#7831ED"
+      },
+      "audio_profile": {
+        "voice_priority": "high",
+        "bgm_genre": "subtle_ambient_bed",
+        "bgm_ducking_db": -18.0
+      },
+      "parameter_slots": {
+        "min_silence_duration": {"type": "float", "default": 0.6, "unit": "seconds"},
+        "show_tightening_hud": {"type": "bool", "default": true},
+        "brand_name": {"type": "string", "default": "VIDEOTTO"}
+      }
+    },
+    {
+      "template_id": "tpl_videotto_motion_explainer",
+      "name": "Videotto Motion / Talking-Head Explainer",
+      "category": "Educational",
+      "description": "Transforms talking-head tutorials and explainers into dynamic motion videos with Big-Number stat reveals, kinetic keyword highlighter sweeps, and studio contrast.",
+      "target_aspect_ratio": "9:16",
+      "target_duration_range": [15, 45],
+      "style_binding": "videotto_motion_explainer",
+      "rules_applied": [
+        "RULE_HOOK_01",
+        "RULE_VIDEOTTO_JUMPCUT_01",
+        "RULE_VIDEOTTO_MOTION_04",
+        "RULE_VIDEOTTO_SWEEP_05",
+        "RULE_SUBTITLE_03"
+      ],
+      "subtitle_template_binding": "hormozi_punch",
+      "color_grade_profile": "warm_editorial_champagne_black",
+      "motion_graphics": {
+        "enable_big_number_cards": true,
+        "enable_highlighter_sweep": true,
+        "highlighter_color": "#F5CB5C",
+        "card_background": "rgba(13, 11, 26, 0.94)"
+      },
+      "audio_profile": {
+        "voice_priority": "high",
+        "foley_risers": true
+      },
+      "parameter_slots": {
+        "highlight_keyword": {"type": "string", "default": "auto_detect"},
+        "stat_metric": {"type": "string", "default": "$4 Trillion"},
+        "stat_label": {"type": "string", "default": "NVIDIA · AI REVOLUTION"}
+      }
+    },
+    {
+      "template_id": "tpl_instagram_showcase_before_after",
+      "name": "Instagram Editor Showcase (Before vs After)",
+      "category": "Showcase",
+      "description": "Viral editor portfolio template featuring a 3D tilted card layout (-3.5°), inset raw footage PIP, mixed editorial typography (Sans + Script Italic), and feature callout badges.",
+      "target_aspect_ratio": "9:16",
+      "target_duration_range": [15, 35],
+      "style_binding": "editor_showcase_before_after",
+      "rules_applied": [
+        "RULE_HOOK_01",
+        "RULE_SHOWCASE_01",
+        "RULE_SHOWCASE_02",
+        "RULE_SUBTITLE_03"
+      ],
+      "subtitle_template_binding": "mixed_editorial",
+      "color_grade_profile": "dual_raw_rec709_vs_portra400_film",
+      "motion_graphics": {
+        "layout": "floating_3d_card_with_pip",
+        "tilt_degrees": -3.5,
+        "corner_radius": 34,
+        "shadow_blur": 35
+      },
+      "audio_profile": {
+        "bgm_genre": "trending_chill_hiphop",
+        "foley_whoosh": true
+      },
+      "parameter_slots": {
+        "header_title": {"type": "string", "default": "My Edit"},
+        "cta_text": {"type": "string", "default": "Comment 'EDIT' for project file"},
+        "creator_handle": {"type": "string", "default": "@raayasthra"}
+      }
+    },
+    {
+      "template_id": "tpl_travel_cinematic_montage",
+      "name": "Travel Cinematic Montage",
+      "category": "Travel",
+      "description": "High-energy adventure montage with dynamic speed ramps (1.67x rush), Portra 400 film warmth, halation glow, and scenic B-roll cuts.",
+      "target_aspect_ratio": "9:16",
+      "target_duration_range": [15, 35],
+      "style_binding": "travel_cinematic",
+      "rules_applied": [
+        "RULE_HOOK_01",
+        "RULE_PACING_02",
+        "RULE_REFRAME_01",
+        "RULE_COLOR_01",
+        "RULE_SUBTITLE_03"
+      ],
+      "subtitle_template_binding": "cinematic_classic",
+      "color_grade_profile": "kodak_portra_400_halation",
+      "motion_graphics": {
+        "enable_speed_ramps": true,
+        "enable_whip_pan": true
+      },
+      "audio_profile": {
+        "bgm_genre": "trending_travel_anthem",
+        "bpm": [115, 128],
+        "beat_sync": true
+      },
+      "parameter_slots": {
+        "speed_ramp_multiplier": {"type": "float", "default": 1.67},
+        "color_warmth": {"type": "float", "default": 1.15}
+      }
+    },
+    {
+      "template_id": "tpl_hormozi_high_retention",
+      "name": "Hormozi Kinetic Reel",
+      "category": "High-Retention",
+      "description": "Alex Hormozi signature high-retention format featuring bold yellow/green highlighted typography, spring pop word animations, and fast jump cuts.",
+      "target_aspect_ratio": "9:16",
+      "target_duration_range": [15, 45],
+      "style_binding": "talking_head_high_retention",
+      "rules_applied": [
+        "RULE_HOOK_01",
+        "RULE_PACING_02",
+        "RULE_VIDEOTTO_JUMPCUT_01",
+        "RULE_SUBTITLE_03"
+      ],
+      "subtitle_template_binding": "hormozi_punch",
+      "color_grade_profile": "high_contrast_punch",
+      "motion_graphics": {
+        "word_spring_pop": true,
+        "active_word_highlight": "#FACC15"
+      },
+      "audio_profile": {
+        "pop_sfx_on_keyword": true
+      },
+      "parameter_slots": {
+        "highlight_color": {"type": "string", "default": "#FACC15"},
+        "pop_scale": {"type": "float", "default": 1.25}
+      }
+    },
+    {
+      "template_id": "tpl_karaoke_lyric_glow",
+      "name": "Karaoke Lyric Glow",
+      "category": "Aesthetic",
+      "description": "Vocal and music-synchronized lyric reel with neon glowing syllable progression, ambient background blur, and smooth kinetic text slide.",
+      "target_aspect_ratio": "9:16",
+      "target_duration_range": [15, 40],
+      "style_binding": "educational_documentary",
+      "rules_applied": [
+        "RULE_HOOK_01",
+        "RULE_PACING_02",
+        "RULE_SUBTITLE_03"
+      ],
+      "subtitle_template_binding": "karaoke_glow",
+      "color_grade_profile": "cyberpunk_neon_soft",
+      "motion_graphics": {
+        "glow_radius": 18,
+        "glow_color": "#A855F7"
+      },
+      "audio_profile": {
+        "music_prominence": "lead"
+      },
+      "parameter_slots": {
+        "glow_color": {"type": "string", "default": "#A855F7"},
+        "blur_intensity": {"type": "int", "default": 12}
+      }
+    },
+    {
+      "template_id": "tpl_editorial_depth_talkinghead",
+      "name": "Editorial Depth & Script Talking-Head",
+      "category": "Talking Head",
+      "description": "High-fashion editorial talking-head reel with foreground subject isolation, text placed on Z-layer behind the speaker's head, split Crimson & White architectural grid backdrop, flowing cursive script emphasis, and cinematic action B-roll cutaways.",
+      "target_aspect_ratio": "9:16",
+      "target_duration_range": [10, 45],
+      "style_binding": "talkinghead_cinematic",
+      "rules_applied": [
+        "RULE_HOOK_01",
+        "RULE_DEPTH_TEXT_BEHIND_01",
+        "RULE_EDITORIAL_BACKDROP_02",
+        "RULE_SCRIPT_EMPHASIS_03",
+        "RULE_THEMATIC_BROLL_04",
+        "RULE_SUBTITLE_03"
+      ],
+      "subtitle_template_binding": "minimal_pill",
+      "color_grade_profile": "crimson_editorial_studio_contrast",
+      "motion_graphics": {
+        "depth_layering": true,
+        "split_mode": "vertical_split",
+        "primary_color": "#941B26",
+        "secondary_color": "#FFFFFF",
+        "script_emphasis": true
+      },
+      "audio_profile": {
+        "dialogue_continuous": true,
+        "foley_risers": true
+      },
+      "parameter_slots": {
+        "lead_keyword": {"type": "string", "default": "THE BIGGEST"},
+        "script_keyword": {"type": "string", "default": "lesson"},
+        "trail_keyword": {"type": "string", "default": "IN LIFE"}
+      }
+    },
+    {
+      "template_id": "tpl_travel_editorial_depth",
+      "name": "Travel Cinematic Editorial & Depth",
+      "category": "Travel",
+      "description": "Premium cinematic travel reel featuring spatial depth text occluded behind vehicle mirrors/handlebars, mixed condensed sans and cursive script typography, Kodak Portra 400 film warmth with halation bloom, and speed ramp pacing.",
+      "target_aspect_ratio": "9:16",
+      "target_duration_range": [10, 30],
+      "style_binding": "travel_cinematic",
+      "rules_applied": [
+        "RULE_DEPTH_TEXT_BEHIND_01",
+        "RULE_SCRIPT_EMPHASIS_03",
+        "RULE_COLOR_01",
+        "RULE_PACING_02",
+        "RULE_AUDIO_01"
+      ],
+      "subtitle_template_binding": "minimal_pill",
+      "color_grade_profile": "kodak_portra_400_halation_golden",
+      "motion_graphics": {
+        "depth_layering": true,
+        "foreground_occlusion": "vehicle_mirror_handlebar",
+        "script_emphasis": true,
+        "speed_ramp": true
+      },
+      "audio_profile": {
+        "engine_foley": true,
+        "wind_risers": true,
+        "beat_sync": true
+      },
+      "parameter_slots": {
+        "lead_text": {"type": "string", "default": "RIDING INTO"},
+        "script_text": {"type": "string", "default": "the unknown"},
+        "subtitle_badge": {"type": "string", "default": "RISHIKESH · 70 KM/H"}
+      }
+    },
+    {
+      "template_id": "tpl_wedding_royal_entry",
+      "name": "Royal Wedding & Celebration Entry",
+      "category": "Wedding & Celebration",
+      "description": "Luxurious royal wedding entry template featuring AI person depth segmentation (text behind subject on jaali/palace backdrop), mixed typography (Bold Sans + Royal Gold Cursive Script), champagne festive color grading, and beat-synced Punjabi dhol rhythm.",
+      "target_aspect_ratio": "9:16",
+      "target_duration_range": [10, 30],
+      "style_binding": "wedding_luxury_festive",
+      "rules_applied": [
+        "RULE_DEPTH_TEXT_BEHIND_01",
+        "RULE_SCRIPT_EMPHASIS_03",
+        "RULE_COLOR_01",
+        "RULE_PACING_01",
+        "RULE_AUDIO_01"
+      ],
+      "subtitle_template_binding": "minimal_pill",
+      "color_grade_profile": "royal_champagne_golden_festive",
+      "motion_graphics": {
+        "depth_layering": true,
+        "ai_segmentation_occlusion": "person_lehenga_hair",
+        "script_emphasis": true,
+        "speed_ramp": true
+      },
+      "audio_profile": {
+        "punjabi_dhol_beat": true,
+        "live_ceremony_ambience": true,
+        "transitional_whoosh": true,
+        "beat_sync": true
+      },
+      "parameter_slots": {
+        "lead_text": {"type": "string", "default": "ROYAL"},
+        "script_text": {"type": "string", "default": "swag"},
+        "event_badge": {"type": "string", "default": "SANGEET ENTRY"}
+      }
+    },
+    {
+      "template_id": "tpl_motion_graphics_master",
+      "name": "Master Kinetic Motion Graphics Suite",
+      "category": "Motion Graphics",
+      "description": "High-impact tech and commercial motion graphics template featuring 3D floating phone mockups, live rolling stat counters, circular radial speedometers, laser-scan depth reveals, keyword highlighter sweeps, and dancing audio waveforms.",
+      "target_aspect_ratio": "9:16",
+      "target_duration_range": [10, 30],
+      "style_binding": "motion_graphics_kinetic_master",
+      "rules_applied": [
+        "RULE_HOOK_01",
+        "RULE_VIDEOTTO_MOTION_04",
+        "RULE_VIDEOTTO_SWEEP_05",
+        "RULE_DEPTH_TEXT_BEHIND_01",
+        "RULE_SHOWCASE_01",
+        "RULE_COLOR_01",
+        "RULE_COLOR_11"
+      ],
+      "subtitle_template_binding": "cyberpunk_neon",
+      "color_grade_profile": "dynamic_multi_look_suite",
+      "motion_graphics": {
+        "floating_phone_mockup": true,
+        "radial_gauge_hud": true,
+        "laser_depth_scan": true,
+        "audio_waveform_visualizer": true,
+        "highlighter_sweep": true
+      },
+      "audio_profile": {
+        "energetic_electronic_beat": true,
+        "whoosh_risers": true,
+        "sub_bass_impact": true
+      },
+      "parameter_slots": {
+        "headline_text": {"type": "string", "default": "EVERY FRAME"},
+        "script_text": {"type": "string", "default": "engineered to captivate"},
+        "metric_primary": {"type": "string", "default": "94.6% RETENTION"},
+        "metric_secondary": {"type": "string", "default": "TOP 1% VIRAL"}
+      }
+    },
+    {
+      "template_id": "tpl_minimalist_motion_editorial",
+      "name": "Minimalist Swiss Editorial Motion Design",
+      "category": "Motion Graphics",
+      "description": "Ultra-clean, high-end editorial motion graphics template inspired by Apple product reveals, Swiss grid systems, and Dieter Rams aesthetics. Features generous 35%+ negative space, monochromatic carbon slate backdrops, hairline frosted cards, restrained champagne gold accents, and disciplined typography hierarchy.",
+      "target_aspect_ratio": "9:16",
+      "target_duration_range": [10, 30],
+      "style_binding": "minimalist_editorial_motion",
+      "rules_applied": [
+        "RULE_HOOK_01",
+        "RULE_MINIMAL_MOTION_01",
+        "RULE_PACING_01",
+        "RULE_DEPTH_TEXT_BEHIND_01",
+        "RULE_COLOR_11",
+        "RULE_SHOWCASE_01"
+      ],
+      "subtitle_template_binding": "minimal_pill",
+      "color_grade_profile": "carbon_slate_monochrome_with_champagne_accent",
+      "motion_graphics": {
+        "floating_editorial_card": true,
+        "hairline_borders": true,
+        "restrained_metrics": true,
+        "spatial_depth_text": true,
+        "monochrome_audio_visualizer": true
+      },
+      "audio_profile": {
+        "subtle_electronic_pulse": true,
+        "refined_foley": true,
+        "gentle_risers": true
+      },
+      "parameter_slots": {
+        "sequence_tag": {"type": "string", "default": "NARRATIVE SEQUENCE"},
+        "display_title": {"type": "string", "default": "A Journey Into Light"},
+        "accent_script": {"type": "string", "default": "natural clarity & pure light"},
+        "primary_metric": {"type": "string", "default": "94.3% RETENTION"}
+      }
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+#reelWorkflow[hidden] { display: none !important; }
+#reelWorkflow { position: fixed; inset: 0; z-index: 12000; display: flex; align-items: center; justify-content: center; padding: 18px; background: #070910df; }
+#reelWorkflow .reel-card { width: min(1240px, 98vw); max-height: 94vh; overflow: auto; color: #e8ebf0; background: #151922; border: 1px solid #343d4e; border-radius: 12px; box-shadow: 0 22px 90px #0009; font: 13px/1.55 Inter, sans-serif; }
+#reelWorkflow .reel-header { position: sticky; top: 0; z-index: 2; background: #151922; display: flex; align-items: center; justify-content: space-between; padding: 16px 22px; border-bottom: 1px solid #343d4e; }
+#reelWorkflow h2 { margin: 0; font-size: 19px; letter-spacing: -.3px; }
+#reelWorkflow h3 { margin: 0 0 10px; font-size: 14px; color: #b3decf; }
+#reelWorkflow p { margin: 5px 0 11px; }
+#reelWorkflow .reel-body { padding: 20px 22px; }
+#reelWorkflow .reel-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+#reelWorkflow .reel-section { background: #11151d; border: 1px solid #2e3543; border-radius: 8px; padding: 16px; margin-bottom: 16px; }
+#reelWorkflow .reel-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; margin: 9px 0; }
+#reelWorkflow label { display: block; flex: 1; min-width: 140px; color: #bdc7d6; }
+#reelWorkflow label.reel-check { display: flex; gap: 8px; align-items: start; min-width: 0; }
+#reelWorkflow .reel-check input { width: auto; margin-top: 4px; }
+#reelWorkflow input, #reelWorkflow select, #reelWorkflow textarea { display: block; width: 100%; box-sizing: border-box; margin-top: 5px; padding: 8px 10px; border: 1px solid #3d485b; border-radius: 5px; background: #090d14; color: #f0f1f5; font: inherit; }
+#reelWorkflow textarea { resize: vertical; min-height: 76px; }
+#reelWorkflow button { border: 1px solid #4e5d72; border-radius: 6px; padding: 8px 13px; background: #293244; color: #eff2f7; cursor: pointer; font: inherit; font-weight: 600; }
+#reelWorkflow button.reel-primary { background: #a3e1cd; border-color: #a3e1cd; color: #10191b; }
+#reelWorkflow button:disabled { opacity: .42; cursor: default; }
+#reelWorkflow button:hover:enabled { filter: brightness(1.12); }
+#reelWorkflow .reel-note { color: #93a4ba; font-size: 12px; }
+#reelWorkflow .reel-status { white-space: pre-wrap; color: #a4e5ce; }
+#reelWorkflow .reel-error { color: #ffb9b4; background: #351b21; padding: 10px; border-radius: 5px; white-space: pre-wrap; }
+#reelWorkflow .reel-imports { max-height: 145px; overflow: auto; padding: 0; list-style: none; }
+#reelWorkflow .reel-imports li { padding: 5px 0; border-bottom: 1px solid #29303b; overflow-wrap: anywhere; }
+#reelWorkflow .reel-evidence { display: grid; grid-template-columns: repeat(auto-fill, minmax(155px, 1fr)); gap: 12px; max-height: 410px; overflow: auto; }
+#reelWorkflow figure { margin: 0; min-width: 0; }
+#reelWorkflow img { display: block; width: 100%; height: 150px; object-fit: contain; background: #05080d; border-radius: 5px; }
+#reelWorkflow figcaption { color: #b8c5d5; font-size: 11px; overflow-wrap: anywhere; padding: 5px 0; }
+#reelWorkflow .reel-videos { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+#reelWorkflow video { width: 100%; height: 320px; object-fit: contain; background: #06080d; border-radius: 6px; }
+#reelWorkflow .reel-json { min-height: 200px; font: 12px/1.45 monospace; }
+#reelWorkflow summary { cursor: pointer; color: #c5d5e9; padding: 6px 0; }
+#reelWorkflow .reel-links { display: flex; gap: 14px; flex-wrap: wrap; }
+#reelWorkflow a { color: #a7dcca; }
+#reelWorkflow .reel-versions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 12px; }
+#reelWorkflow .reel-versions a { font-size: 12px; }
+@media (max-width: 800px) { #reelWorkflow { padding: 5px; } #reelWorkflow .reel-grid, #reelWorkflow .reel-videos { grid-template-columns: 1fr; } #reelWorkflow .reel-body { padding: 12px; } }

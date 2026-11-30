@@ -1,0 +1,1280 @@
+{
+  "catalog_version": "2.0.0",
+  "generated_from": "research/observations/ and research/fingerprints/",
+  "total_rules": 50,
+  "rules": [
+    {
+      "rule_id": "RULE_HOOK_01",
+      "name": "Sub-3-Second Scroll-Stopping Window",
+      "category": "Hook",
+      "style_scope": [
+        "all"
+      ],
+      "trigger_conditions": {
+        "timestamp_start_seconds": 0.0,
+        "timestamp_end_seconds": 3.0
+      },
+      "action": "deliver_core_premise_or_visual_spectacle",
+      "parameters": {
+        "max_intro_delay_seconds": {
+          "min": 0.8,
+          "median": 1.5,
+          "max": 2.5
+        },
+        "target_hook_rate_pct": 25.0
+      },
+      "provenance": "VERIFIED",
+      "source_citation": "META_CREATIVE_01, TIKTOK_CREATIVE_CENTER_02, YOUTUBE_SHORTS_GUIDANCE_03",
+      "exceptions_and_conflicts": "None. Universal across all short-form platforms."
+    },
+    {
+      "rule_id": "RULE_HOOK_02",
+      "name": "Action Physical Plunge Hook",
+      "category": "Hook",
+      "style_scope": [
+        "travel_energetic",
+        "product_commercial"
+      ],
+      "trigger_conditions": {
+        "event": "first_frame_action"
+      },
+      "action": "instant_motion_impact_within_first_second",
+      "parameters": {
+        "impact_frame_window_seconds": {
+          "min": 0.4,
+          "median": 0.8,
+          "max": 1.2
+        }
+      },
+      "provenance": "OBSERVED",
+      "source_citation": "FP_TRAVEL_ENERGETIC_04, FP_PRODUCT_COMMERCIAL_03",
+      "exceptions_and_conflicts": "Do not apply to talkinghead_clean, podcast_emotional, or product_luxury."
+    },
+    {
+      "rule_id": "RULE_HOOK_03",
+      "name": "Contrarian Ego-Threat Hook",
+      "category": "Hook",
+      "style_scope": [
+        "talkinghead_highretention",
+        "podcast_highretention",
+        "educational_highretention"
+      ],
+      "trigger_conditions": {
+        "event": "first_sentence_statement"
+      },
+      "action": "slam_contrarian_claim_with_punch_in",
+      "parameters": {
+        "punch_in_scale": {
+          "min": 1.15,
+          "median": 1.2,
+          "max": 1.25
+        },
+        "audio_sfx_lead_time_seconds": {
+          "min": 0.0,
+          "median": 0.05,
+          "max": 0.1
+        }
+      },
+      "provenance": "OBSERVED",
+      "source_citation": "FP_TALKINGHEAD_HIGHRETENTION_02, FP_PODCAST_HIGHRETENTION_01",
+      "exceptions_and_conflicts": "Incompatible with podcast_emotional and talkinghead_cinematic."
+    },
+    {
+      "rule_id": "RULE_HOOK_04",
+      "name": "Specular Light Sweep Silhouette Reveal",
+      "category": "Hook",
+      "style_scope": [
+        "product_luxury",
+        "travel_cinematic"
+      ],
+      "trigger_conditions": {
+        "visual_state": "dark_frame_establishment"
+      },
+      "action": "sweep_specular_light_facet_across_silhouette",
+      "parameters": {
+        "sweep_duration_seconds": {
+          "min": 1.5,
+          "median": 2.2,
+          "max": 3.0
+        }
+      },
+      "provenance": "OBSERVED",
+      "source_citation": "FP_PRODUCT_LUXURY_01, FP_TRAVEL_CINEMATIC_01",
+      "exceptions_and_conflicts": "Incompatible with product_ugc and street_interview."
+    },
+    {
+      "rule_id": "RULE_PACING_01",
+      "name": "Beat-Locked Action Montage Cadence",
+      "category": "Pacing",
+      "style_scope": [
+        "travel_energetic",
+        "product_commercial"
+      ],
+      "trigger_conditions": {
+        "audio_track_type": "percussive_electronic"
+      },
+      "action": "snap_every_cut_to_music_downbeat_or_snare",
+      "parameters": {
+        "shot_duration_seconds": {
+          "min": 0.35,
+          "median": 0.75,
+          "max": 1.5
+        },
+        "target_bpm": {
+          "min": 125,
+          "median": 130,
+          "max": 140
+        }
+      },
+      "provenance": "OBSERVED",
+      "source_citation": "FP_TRAVEL_ENERGETIC_04, FP_PRODUCT_COMMERCIAL_03",
+      "exceptions_and_conflicts": "Incompatible with dialogue-driven styles (educational_clean, podcast_emotional)."
+    },
+    {
+      "rule_id": "RULE_PACING_02",
+      "name": "High-Retention Kinetic Jump-Cut Cadence",
+      "category": "Pacing",
+      "style_scope": [
+        "talkinghead_highretention",
+        "educational_highretention",
+        "product_ugc"
+      ],
+      "trigger_conditions": {
+        "dialogue_delivery": "spoken_explanation"
+      },
+      "action": "cut_visual_stimulus_frequently_to_prevent_decay",
+      "parameters": {
+        "shot_duration_seconds": {
+          "min": 0.6,
+          "median": 1.35,
+          "max": 2.2
+        },
+        "pattern_interrupt_interval_seconds": {
+          "min": 1.5,
+          "median": 2.2,
+          "max": 3.0
+        }
+      },
+      "provenance": "VERIFIED",
+      "source_citation": "TIKTOK_CREATIVE_CENTER_02, FP_TALKINGHEAD_HIGHRETENTION_02",
+      "exceptions_and_conflicts": "Incompatible with talkinghead_cinematic and travel_cinematic."
+    },
+    {
+      "rule_id": "RULE_PACING_03",
+      "name": "Cognitive Rhythmic Pacing Cadence",
+      "category": "Pacing",
+      "style_scope": [
+        "talkinghead_clean",
+        "educational_clean",
+        "podcast_clean"
+      ],
+      "trigger_conditions": {
+        "dialogue_delivery": "intellectual_instruction"
+      },
+      "action": "match_cuts_to_sentence_clauses_and_concept_shifts",
+      "parameters": {
+        "shot_duration_seconds": {
+          "min": 2.2,
+          "median": 3.5,
+          "max": 5.8
+        },
+        "pattern_interrupt_interval_seconds": {
+          "min": 3.5,
+          "median": 4.5,
+          "max": 6.0
+        }
+      },
+      "provenance": "OBSERVED",
+      "source_citation": "FP_TALKINGHEAD_CLEAN_01, FP_EDUCATIONAL_CLEAN_01",
+      "exceptions_and_conflicts": "Do not apply rapid jump cuts (<1.0s) in cognitive explainer styles."
+    },
+    {
+      "rule_id": "RULE_PACING_04",
+      "name": "Cinematic & Emotional Long-Take Cadence",
+      "category": "Pacing",
+      "style_scope": [
+        "travel_cinematic",
+        "travel_storytelling",
+        "talkinghead_cinematic",
+        "podcast_emotional",
+        "product_luxury"
+      ],
+      "trigger_conditions": {
+        "emotional_tone": "atmospheric_vulnerable_or_luxurious"
+      },
+      "action": "allow_unbroken_flowing_takes_without_jerky_cuts",
+      "parameters": {
+        "shot_duration_seconds": {
+          "min": 2.8,
+          "median": 4.2,
+          "max": 8.5
+        },
+        "pattern_interrupt_interval_seconds": {
+          "min": 4.0,
+          "median": 5.5,
+          "max": 7.5
+        }
+      },
+      "provenance": "OBSERVED",
+      "source_citation": "FP_TRAVEL_CINEMATIC_01, FP_PODCAST_EMOTIONAL_02, FP_PRODUCT_LUXURY_01",
+      "exceptions_and_conflicts": "Incompatible with talkinghead_highretention and product_ugc."
+    },
+    {
+      "rule_id": "RULE_PACING_05",
+      "name": "Aggressive Breath & Micro-Pause Removal",
+      "category": "Pacing",
+      "style_scope": [
+        "talkinghead_highretention",
+        "product_ugc",
+        "street_interview"
+      ],
+      "trigger_conditions": {
+        "silence_between_words_seconds": {
+          "min": 0.08,
+          "max": 2.0
+        }
+      },
+      "action": "splice_out_silent_inhalations_and_hesitations",
+      "parameters": {
+        "post_cut_silence_threshold_seconds": {
+          "min": 0.02,
+          "median": 0.04,
+          "max": 0.06
+        }
+      },
+      "provenance": "VERIFIED",
+      "source_citation": "TIKTOK_CREATIVE_CENTER_02, YOUTUBE_SHORTS_GUIDANCE_03",
+      "exceptions_and_conflicts": "FORBIDDEN on podcast_emotional and talkinghead_cinematic."
+    },
+    {
+      "rule_id": "RULE_PACING_06",
+      "name": "Vulnerability & Pause Preservation",
+      "category": "Pacing",
+      "style_scope": [
+        "podcast_emotional",
+        "talkinghead_cinematic",
+        "travel_storytelling"
+      ],
+      "trigger_conditions": {
+        "event": "emotional_reflection_or_sigh"
+      },
+      "action": "preserve_unbroken_silence_and_breathing_sighs",
+      "parameters": {
+        "preserved_silence_duration_seconds": {
+          "min": 0.8,
+          "median": 1.2,
+          "max": 1.8
+        }
+      },
+      "provenance": "VERIFIED",
+      "source_citation": "FP_PODCAST_EMOTIONAL_02, FP_TALKINGHEAD_CINEMATIC_04",
+      "exceptions_and_conflicts": "Incompatible with talkinghead_highretention."
+    },
+    {
+      "rule_id": "RULE_REFRAME_01",
+      "name": "Talking Head Subtle Digital Punch-In",
+      "category": "Reframing",
+      "style_scope": [
+        "talkinghead_clean",
+        "talkinghead_highretention",
+        "podcast_highretention"
+      ],
+      "trigger_conditions": {
+        "event": "sentence_emphasis_or_bullet_point"
+      },
+      "action": "apply_digital_scale_punch_in_centered_on_eyes",
+      "parameters": {
+        "scale_factor": {
+          "min": 1.08,
+          "median": 1.12,
+          "max": 1.16
+        }
+      },
+      "provenance": "EXPERIMENTAL",
+      "source_citation": "Internal geometric testing; needs A/B validation across screen sizes",
+      "exceptions_and_conflicts": "Do not scale above 1.18x if source video is under 1080p."
+    },
+    {
+      "rule_id": "RULE_REFRAME_02",
+      "name": "Comedic Deadpan Snap Zoom",
+      "category": "Reframing",
+      "style_scope": [
+        "talkinghead_funny",
+        "travel_funny",
+        "podcast_funny"
+      ],
+      "trigger_conditions": {
+        "event": "cynical_punchline_delivery"
+      },
+      "action": "snap_zoom_instantly_to_tight_facial_crop",
+      "parameters": {
+        "scale_factor": {
+          "min": 1.25,
+          "median": 1.35,
+          "max": 1.45
+        }
+      },
+      "provenance": "OBSERVED",
+      "source_citation": "FP_TALKINGHEAD_FUNNY_03, FP_TRAVEL_FUNNY_03",
+      "exceptions_and_conflicts": "Incompatible with luxury or clean academic styles."
+    },
+    {
+      "rule_id": "RULE_AUDIO_01",
+      "name": "Intentional Silence Pre-Punchline Audio Drop",
+      "category": "Audio",
+      "style_scope": [
+        "travel_funny",
+        "talkinghead_funny",
+        "travel_cinematic",
+        "podcast_highretention"
+      ],
+      "trigger_conditions": {
+        "event": "pre_punchline_or_revelation_marker"
+      },
+      "action": "drop_background_music_to_dead_silence_for_contrast",
+      "parameters": {
+        "silence_duration_seconds": {
+          "min": 0.4,
+          "median": 0.8,
+          "max": 1.4
+        }
+      },
+      "provenance": "OBSERVED",
+      "source_citation": "FP_TRAVEL_FUNNY_03, FP_TALKINGHEAD_FUNNY_03, FP_TRAVEL_CINEMATIC_01",
+      "exceptions_and_conflicts": "Do not apply in travel_energetic."
+    },
+    {
+      "rule_id": "RULE_AUDIO_02",
+      "name": "Sub-Bass Boom on Shocking Revelation",
+      "category": "Audio",
+      "style_scope": [
+        "podcast_highretention",
+        "talkinghead_highretention",
+        "product_commercial"
+      ],
+      "trigger_conditions": {
+        "event": "shocking_statistic_or_breakthrough"
+      },
+      "action": "trigger_low_frequency_sub_bass_drop",
+      "parameters": {
+        "sub_bass_frequency_hz": {
+          "min": 35,
+          "median": 45,
+          "max": 60
+        },
+        "duck_speech_volume_pct": 0.0
+      },
+      "provenance": "OBSERVED",
+      "source_citation": "FP_PODCAST_HIGHRETENTION_01, FP_PRODUCT_COMMERCIAL_03",
+      "exceptions_and_conflicts": "Incompatible with clean educational or emotional podcast styles."
+    },
+    {
+      "rule_id": "RULE_AUDIO_03",
+      "name": "Physical Foley Realism Layering",
+      "category": "Audio",
+      "style_scope": [
+        "travel_cinematic",
+        "travel_vlog",
+        "educational_documentary",
+        "product_luxury",
+        "product_cinematic"
+      ],
+      "trigger_conditions": {
+        "visual_action": "tactile_physical_event"
+      },
+      "action": "insert_isolated_tactile_foley_sound_effect",
+      "parameters": {
+        "foley_volume_relative_to_music": {
+          "min": 1.2,
+          "median": 1.5,
+          "max": 2.0
+        }
+      },
+      "provenance": "OBSERVED",
+      "source_citation": "FP_EDUCATIONAL_DOCUMENTARY_03, FP_PRODUCT_LUXURY_01, FP_PRODUCT_CINEMATIC_04",
+      "exceptions_and_conflicts": "None."
+    },
+    {
+      "rule_id": "RULE_TYPO_01",
+      "name": "Mobile UI Safe Zone Margin Enforcement",
+      "category": "Typography",
+      "style_scope": [
+        "all"
+      ],
+      "trigger_conditions": {
+        "screen_orientation": "9:16_vertical"
+      },
+      "action": "constrain_text_and_faces_within_safe_margins",
+      "parameters": {
+        "top_margin_pct": 12.0,
+        "bottom_margin_pct": 20.0,
+        "right_margin_pct": 15.0,
+        "left_margin_pct": 5.0
+      },
+      "provenance": "VERIFIED",
+      "source_citation": "META_CREATIVE_01, TIKTOK_CREATIVE_CENTER_02",
+      "exceptions_and_conflicts": "Universal mobile feed requirement."
+    },
+    {
+      "rule_id": "RULE_TYPO_02",
+      "name": "Kinetic Word-by-Word Karaoke Captions",
+      "category": "Typography",
+      "style_scope": [
+        "talkinghead_highretention",
+        "product_ugc",
+        "podcast_highretention",
+        "street_interview"
+      ],
+      "trigger_conditions": {
+        "dialogue_delivery": "fast_paced_speech"
+      },
+      "action": "render_single_word_pop_in_with_keyword_color_highlight",
+      "parameters": {
+        "words_per_card": {
+          "min": 1,
+          "median": 2,
+          "max": 3
+        },
+        "highlight_colors": [
+          "#FFFF00",
+          "#00FF66",
+          "#FF3333"
+        ]
+      },
+      "provenance": "OBSERVED",
+      "source_citation": "FP_TALKINGHEAD_HIGHRETENTION_02, FP_PRODUCT_UGC_02",
+      "exceptions_and_conflicts": "FORBIDDEN in product_luxury, travel_cinematic, and talkinghead_clean."
+    },
+    {
+      "rule_id": "RULE_TYPO_03",
+      "name": "Minimalist Lower-Third Serif Title",
+      "category": "Typography",
+      "style_scope": [
+        "travel_cinematic",
+        "travel_storytelling",
+        "talkinghead_cinematic",
+        "product_luxury",
+        "product_cinematic"
+      ],
+      "trigger_conditions": {
+        "event": "title_or_location_tag"
+      },
+      "action": "render_static_letterspaced_serif_title_with_soft_fade",
+      "parameters": {
+        "letter_spacing_tracking": {
+          "min": 200,
+          "median": 250,
+          "max": 300
+        },
+        "text_opacity_pct": {
+          "min": 75,
+          "median": 85,
+          "max": 95
+        }
+      },
+      "provenance": "OBSERVED",
+      "source_citation": "FP_TRAVEL_CINEMATIC_01, FP_PRODUCT_LUXURY_01",
+      "exceptions_and_conflicts": "Incompatible with direct response or meme styles."
+    },
+    {
+      "rule_id": "RULE_COLOR_01",
+      "name": "Portra 400 Filmic Halation Color Grade",
+      "category": "Color",
+      "style_scope": [
+        "travel_cinematic",
+        "talkinghead_cinematic",
+        "product_cinematic"
+      ],
+      "trigger_conditions": {
+        "visual_aesthetic": "cinematic_analogue"
+      },
+      "action": "apply_portra_tone_curve_halation_bloom_and_fine_grain",
+      "parameters": {
+        "lifted_blacks_offset": {
+          "min": 8,
+          "median": 12,
+          "max": 16
+        },
+        "halation_bloom_opacity": {
+          "min": 0.25,
+          "median": 0.32,
+          "max": 0.4
+        },
+        "grain_intensity": {
+          "min": 8,
+          "median": 10,
+          "max": 14
+        }
+      },
+      "provenance": "OBSERVED",
+      "source_citation": "FP_TRAVEL_CINEMATIC_01, FP_TALKINGHEAD_CINEMATIC_04",
+      "exceptions_and_conflicts": "FORBIDDEN on product_ugc and street_interview."
+    },
+    {
+      "rule_id": "RULE_COLOR_02",
+      "name": "Raw Native Mobile Authenticity Preservation",
+      "category": "Color",
+      "style_scope": [
+        "product_ugc",
+        "street_interview",
+        "travel_funny"
+      ],
+      "trigger_conditions": {
+        "visual_aesthetic": "peer_to_peer_authenticity"
+      },
+      "action": "preserve_raw_smartphone_lighting_and_exposure",
+      "parameters": {
+        "color_adjustments_allowed": "exposure_normalization_only"
+      },
+      "provenance": "VERIFIED",
+      "source_citation": "TIKTOK_CREATIVE_CENTER_02, FP_PRODUCT_UGC_02",
+      "exceptions_and_conflicts": "Incompatible with luxury and commercial styles."
+    },
+    {
+      "rule_id": "RULE_COLOR_03",
+      "name": "Kodak 2383 Hollywood Print Emulation",
+      "category": "Color",
+      "style_scope": [
+        "travel_cinematic",
+        "talkinghead_cinematic",
+        "narrative_film"
+      ],
+      "trigger_conditions": {
+        "visual_aesthetic": "hollywood_cinematic_print"
+      },
+      "action": "apply_kodak_2383_s_curve_and_cyan_shadow_warm_highlight_split",
+      "parameters": {
+        "contrast": 1.25,
+        "warm_highlight_tint": [
+          0.06,
+          0.03,
+          0.0
+        ],
+        "cyan_shadow_tint": [
+          0.0,
+          0.04,
+          0.08
+        ],
+        "subtractive_saturation": 1.2
+      },
+      "provenance": "VERIFIED",
+      "source_citation": "DEHANCER_02, MIXING_LIGHT_01",
+      "exceptions_and_conflicts": "Not for raw_authenticity or street_interview styles."
+    },
+    {
+      "rule_id": "RULE_COLOR_04",
+      "name": "Blockbuster Teal and Orange Split Complementary",
+      "category": "Color",
+      "style_scope": [
+        "travel_energetic",
+        "commercial_punchy",
+        "action_trailer"
+      ],
+      "trigger_conditions": {
+        "visual_aesthetic": "blockbuster_complementary"
+      },
+      "action": "separate_warm_skin_vectors_from_cyan_environmental_shadows",
+      "parameters": {
+        "skin_warmth_vector_deg": 58.0,
+        "shadow_cyan_vector_deg": 238.0,
+        "color_separation_contrast": 1.28
+      },
+      "provenance": "VERIFIED",
+      "source_citation": "STUDIOBINDER_03, LOWEPOST_05",
+      "exceptions_and_conflicts": "Avoid on documentary or historical vintage footage."
+    },
+    {
+      "rule_id": "RULE_COLOR_05",
+      "name": "Subtractive Density and Color Science Saturation",
+      "category": "Color",
+      "style_scope": [
+        "travel_cinematic",
+        "product_luxury",
+        "fashion_editorial"
+      ],
+      "trigger_conditions": {
+        "visual_aesthetic": "subtractive_film_density"
+      },
+      "action": "progressively_darken_luminance_as_chromaticity_saturates",
+      "parameters": {
+        "subtractive_density_factor": 1.35,
+        "highlight_desaturation_threshold": 0.85
+      },
+      "provenance": "VERIFIED",
+      "source_citation": "CULLEN_KELLY_06, FRAMEIO_INSIDER_06",
+      "exceptions_and_conflicts": "None. Universal best practice for high-end color grading."
+    },
+    {
+      "rule_id": "RULE_COLOR_06",
+      "name": "Bleach Bypass ENR Silver Retention Gritty Contrast",
+      "category": "Color",
+      "style_scope": [
+        "sports_intense",
+        "military_gritty",
+        "trailer_dramatic"
+      ],
+      "trigger_conditions": {
+        "visual_aesthetic": "bleach_bypass_gritty"
+      },
+      "action": "crush_shadows_retain_silver_halation_and_desaturate_midtones",
+      "parameters": {
+        "contrast_boost": 1.45,
+        "midtone_saturation": 0.62,
+        "microcontrast_radius": 8
+      },
+      "provenance": "VERIFIED",
+      "source_citation": "LOWEPOST_05, STUDIOBINDER_03",
+      "exceptions_and_conflicts": "Incompatible with wedding_luxury, travel_funny, or product_beauty."
+    },
+    {
+      "rule_id": "RULE_COLOR_07",
+      "name": "Vintage 1970s Warm Nostalgia Kodachrome",
+      "category": "Color",
+      "style_scope": [
+        "travel_nostalgic",
+        "lifestyle_cozy",
+        "music_retro"
+      ],
+      "trigger_conditions": {
+        "visual_aesthetic": "vintage_1970s_nostalgia"
+      },
+      "action": "lift_faded_blacks_cast_amber_highlights_and_soften_contrast",
+      "parameters": {
+        "black_point_lift": 14,
+        "amber_highlight_shift": [
+          0.12,
+          0.06,
+          -0.04
+        ],
+        "halation_bloom": 0.28
+      },
+      "provenance": "OBSERVED",
+      "source_citation": "DEHANCER_02, FILMIC_ARCHIVE_04",
+      "exceptions_and_conflicts": "Incompatible with high_tech_cyberpunk and clean_corporate."
+    },
+    {
+      "rule_id": "RULE_COLOR_08",
+      "name": "Neo-Tokyo Cyberpunk Electric Dual Complementary",
+      "category": "Color",
+      "style_scope": [
+        "night_vlog",
+        "urban_drift",
+        "electronic_music",
+        "cyberpunk"
+      ],
+      "trigger_conditions": {
+        "visual_aesthetic": "cyberpunk_night_neon"
+      },
+      "action": "push_deep_magenta_shadows_and_electric_cyan_neon_highlights",
+      "parameters": {
+        "shadow_magenta_tint": [
+          0.08,
+          -0.04,
+          0.16
+        ],
+        "highlight_cyan_tint": [
+          -0.06,
+          0.12,
+          0.15
+        ],
+        "contrast": 1.35
+      },
+      "provenance": "OBSERVED",
+      "source_citation": "STUDIOBINDER_03, GRADE_ATLAS_08",
+      "exceptions_and_conflicts": "Forbidden on daytime natural landscapes and traditional weddings."
+    },
+    {
+      "rule_id": "RULE_COLOR_09",
+      "name": "Fincher Neo-Noir Clinical Olive Green",
+      "category": "Color",
+      "style_scope": [
+        "mystery_thriller",
+        "true_crime",
+        "podcast_investigative"
+      ],
+      "trigger_conditions": {
+        "visual_aesthetic": "fincher_clinical_noir"
+      },
+      "action": "infuse_desaturated_olive_cyan_tint_across_midtones_with_deep_blacks",
+      "parameters": {
+        "olive_green_tint": [
+          -0.04,
+          0.06,
+          0.03
+        ],
+        "desaturation": 0.9,
+        "contrast": 1.28
+      },
+      "provenance": "VERIFIED",
+      "source_citation": "STUDIOBINDER_03, MIXING_LIGHT_01",
+      "exceptions_and_conflicts": "Incompatible with joyous celebrations and sunny travel reels."
+    },
+    {
+      "rule_id": "RULE_COLOR_10",
+      "name": "Fujifilm ETERNA Soft Pastel Minimalist",
+      "category": "Color",
+      "style_scope": [
+        "fashion_editorial",
+        "lifestyle_vlog",
+        "art_architecture"
+      ],
+      "trigger_conditions": {
+        "visual_aesthetic": "fuji_eterna_pastel"
+      },
+      "action": "soften_tonal_curve_desaturate_greens_and_maximize_shadow_latitude",
+      "parameters": {
+        "contrast": 0.92,
+        "saturation": 0.88,
+        "shadow_latitude_lift": 0.03
+      },
+      "provenance": "VERIFIED",
+      "source_citation": "FILMCONVERT_04, DEHANCER_02",
+      "exceptions_and_conflicts": "Not suitable for high_energy_action or sports."
+    },
+    {
+      "rule_id": "RULE_COLOR_11",
+      "name": "Royal Champagne Gold Festive Luxury",
+      "category": "Color",
+      "style_scope": [
+        "wedding_luxury_festive",
+        "sangeet_celebration",
+        "jewelry_commercial"
+      ],
+      "trigger_conditions": {
+        "visual_aesthetic": "royal_indian_wedding_festive"
+      },
+      "action": "boost_golden_warmth_saturate_jewel_tones_and_bloom_specular_jewelry",
+      "parameters": {
+        "golden_warmth": [
+          1.1,
+          1.03,
+          0.86
+        ],
+        "jewel_tone_saturation": 1.22,
+        "specular_halation_bloom": 0.3
+      },
+      "provenance": "VERIFIED",
+      "source_citation": "LOWEPOST_05, WEDDING_CINEMA_07",
+      "exceptions_and_conflicts": "Incompatible with cold dystopian or gritty action looks."
+    },
+    {
+      "rule_id": "RULE_COLOR_12",
+      "name": "Vectorscope Skin-Tone Vector Isolation and Protection",
+      "category": "Color",
+      "style_scope": [
+        "all"
+      ],
+      "trigger_conditions": {
+        "has_human_faces_or_skin": true
+      },
+      "action": "qualify_skin_tones_along_58_deg_I_line_and_mask_from_background_split",
+      "parameters": {
+        "skin_hue_center_deg": 58.0,
+        "skin_hue_tolerance_deg": 14.0,
+        "saturation_floor": 0.15
+      },
+      "provenance": "VERIFIED",
+      "source_citation": "ALEXIS_VAN_HURKMAN_07, MIXING_LIGHT_01",
+      "exceptions_and_conflicts": "None. Mandatory universal rule whenever human talent is in frame."
+    },
+    {
+      "rule_id": "RULE_LOOP_01",
+      "name": "Syntactic Seamless Audio Retention Loop",
+      "category": "Ending",
+      "style_scope": [
+        "talkinghead_highretention",
+        "educational_highretention",
+        "fitness_breakdown"
+      ],
+      "trigger_conditions": {
+        "script_structure": "loop_engineered"
+      },
+      "action": "connect_final_spoken_word_seamlessly_into_first_word",
+      "parameters": {
+        "target_average_percentage_viewed_pct": {
+          "min": 90.0,
+          "median": 110.0,
+          "max": 130.0
+        }
+      },
+      "provenance": "VERIFIED",
+      "source_citation": "YOUTUBE_SHORTS_GUIDANCE_03, FP_TALKINGHEAD_HIGHRETENTION_02",
+      "exceptions_and_conflicts": "Optional for storytelling or long narrative shorts."
+    },
+    {
+      "rule_id": "RULE_OVERLAY_01",
+      "name": "Documentary 3-Anchor Visual Overlay",
+      "category": "Visual",
+      "style_scope": [
+        "educational_documentary"
+      ],
+      "trigger_conditions": {
+        "narration_content": "geography_time_or_numerical_data"
+      },
+      "action": "substitute_talking_head_with_textured_map_chart_or_timeline",
+      "parameters": {
+        "paper_texture_overlay_opacity": {
+          "min": 0.1,
+          "median": 0.15,
+          "max": 0.2
+        },
+        "max_talking_head_screen_time_pct": 20.0
+      },
+      "provenance": "OBSERVED",
+      "source_citation": "FP_EDUCATIONAL_DOCUMENTARY_03, PRO_EDITING_STUDIES_04",
+      "exceptions_and_conflicts": "Applies strictly to documentary/investigative educational formats."
+    },
+    {
+      "rule_id": "RULE_AUDIO_04",
+      "name": "Layered Environmental Foley for Cinematic Immersion",
+      "category": "Audio",
+      "style_scope": [
+        "travel_cinematic",
+        "travel_storytelling",
+        "talkinghead_cinematic",
+        "product_cinematic"
+      ],
+      "trigger_conditions": {
+        "audio_composition": "solo_instrumental_neoclassical"
+      },
+      "action": "mix_subtle_environmental_foley_under_music_stem",
+      "parameters": {
+        "environmental_bed_volume_pct": {
+          "min": 15.0,
+          "median": 22.0,
+          "max": 28.0
+        },
+        "lowpass_cutoff_frequency_hz": {
+          "min": 1800,
+          "median": 2200,
+          "max": 2600
+        }
+      },
+      "provenance": "OBSERVED",
+      "source_citation": "BENCHMARK_AUTONOMOUS_RUN_01, FP_TRAVEL_CINEMATIC_01",
+      "exceptions_and_conflicts": "Incompatible with high_retention or comedic meme styles."
+    },
+    {
+      "rule_id": "RULE_PACING_07",
+      "name": "Bimodal Speed Contrast for Comedic Subversion",
+      "category": "Pacing",
+      "style_scope": [
+        "travel_funny",
+        "talkinghead_funny",
+        "podcast_funny"
+      ],
+      "trigger_conditions": {
+        "script_structure": "expectation_vs_reality"
+      },
+      "action": "enforce_steep_speed_differential_across_midpoint_needle_scratch",
+      "parameters": {
+        "act_1_slowmo_scale": {
+          "min": 1.15,
+          "median": 1.25,
+          "max": 1.35
+        },
+        "act_2_hyperspeed_scale": {
+          "min": 0.35,
+          "median": 0.42,
+          "max": 0.55
+        }
+      },
+      "provenance": "OBSERVED",
+      "source_citation": "BENCHMARK_AUTONOMOUS_RUN_01, FP_TRAVEL_FUNNY_03",
+      "exceptions_and_conflicts": "Restricted exclusively to comedic subversion / expectation-vs-reality archetypes."
+    },
+    {
+      "rule_id": "RULE_RENDER_01",
+      "name": "Pre-Rasterized Zero-Transfer Overlay Buffers",
+      "category": "Typography",
+      "style_scope": [
+        "all"
+      ],
+      "trigger_conditions": {
+        "render_backend": "hardware_mf_or_nvenc"
+      },
+      "action": "pre_rasterize_subtitles_to_png_to_bypass_cli_path_escaping",
+      "parameters": {
+        "alpha_blending_mode": "in_vram_overlay"
+      },
+      "provenance": "VERIFIED",
+      "source_citation": "BENCHMARK_AUTONOMOUS_RUN_01, PHASE_4_GPU_COMPOSITOR",
+      "exceptions_and_conflicts": "Universal rendering reliability rule."
+    },
+    {
+      "rule_id": "RULE_SUBTITLE_01",
+      "name": "CapCut Word-Level Kinetic Highlighting",
+      "category": "Typography",
+      "style_scope": [
+        "all"
+      ],
+      "trigger_conditions": {
+        "audio_speech_detected": true
+      },
+      "action": "highlight_current_spoken_word_with_high_contrast_pop",
+      "parameters": {
+        "active_scale_pct": {
+          "min": 105.0,
+          "median": 112.0,
+          "max": 120.0
+        },
+        "highlight_colors": [
+          "#FFE600",
+          "#00F5FF",
+          "#22C55E",
+          "#FFCC00"
+        ]
+      },
+      "provenance": "OBSERVED",
+      "source_citation": "CAPCUT_OFFICIAL_2026, SUBMAGIC_BENCHMARK_01, OPUSCLIP_PRESETS",
+      "exceptions_and_conflicts": "Disable pop scale in ultra-minimal luxury styles."
+    },
+    {
+      "rule_id": "RULE_SUBTITLE_02",
+      "name": "Genre-Matched Caption Palette and Safe-Zone Bounding",
+      "category": "Typography",
+      "style_scope": [
+        "all"
+      ],
+      "trigger_conditions": {
+        "platform": "instagram_reels_or_tiktok"
+      },
+      "action": "align_caption_palette_to_niche_and_anchor_above_bottom_ui",
+      "parameters": {
+        "vertical_center_pct": {
+          "min": 72.0,
+          "median": 76.0,
+          "max": 82.0
+        },
+        "bottom_margin_px": 280
+      },
+      "provenance": "VERIFIED",
+      "source_citation": "META_REELS_BEST_PRACTICES_2026, TIKTOK_CREATIVE_EXCHANGE",
+      "exceptions_and_conflicts": "Crucial for preventing interface occlusion."
+    },
+    {
+      "rule_id": "RULE_SHOWCASE_01",
+      "name": "Dual-Feed Before vs After 3D Card Layout",
+      "category": "Layout",
+      "style_scope": [
+        "editor_showcase_before_after"
+      ],
+      "trigger_conditions": {
+        "format": "editor_showcase"
+      },
+      "action": "composite_floating_3d_card_over_ambient_studio_backdrop_with_pip_raw_inset",
+      "parameters": {
+        "card_tilt_degrees": {
+          "min": -5.0,
+          "median": -3.5,
+          "max": -2.0
+        },
+        "corner_radius_px": 32,
+        "drop_shadow_blur": 16
+      },
+      "provenance": "OBSERVED",
+      "source_citation": "INSTAGRAM_REEL_DbYJygqB2F6",
+      "exceptions_and_conflicts": "Only apply to showcase / portfolio breakdowns."
+    },
+    {
+      "rule_id": "RULE_SHOWCASE_02",
+      "name": "Mixed Editorial Typography Hierarchy",
+      "category": "Typography",
+      "style_scope": [
+        "editor_showcase_before_after"
+      ],
+      "trigger_conditions": {
+        "visual_identity": "editorial_breakdown"
+      },
+      "action": "pair_bold_sans_serif_with_fluid_calligraphy_script_emphasis",
+      "parameters": {
+        "sans_weight": "bold",
+        "script_style": "italic_calligraphy",
+        "contrast_ratio": {
+          "min": 4.5,
+          "median": 7.0,
+          "max": 12.0
+        }
+      },
+      "provenance": "OBSERVED",
+      "source_citation": "INSTAGRAM_REEL_DbYJygqB2F6",
+      "exceptions_and_conflicts": "Do not use script font for entire sentence body; only for 1-2 emphasized words."
+    },
+    {
+      "rule_id": "RULE_SUBTITLE_03",
+      "name": "Speech-Gated Subtitle Cadence",
+      "category": "Typography",
+      "style_scope": [
+        "all"
+      ],
+      "trigger_conditions": {
+        "audio_transcription_energy": "null_or_ambient_only"
+      },
+      "action": "suppress_ghost_subtitles_on_non_vocal_audio_segments",
+      "parameters": {
+        "min_vocal_confidence": 0.65,
+        "allow_ghost_captions": false
+      },
+      "provenance": "VERIFIED",
+      "source_citation": "USER_DIRECTIVE_AUDIT_01, INSTAGRAM_REEL_DbYJygqB2F6",
+      "exceptions_and_conflicts": "Mandatory across all short-form content to preserve authenticity."
+    },
+    {
+      "rule_id": "RULE_VIDEOTTO_JUMPCUT_01",
+      "name": "Automatic Dead-Space and Silence Truncation",
+      "category": "Pacing",
+      "style_scope": [
+        "podcast_videotto_clipping",
+        "videotto_motion_explainer"
+      ],
+      "trigger_conditions": {
+        "pause_duration_seconds": {
+          "min": 0.7
+        }
+      },
+      "action": "truncate_silences_over_0_7s_with_clean_splice",
+      "parameters": {
+        "min_silence_duration_seconds": {
+          "min": 0.5,
+          "median": 0.7,
+          "max": 1.2
+        },
+        "padding_buffer_ms": {
+          "min": 60,
+          "median": 80,
+          "max": 120
+        }
+      },
+      "provenance": "VERIFIED",
+      "source_citation": "VIDEOTTO_OFFICIAL_DOCS_2026, VIDEOTTO_FAQS_2026",
+      "exceptions_and_conflicts": "Do not apply to podcast_emotional where vulnerable pauses are preserved."
+    },
+    {
+      "rule_id": "RULE_VIDEOTTO_BADTAKE_02",
+      "name": "Transcript-Driven Bad Take and Filler Strikeout",
+      "category": "Pacing",
+      "style_scope": [
+        "podcast_videotto_clipping",
+        "videotto_motion_explainer"
+      ],
+      "trigger_conditions": {
+        "transcript_anomaly": "repeated_start_or_stutter"
+      },
+      "action": "detect_and_eliminate_aborted_take_1_and_fillers",
+      "parameters": {
+        "target_tightening_pct": {
+          "min": 25.0,
+          "median": 38.0,
+          "max": 45.0
+        }
+      },
+      "provenance": "VERIFIED",
+      "source_citation": "VIDEOTTO_OFFICIAL_DOCS_2026, VIDEOTTO_JUMPCUTS_PREVIEW",
+      "exceptions_and_conflicts": "Only apply to conversational podcasts, explainers, and keynotes."
+    },
+    {
+      "rule_id": "RULE_VIDEOTTO_SPEAKER_03",
+      "name": "Active Speaker Dynamic 9:16 Reframing",
+      "category": "Layout",
+      "style_scope": [
+        "podcast_videotto_clipping"
+      ],
+      "trigger_conditions": {
+        "aspect_ratio": "16:9_to_9:16_reframe"
+      },
+      "action": "track_active_speaker_face_and_crop_smoothly_or_split_screen",
+      "parameters": {
+        "reframe_smoothing_window_frames": {
+          "min": 8,
+          "median": 12,
+          "max": 16
+        },
+        "split_screen_ratio": 0.5
+      },
+      "provenance": "VERIFIED",
+      "source_citation": "VIDEOTTO_OFFICIAL_DOCS_2026, VIDEOTTO_DEMO_2026",
+      "exceptions_and_conflicts": "Single speaker video should use punch-in crop rather than split-screen."
+    },
+    {
+      "rule_id": "RULE_VIDEOTTO_MOTION_04",
+      "name": "Stat and Big-Number Kinetic Reveal",
+      "category": "Motion",
+      "style_scope": [
+        "videotto_motion_explainer",
+        "educational_clean"
+      ],
+      "trigger_conditions": {
+        "spoken_content": "numerical_stat_or_currency_or_percentage"
+      },
+      "action": "render_big_number_reveal_card_with_stat_label",
+      "parameters": {
+        "card_duration_seconds": {
+          "min": 2.0,
+          "median": 3.0,
+          "max": 4.5
+        },
+        "pop_scale": {
+          "min": 1.05,
+          "median": 1.15,
+          "max": 1.25
+        }
+      },
+      "provenance": "VERIFIED",
+      "source_citation": "VIDEOTTO_MOTION_OFFICIAL_2026, VIDEOTTO_MOTION_FAQS",
+      "exceptions_and_conflicts": "Do not trigger on ordinary dates or mundane numbers."
+    },
+    {
+      "rule_id": "RULE_VIDEOTTO_SWEEP_05",
+      "name": "Kinetic Keyword Highlighter Sweep",
+      "category": "Typography",
+      "style_scope": [
+        "videotto_motion_explainer",
+        "podcast_videotto_clipping"
+      ],
+      "trigger_conditions": {
+        "keyword_emphasis": "thesis_or_punchline"
+      },
+      "action": "draw_kinetic_highlighter_bar_behind_emphasized_word",
+      "parameters": {
+        "sweep_duration_seconds": {
+          "min": 0.25,
+          "median": 0.35,
+          "max": 0.5
+        },
+        "highlight_color": "#F5CB5C"
+      },
+      "provenance": "VERIFIED",
+      "source_citation": "VIDEOTTO_MOTION_OFFICIAL_2026, VIDEOTTO_LANDING_HL_SWEEP",
+      "exceptions_and_conflicts": "Limit to maximum 1 highlighter sweep per 5-second sentence block."
+    },
+    {
+      "rule_id": "RULE_DEPTH_TEXT_BEHIND_01",
+      "name": "Depth Layering: Text Behind Foreground Subject",
+      "category": "Typography",
+      "style_scope": [
+        "talkinghead_cinematic",
+        "podcast_cinematic",
+        "editor_showcase"
+      ],
+      "trigger_conditions": {
+        "speaker_presence": "single_talking_head"
+      },
+      "action": "render_typography_on_z_layer_behind_subject_cutout",
+      "parameters": {
+        "text_occlusion_ratio": {
+          "min": 0.1,
+          "median": 0.25,
+          "max": 0.4
+        },
+        "drop_shadow_blur_px": {
+          "min": 15,
+          "median": 25,
+          "max": 35
+        }
+      },
+      "provenance": "VERIFIED",
+      "source_citation": "INSTAGRAM_REEL_DbYJygqB2F6, CAPCUT_PRO_DEPTH_EFFECTS",
+      "exceptions_and_conflicts": "Requires high-confidence subject segmentation mask."
+    },
+    {
+      "rule_id": "RULE_EDITORIAL_BACKDROP_02",
+      "name": "Editorial Color Block Split Backdrop",
+      "category": "Layout",
+      "style_scope": [
+        "talkinghead_cinematic",
+        "editor_showcase"
+      ],
+      "trigger_conditions": {
+        "visual_context": "talking_head_studio_replacement"
+      },
+      "action": "replace_mundane_background_with_dual_tone_editorial_blocks_and_grid",
+      "parameters": {
+        "primary_color": "#941B26",
+        "secondary_color": "#FFFFFF",
+        "grid_line_width_px": 2
+      },
+      "provenance": "VERIFIED",
+      "source_citation": "INSTAGRAM_REEL_DbYJygqB2F6",
+      "exceptions_and_conflicts": "Do not apply over outdoor scenic travel videos."
+    },
+    {
+      "rule_id": "RULE_SCRIPT_EMPHASIS_03",
+      "name": "Mixed Editorial Typography Hierarchy",
+      "category": "Typography",
+      "style_scope": [
+        "talkinghead_cinematic",
+        "editor_showcase"
+      ],
+      "trigger_conditions": {
+        "sentence_structure": "thesis_keyword_present"
+      },
+      "action": "pair_bold_sans_body_with_flowing_cursive_script_for_emphasis",
+      "parameters": {
+        "script_scale_ratio": 1.15,
+        "script_slant_degrees": 12.0
+      },
+      "provenance": "VERIFIED",
+      "source_citation": "INSTAGRAM_REEL_DbYJygqB2F6",
+      "exceptions_and_conflicts": "Limit script styling to 1-3 emphasis words per sentence."
+    },
+    {
+      "rule_id": "RULE_THEMATIC_BROLL_04",
+      "name": "Narrative Inflection B-Roll Cutaway",
+      "category": "Pacing",
+      "style_scope": [
+        "talkinghead_high_retention",
+        "podcast_high_retention",
+        "educational_documentary"
+      ],
+      "trigger_conditions": {
+        "vocal_cue": "action_or_memory_inflection"
+      },
+      "action": "insert_high_energy_broll_cutaway_for_1_to_2_seconds",
+      "parameters": {
+        "cutaway_duration_seconds": {
+          "min": 1.2,
+          "median": 1.8,
+          "max": 2.5
+        },
+        "transition_type": "hard_cut_or_whip_pan"
+      },
+      "provenance": "VERIFIED",
+      "source_citation": "INSTAGRAM_REEL_DbYJygqB2F6, TIKTOK_CREATIVE_CENTER_RETENTION",
+      "exceptions_and_conflicts": "Maintain unbroken speech audio during B-roll cutaway."
+    },
+    {
+      "rule_id": "RULE_MINIMAL_MOTION_01",
+      "name": "Minimalist Swiss Editorial Motion Aesthetics",
+      "category": "Motion Graphics",
+      "style_scope": [
+        "minimalist_editorial_motion",
+        "talkinghead_high_retention",
+        "showcase_editorial"
+      ],
+      "trigger_conditions": {
+        "visual_style": "minimalist_premium_editorial"
+      },
+      "action": "enforce_color_restraint_hairline_borders_and_35_percent_negative_space",
+      "parameters": {
+        "max_saturated_accent_colors": {
+          "min": 0,
+          "median": 1,
+          "max": 1
+        },
+        "negative_space_ratio_percent": {
+          "min": 30.0,
+          "median": 38.0,
+          "max": 50.0
+        },
+        "hairline_border_width_px": {
+          "min": 1,
+          "median": 1,
+          "max": 2
+        }
+      },
+      "provenance": "VERIFIED",
+      "source_citation": "SWISS_DESIGN_GRID_SYSTEMS, APPLE_PRODUCT_MOTION_STANDARDS, INSTAGRAM_REEL_DbYJygqB2F6",
+      "exceptions_and_conflicts": "Never use clashing multi-neon palettes; preserve generous margins and legibility."
+    }
+  ]
+}

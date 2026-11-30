@@ -1,0 +1,7 @@
+{
+  "source": "https://raw.githubusercontent.com/opencv/opencv/4.x/data/haarcascades/haarcascade_frontalface_default.xml",
+  "sha256": "0f7d4527844eb514d4a4948e822da90fbb16a34a0bbbbc6adc6498747a5aafb0",
+  "license": "Intel/OpenCV license preserved verbatim in the XML header",
+  "purpose": "Optional planning-only frontal face evidence, not tracking or segmentation",
+  "download_date": "2026-09-06"
+}

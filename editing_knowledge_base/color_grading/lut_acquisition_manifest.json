@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "policy": "Only assets with explicit redistribution-compatible rights may be imported. No URL or license is inferred.",
+  "last_reviewed": "2026-09-06",
+  "external_assets": [],
+  "unfilled_family_slots": [
+    "clean_natural", "social_creator", "portrait", "cinematic", "film", "travel",
+    "fashion_luxury", "moody_dramatic", "high_energy_fitness", "product_food",
+    "warm_romantic", "cool_modern", "vintage_nostalgic", "night_urban"
+  ],
+  "required_external_fields": [
+    "preset_id", "source", "author_vendor", "license", "source_url", "download_date",
+    "sha256", "family", "version"
+  ]
+}

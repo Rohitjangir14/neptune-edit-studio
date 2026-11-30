@@ -1,0 +1,25 @@
+fastapi>=0.100.0
+uvicorn>=0.23.0
+pydantic>=2.0.0
+requests>=2.28.0
+numpy>=1.24.0
+opencv-python>=4.8.0
+Pillow>=10.0.0
+faster-whisper>=1.0.0
+python-dotenv>=1.0.0
+scipy>=1.15.0
+soundfile>=0.13.0
+librosa>=0.10.0
+noisereduce>=3.0.0
+rembg>=2.0.0
+onnxruntime>=1.18.0
+moviepy>=2.0.0
+python-multipart>=0.0.6
+
+av>=14.0.0
+imageio-ffmpeg>=0.6.0
+
+# Typography shaping and font coverage (Hindi/English/Hinglish)
+uharfbuzz==0.56.1
+freetype-py==2.5.1
+fonttools>=4.0

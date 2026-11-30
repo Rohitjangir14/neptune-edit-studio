@@ -1,0 +1,879 @@
+{
+  "styles": [
+    {
+      "style_id": "clean_talking_head",
+      "name": "Clean Talking Head",
+      "description": "Professional, executive, and thought-leadership style emphasizing natural delivery, zero gimmicks, and high vocal clarity.",
+      "target_content": [
+        "leadership",
+        "business_advice",
+        "medical_legal",
+        "commentary"
+      ],
+      "hook_style": "Direct question or clear thesis statement without visual explosions.",
+      "pacing_tempo": "relaxed",
+      "cut_interval_range_sec": [
+        4.0,
+        7.0
+      ],
+      "b_roll_density_per_min": [
+        0,
+        2
+      ],
+      "silence_policy": "natural_breath",
+      "punch_in_frequency": "low",
+      "caption_defaults": {
+        "font_family": "Arial",
+        "font_size": 80,
+        "bold": false,
+        "italic": false,
+        "underline": false,
+        "text_color": "#FFFFFF",
+        "active_badge": false,
+        "position_y": 1150,
+        "align": "center"
+      },
+      "heading_banner": {
+        "enabled": false
+      },
+      "audio_treatment": {
+        "bgm_volume": 0.15,
+        "voice_volume": 1.0,
+        "ducking_depth": 0.4
+      },
+      "pacing_preferences": {
+        "min_gap_between_cuts_sec": 3.5,
+        "max_cuts_per_min": 10.0,
+        "preferred_cuts_per_min": 6.0
+      },
+      "transform_preferences": {
+        "punch_in_scale_multiplier": 1.08,
+        "min_gap_between_punch_ins_sec": 10.0,
+        "max_punch_ins_per_min": 3.0,
+        "preferred_punch_ins_per_min": 1.5
+      },
+      "b_roll_preferences": {
+        "min_gap_between_broll_sec": 8.0,
+        "preferred_broll_duration_sec": 3.0,
+        "max_broll_per_min": 2.0,
+        "preferred_broll_per_min": 1.0
+      },
+      "effect_budgets": {
+        "max_combined_effects_per_min": 4.0
+      },
+      "required_capabilities": {
+        "cut_and_ripple": "available_future_codex",
+        "punch_in": "supported",
+        "caption_highlight": "supported"
+      }
+    },
+    {
+      "style_id": "high_retention_kinetic",
+      "name": "High-Retention Kinetic",
+      "description": "Fast-paced, high-stimulus editing optimized for maximum watch time, rapid idea delivery, and energetic pacing (Hormozi style).",
+      "target_content": [
+        "fitness",
+        "sales",
+        "entrepreneurship",
+        "hacks",
+        "viral_take"
+      ],
+      "hook_style": "Immediate bold statement within 1.5s, large word popup, rapid punch-in.",
+      "pacing_tempo": "rapid_kinetic",
+      "cut_interval_range_sec": [
+        1.2,
+        2.5
+      ],
+      "b_roll_density_per_min": [
+        6,
+        12
+      ],
+      "silence_policy": "ruthless_trim",
+      "punch_in_frequency": "high",
+      "caption_defaults": {
+        "font_family": "Arial",
+        "font_size": 95,
+        "bold": true,
+        "italic": false,
+        "underline": false,
+        "text_color": "#FFFFFF",
+        "active_badge": true,
+        "highlight_color": "#EB0F6E",
+        "position_y": 950,
+        "align": "center"
+      },
+      "heading_banner": {
+        "enabled": true,
+        "title": "PROVEN STRATEGY",
+        "subtitle": "EPISODE RECAP",
+        "top_offset": 100,
+        "title_color": "#FF0055",
+        "pill_bg": "#FFE5EC"
+      },
+      "audio_treatment": {
+        "bgm_volume": 0.35,
+        "voice_volume": 1.0,
+        "ducking_depth": 0.65
+      },
+      "pacing_preferences": {
+        "min_gap_between_cuts_sec": 1.2,
+        "max_cuts_per_min": 30.0,
+        "preferred_cuts_per_min": 20.0
+      },
+      "transform_preferences": {
+        "punch_in_scale_multiplier": 1.15,
+        "min_gap_between_punch_ins_sec": 4.0,
+        "max_punch_ins_per_min": 8.0,
+        "preferred_punch_ins_per_min": 6.0
+      },
+      "b_roll_preferences": {
+        "min_gap_between_broll_sec": 3.0,
+        "preferred_broll_duration_sec": 2.0,
+        "max_broll_per_min": 12.0,
+        "preferred_broll_per_min": 8.0
+      },
+      "effect_budgets": {
+        "max_combined_effects_per_min": 16.0
+      },
+      "required_capabilities": {
+        "cut_and_ripple": "available_future_codex",
+        "punch_in": "supported",
+        "caption_highlight": "supported"
+      }
+    },
+    {
+      "style_id": "educational_explainer",
+      "name": "Educational Explainer",
+      "description": "Structured breakdown of a concept, system, or history with contextual visual cues, diagrams, and heading pill banners (Vox/Johnny Harris style).",
+      "target_content": [
+        "science",
+        "history",
+        "tech_explainer",
+        "finance",
+        "astrology",
+        "deep_concepts"
+      ],
+      "hook_style": "Context establishment + intriguing mystery or knowledge gap.",
+      "pacing_tempo": "structured_rhythmic",
+      "cut_interval_range_sec": [
+        2.5,
+        4.2
+      ],
+      "b_roll_density_per_min": [
+        4,
+        8
+      ],
+      "silence_policy": "balanced_breath",
+      "punch_in_frequency": "moderate",
+      "caption_defaults": {
+        "font_family": "Georgia",
+        "font_size": 85,
+        "bold": false,
+        "italic": true,
+        "underline": false,
+        "text_color": "#FFFFFF",
+        "active_badge": true,
+        "highlight_color": "#00F5D4",
+        "position_y": 1050,
+        "align": "center"
+      },
+      "heading_banner": {
+        "enabled": true,
+        "title": "DEEP DIVE",
+        "subtitle": "KEY LESSONS",
+        "top_offset": 120,
+        "title_color": "#B40028",
+        "pill_bg": "#FFDCE6EB"
+      },
+      "audio_treatment": {
+        "bgm_volume": 0.28,
+        "voice_volume": 1.0,
+        "ducking_depth": 0.5
+      }
+    },
+    {
+      "style_id": "storytelling_narrative",
+      "name": "Storytelling & Narrative",
+      "description": "Emotional journey focusing on personal struggle, character arc, turning points, and heartfelt payoff.",
+      "target_content": [
+        "personal_story",
+        "biography",
+        "case_study",
+        "life_lessons",
+        "vulnerability"
+      ],
+      "hook_style": "High-stakes moment dropped into media res ('It was 2 AM when the phone rang').",
+      "pacing_tempo": "dynamic_narrative",
+      "cut_interval_range_sec": [
+        2.0,
+        6.0
+      ],
+      "b_roll_density_per_min": [
+        3,
+        6
+      ],
+      "silence_policy": "preserve_dramatic_pauses",
+      "punch_in_frequency": "emotion_timed",
+      "caption_defaults": {
+        "font_family": "Georgia",
+        "font_size": 90,
+        "bold": false,
+        "italic": true,
+        "underline": false,
+        "text_color": "#FFFFFF",
+        "active_badge": false,
+        "position_y": 1100,
+        "align": "center"
+      },
+      "heading_banner": {
+        "enabled": false
+      },
+      "audio_treatment": {
+        "bgm_volume": 0.32,
+        "voice_volume": 1.0,
+        "ducking_depth": 0.6
+      },
+      "pacing_preferences": {
+        "min_gap_between_cuts_sec": 2.0,
+        "max_cuts_per_min": 15.0,
+        "preferred_cuts_per_min": 8.0
+      },
+      "transform_preferences": {
+        "punch_in_scale_multiplier": 1.1,
+        "min_gap_between_punch_ins_sec": 8.0,
+        "max_punch_ins_per_min": 4.0,
+        "preferred_punch_ins_per_min": 2.0
+      },
+      "b_roll_preferences": {
+        "min_gap_between_broll_sec": 6.0,
+        "preferred_broll_duration_sec": 3.0,
+        "max_broll_per_min": 6.0,
+        "preferred_broll_per_min": 4.0
+      },
+      "effect_budgets": {
+        "max_combined_effects_per_min": 6.0
+      },
+      "required_capabilities": {
+        "cut_and_ripple": "available_future_codex",
+        "punch_in": "supported",
+        "caption_highlight": "supported"
+      }
+    },
+    {
+      "style_id": "podcast_interview",
+      "name": "Podcast & Intimate Dialogue",
+      "description": "Conversation-first format focusing on genuine reactions, deep insights, and intimate microphone tone (Steven Bartlett / Diary of a CEO style).",
+      "target_content": [
+        "interview_clips",
+        "podcast_highlights",
+        "fireside_chats",
+        "dialogue"
+      ],
+      "hook_style": "Uncomfortable truth or profound realization stated quietly.",
+      "pacing_tempo": "organic_conversational",
+      "cut_interval_range_sec": [
+        3.0,
+        7.0
+      ],
+      "b_roll_density_per_min": [
+        0,
+        3
+      ],
+      "silence_policy": "hold_reflective_silence",
+      "punch_in_frequency": "low",
+      "caption_defaults": {
+        "font_family": "Arial",
+        "font_size": 75,
+        "bold": true,
+        "italic": false,
+        "underline": false,
+        "text_color": "#FFFFFF",
+        "active_badge": true,
+        "highlight_color": "#F59E0B",
+        "position_y": 1180,
+        "align": "center"
+      },
+      "heading_banner": {
+        "enabled": false
+      },
+      "audio_treatment": {
+        "bgm_volume": 0.18,
+        "voice_volume": 1.0,
+        "ducking_depth": 0.55
+      }
+    },
+    {
+      "style_id": "cinematic_luxury",
+      "name": "Cinematic & Dark Luxury",
+      "description": "High aesthetic elegance, film grain, moody lighting, refined serif typography, and atmospheric sound design (Iman Gadzhi style).",
+      "target_content": [
+        "luxury",
+        "lifestyle",
+        "high_finance",
+        "mindset",
+        "fashion"
+      ],
+      "hook_style": "Aesthetic slow-burn visual with commanding low-tempo vocal delivery.",
+      "pacing_tempo": "deliberate_cinematic",
+      "cut_interval_range_sec": [
+        3.5,
+        6.0
+      ],
+      "b_roll_density_per_min": [
+        4,
+        7
+      ],
+      "silence_policy": "preserve_deliberate_gaps",
+      "punch_in_frequency": "low",
+      "caption_defaults": {
+        "font_family": "Playfair",
+        "font_size": 88,
+        "bold": false,
+        "italic": true,
+        "underline": true,
+        "text_color": "#F3F4F6",
+        "active_badge": false,
+        "position_y": 1050,
+        "align": "center"
+      },
+      "heading_banner": {
+        "enabled": true,
+        "title": "THE MASTERMIND",
+        "subtitle": "VOLUME IV",
+        "top_offset": 140,
+        "title_color": "#E5E7EB",
+        "pill_bg": "#1F2937"
+      },
+      "audio_treatment": {
+        "bgm_volume": 0.25,
+        "voice_volume": 1.0,
+        "ducking_depth": 0.45
+      }
+    },
+    {
+      "style_id": "motivational_manifesto",
+      "name": "Motivational & Manifesto",
+      "description": "High-conviction speech with crescendo pacing, strong punchlines, and rhythmically synchronized visual cutaways.",
+      "target_content": [
+        "motivation",
+        "discipline",
+        "self_improvement",
+        "fitness_manifesto"
+      ],
+      "hook_style": "Direct confrontation of viewer's excuses.",
+      "pacing_tempo": "building_tempo",
+      "cut_interval_range_sec": [
+        1.8,
+        3.5
+      ],
+      "b_roll_density_per_min": [
+        5,
+        10
+      ],
+      "silence_policy": "trim_to_beat",
+      "punch_in_frequency": "high",
+      "caption_defaults": {
+        "font_family": "Arial",
+        "font_size": 100,
+        "bold": true,
+        "italic": false,
+        "underline": false,
+        "text_color": "#FFFFFF",
+        "active_badge": true,
+        "highlight_color": "#E11D48",
+        "position_y": 980,
+        "align": "center"
+      },
+      "heading_banner": {
+        "enabled": false
+      },
+      "audio_treatment": {
+        "bgm_volume": 0.4,
+        "voice_volume": 1.0,
+        "ducking_depth": 0.6
+      }
+    },
+    {
+      "style_id": "comedy_deadpan",
+      "name": "Comedy & Deadpan Meme",
+      "description": "Timing-sensitive humor relying on abrupt cuts, awkward silence holds, and sudden unexpected B-roll gags.",
+      "target_content": [
+        "humor",
+        "skits",
+        "memes",
+        "relatable_moments",
+        "parody"
+      ],
+      "hook_style": "Bizarre premise or everyday relatable annoyance.",
+      "pacing_tempo": "punchline_timed",
+      "cut_interval_range_sec": [
+        1.5,
+        5.0
+      ],
+      "b_roll_density_per_min": [
+        2,
+        6
+      ],
+      "silence_policy": "hold_awkward_silence",
+      "punch_in_frequency": "comedic_snap",
+      "caption_defaults": {
+        "font_family": "Arial",
+        "font_size": 85,
+        "bold": true,
+        "italic": false,
+        "underline": false,
+        "text_color": "#FFFFFF",
+        "active_badge": false,
+        "position_y": 1200,
+        "align": "center"
+      },
+      "heading_banner": {
+        "enabled": false
+      },
+      "audio_treatment": {
+        "bgm_volume": 0.2,
+        "voice_volume": 1.0,
+        "ducking_depth": 0.7
+      }
+    },
+    {
+      "style_id": "minimalist_editorial",
+      "name": "Minimalist & Editorial",
+      "description": "High whitespace, intentional pauses, and clean modern layout inspired by Ali Abdaal and Notion aesthetics.",
+      "target_content": [
+        "productivity",
+        "reading",
+        "study",
+        "minimalism",
+        "organization"
+      ],
+      "hook_style": "Soft, calm statement of a simple transformative habit.",
+      "pacing_tempo": "calm_editorial",
+      "cut_interval_range_sec": [
+        3.5,
+        6.5
+      ],
+      "b_roll_density_per_min": [
+        1,
+        4
+      ],
+      "silence_policy": "natural_breath",
+      "punch_in_frequency": "off",
+      "caption_defaults": {
+        "font_family": "Inter",
+        "font_size": 78,
+        "bold": false,
+        "italic": false,
+        "underline": true,
+        "text_color": "#111827",
+        "active_badge": false,
+        "position_y": 1150,
+        "align": "center"
+      },
+      "heading_banner": {
+        "enabled": true,
+        "title": "WEEKLY PROTOCOL",
+        "subtitle": "HABIT STACKING",
+        "top_offset": 120,
+        "title_color": "#1F2937",
+        "pill_bg": "#F3F4F6"
+      },
+      "audio_treatment": {
+        "bgm_volume": 0.2,
+        "voice_volume": 1.0,
+        "ducking_depth": 0.4
+      }
+    },
+    {
+      "style_id": "kinetic_typography",
+      "name": "Kinetic Typography",
+      "description": "Text-dominant presentation where dynamic animated captions and graphic typography carry 90% of the visual interest.",
+      "target_content": [
+        "quotes",
+        "statistics",
+        "manifestos",
+        "short_facts",
+        "voiceover_essays"
+      ],
+      "hook_style": "Single massive word appearing dead center.",
+      "pacing_tempo": "rapid_rhythmic",
+      "cut_interval_range_sec": [
+        0.8,
+        2.0
+      ],
+      "b_roll_density_per_min": [
+        1,
+        3
+      ],
+      "silence_policy": "ruthless_trim",
+      "punch_in_frequency": "high",
+      "caption_defaults": {
+        "font_family": "Arial",
+        "font_size": 110,
+        "bold": true,
+        "italic": false,
+        "underline": false,
+        "text_color": "#FFFFFF",
+        "active_badge": true,
+        "highlight_color": "#3B82F6",
+        "position_y": 920,
+        "align": "center"
+      },
+      "heading_banner": {
+        "enabled": false
+      },
+      "audio_treatment": {
+        "bgm_volume": 0.35,
+        "voice_volume": 1.0,
+        "ducking_depth": 0.5
+      }
+    },
+    {
+      "style_id": "product_showcase",
+      "name": "Product Showcase & Commercial",
+      "description": "Visual-heavy commercial demonstration highlighting concrete features, ergonomic details, and tangible benefits.",
+      "target_content": [
+        "gadgets",
+        "software",
+        "physical_goods",
+        "beauty",
+        "unboxing"
+      ],
+      "hook_style": "The product solving a frustrating everyday problem in 1 second.",
+      "pacing_tempo": "brisk_commercial",
+      "cut_interval_range_sec": [
+        1.8,
+        3.2
+      ],
+      "b_roll_density_per_min": [
+        8,
+        14
+      ],
+      "silence_policy": "ruthless_trim",
+      "punch_in_frequency": "moderate",
+      "caption_defaults": {
+        "font_family": "Inter",
+        "font_size": 82,
+        "bold": true,
+        "italic": false,
+        "underline": false,
+        "text_color": "#FFFFFF",
+        "active_badge": true,
+        "highlight_color": "#10B981",
+        "position_y": 1080,
+        "align": "center"
+      },
+      "heading_banner": {
+        "enabled": true,
+        "title": "INNOVATION SPOTLIGHT",
+        "subtitle": "DAILY ESSENTIALS",
+        "top_offset": 110,
+        "title_color": "#047857",
+        "pill_bg": "#D1FAE5"
+      },
+      "audio_treatment": {
+        "bgm_volume": 0.3,
+        "voice_volume": 1.0,
+        "ducking_depth": 0.5
+      }
+    },
+    {
+      "style_id": "ugc_native",
+      "name": "UGC & Raw Native",
+      "description": "Authentic, candid, native TikTok/Reels smartphone aesthetic with deliberately minimal artificial polish.",
+      "target_content": [
+        "vlog",
+        "haul",
+        "day_in_life",
+        "raw_review",
+        "behind_the_scenes"
+      ],
+      "hook_style": "Casual 'You guys won't believe what happened today'.",
+      "pacing_tempo": "natural_talking",
+      "cut_interval_range_sec": [
+        2.5,
+        4.5
+      ],
+      "b_roll_density_per_min": [
+        2,
+        5
+      ],
+      "silence_policy": "natural_breath",
+      "punch_in_frequency": "low",
+      "caption_defaults": {
+        "font_family": "Arial",
+        "font_size": 75,
+        "bold": true,
+        "italic": false,
+        "underline": false,
+        "text_color": "#FFFFFF",
+        "active_badge": false,
+        "position_y": 1220,
+        "align": "center"
+      },
+      "heading_banner": {
+        "enabled": false
+      },
+      "audio_treatment": {
+        "bgm_volume": 0.15,
+        "voice_volume": 1.0,
+        "ducking_depth": 0.4
+      }
+    },
+    {
+      "style_id": "documentary_deep_dive",
+      "name": "Documentary Deep-Dive",
+      "description": "Investigative, journalistic rigor with historical B-roll, newspaper clippings, location tags, and dramatic pacing.",
+      "target_content": [
+        "true_crime",
+        "business_scandals",
+        "history_mysteries",
+        "investigations"
+      ],
+      "hook_style": "The shocking climax or aftermath stated upfront.",
+      "pacing_tempo": "cinematic_suspense",
+      "cut_interval_range_sec": [
+        2.8,
+        5.0
+      ],
+      "b_roll_density_per_min": [
+        5,
+        9
+      ],
+      "silence_policy": "preserve_dramatic_pauses",
+      "punch_in_frequency": "moderate",
+      "caption_defaults": {
+        "font_family": "Georgia",
+        "font_size": 84,
+        "bold": false,
+        "italic": true,
+        "underline": false,
+        "text_color": "#F3F4F6",
+        "active_badge": false,
+        "position_y": 1080,
+        "align": "center"
+      },
+      "heading_banner": {
+        "enabled": true,
+        "title": "CONFIDENTIAL DOSSIER",
+        "subtitle": "CASE FILE #802",
+        "top_offset": 120,
+        "title_color": "#991B1B",
+        "pill_bg": "#FEE2E2"
+      },
+      "audio_treatment": {
+        "bgm_volume": 0.3,
+        "voice_volume": 1.0,
+        "ducking_depth": 0.6
+      }
+    },
+    {
+      "style_id": "beat_synced",
+      "name": "Beat-Synced Rhythmic",
+      "description": "Strict synchronization where cuts, text reveals, and visual overlays lock directly to musical transients.",
+      "target_content": [
+        "sports",
+        "travel_montage",
+        "hype_reels",
+        "cinematic_showreels"
+      ],
+      "hook_style": "Music riser followed by immediate beat drop on second 1.5.",
+      "pacing_tempo": "beat_locked",
+      "cut_interval_range_sec": [
+        0.75,
+        2.0
+      ],
+      "b_roll_density_per_min": [
+        8,
+        16
+      ],
+      "silence_policy": "trim_to_beat",
+      "punch_in_frequency": "high",
+      "caption_defaults": {
+        "font_family": "Arial",
+        "font_size": 95,
+        "bold": true,
+        "italic": false,
+        "underline": false,
+        "text_color": "#FFFFFF",
+        "active_badge": true,
+        "highlight_color": "#8B5CF6",
+        "position_y": 960,
+        "align": "center"
+      },
+      "heading_banner": {
+        "enabled": false
+      },
+      "audio_treatment": {
+        "bgm_volume": 0.45,
+        "voice_volume": 0.9,
+        "ducking_depth": 0.35
+      }
+    },
+    {
+      "style_id": "contrarian_take",
+      "name": "Contrarian & Hot Take",
+      "description": "High-urgency intellectual provocation challenging common consensus, demanding instant defense or agreement.",
+      "target_content": [
+        "hot_takes",
+        "debunking",
+        "industry_critique",
+        "myth_busting"
+      ],
+      "hook_style": "'Everything you've been told about X is completely wrong.'",
+      "pacing_tempo": "urgent_deliberate",
+      "cut_interval_range_sec": [
+        2.0,
+        3.8
+      ],
+      "b_roll_density_per_min": [
+        4,
+        7
+      ],
+      "silence_policy": "ruthless_trim",
+      "punch_in_frequency": "high",
+      "caption_defaults": {
+        "font_family": "Arial",
+        "font_size": 92,
+        "bold": true,
+        "italic": false,
+        "underline": true,
+        "text_color": "#FFFFFF",
+        "active_badge": true,
+        "highlight_color": "#EF4444",
+        "position_y": 980,
+        "align": "center"
+      },
+      "heading_banner": {
+        "enabled": true,
+        "title": "UNPOPULAR TRUTH",
+        "subtitle": "DEBUNKING THE MYTH",
+        "top_offset": 110,
+        "title_color": "#991B1B",
+        "pill_bg": "#FEE2E2"
+      },
+      "audio_treatment": {
+        "bgm_volume": 0.25,
+        "voice_volume": 1.0,
+        "ducking_depth": 0.5
+      }
+    },
+    {
+      "style_id": "tutorial_step_by_step",
+      "name": "Tutorial & Step-by-Step",
+      "description": "Clarity-first sequential guide with numbered markers, tool focuses, and outcome previews.",
+      "target_content": [
+        "how_to",
+        "recipes",
+        "coding",
+        "editing_tutorial",
+        "diy"
+      ],
+      "hook_style": "The finished result shown for 1.2 seconds: 'How to build X in 3 steps'.",
+      "pacing_tempo": "methodical_brisk",
+      "cut_interval_range_sec": [
+        2.2,
+        4.0
+      ],
+      "b_roll_density_per_min": [
+        6,
+        11
+      ],
+      "silence_policy": "ruthless_trim",
+      "punch_in_frequency": "moderate",
+      "caption_defaults": {
+        "font_family": "Inter",
+        "font_size": 84,
+        "bold": true,
+        "italic": false,
+        "underline": false,
+        "text_color": "#FFFFFF",
+        "active_badge": true,
+        "highlight_color": "#3B82F6",
+        "position_y": 1050,
+        "align": "center"
+      },
+      "heading_banner": {
+        "enabled": true,
+        "title": "STEP-BY-STEP",
+        "subtitle": "PRACTICAL GUIDE",
+        "top_offset": 110,
+        "title_color": "#1D4ED8",
+        "pill_bg": "#DBEAFE"
+      },
+      "audio_treatment": {
+        "bgm_volume": 0.22,
+        "voice_volume": 1.0,
+        "ducking_depth": 0.5
+      }
+    },
+    {
+      "style_id": "reference_derived_v1",
+      "name": "Reference-Derived Template",
+      "description": "Adaptive style dynamically initialized from reference reel observations and user adjustments.",
+      "target_content": [
+        "custom",
+        "reference_match",
+        "creator_reels"
+      ],
+      "hook_style": "Mirrors reference hook timing ratio (0-15% duration).",
+      "pacing_tempo": "adaptive_reference",
+      "cut_interval_range_sec": [
+        2.0,
+        5.0
+      ],
+      "b_roll_density_per_min": [
+        2,
+        6
+      ],
+      "silence_policy": "balanced_breath",
+      "punch_in_frequency": "moderate",
+      "pacing_preferences": {
+        "min_gap_between_cuts_sec": 2.0,
+        "max_cuts_per_min": 18.0,
+        "preferred_cuts_per_min": 12.0
+      },
+      "transform_preferences": {
+        "punch_in_scale_multiplier": 1.12,
+        "min_gap_between_punch_ins_sec": 6.0,
+        "max_punch_ins_per_min": 5.0,
+        "preferred_punch_ins_per_min": 3.0
+      },
+      "b_roll_preferences": {
+        "min_gap_between_broll_sec": 5.0,
+        "preferred_broll_duration_sec": 2.5,
+        "max_broll_per_min": 6.0,
+        "preferred_broll_per_min": 4.0
+      },
+      "effect_budgets": {
+        "max_combined_effects_per_min": 10.0
+      },
+      "required_capabilities": {
+        "cut_and_ripple": "available_future_codex",
+        "punch_in": "supported",
+        "caption_highlight": "supported",
+        "advanced_transition": "unsupported_in_current_renderer"
+      },
+      "caption_defaults": {
+        "font_family": "Arial",
+        "font_size": 85,
+        "bold": true,
+        "italic": false,
+        "underline": false,
+        "text_color": "#FFFFFF",
+        "active_badge": true,
+        "highlight_color": "#FFD700",
+        "position_y": 1050,
+        "align": "center"
+      },
+      "heading_banner": {
+        "enabled": false
+      },
+      "audio_treatment": {
+        "bgm_volume": 0.25,
+        "voice_volume": 1.0,
+        "ducking_depth": 0.5
+      }
+    }
+  ]
+}

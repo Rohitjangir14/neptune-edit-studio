@@ -1,0 +1,13 @@
+.neptune-look-editor{border:1px solid #46586c;border-radius:8px;padding:12px;margin:12px 0;overflow:hidden}
+.neptune-look-editor label{display:inline-flex!important;flex-direction:column;gap:4px;margin:6px;max-width:100%;vertical-align:top}
+.neptune-look-editor textarea{width:300px;max-width:100%;min-height:65px}
+.neptune-look-editor fieldset{margin:12px 0;border:1px solid #46586c}
+.neptune-look-editor [role=alert]{color:#ffb6aa;min-height:1.2em}
+.neptune-look-editor button,.neptune-look-editor select{margin:6px;max-width:100%}
+.neptune-look-editor .look-knot{display:flex;flex-wrap:wrap;align-items:end}
+.neptune-color-scopes{border:1px solid #46586c;border-radius:8px;padding:12px;margin:16px 0}
+.neptune-color-scopes .scope-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.neptune-color-scopes figure{min-width:0;margin:0}
+.neptune-color-scopes canvas{display:block;width:100%;height:auto;background:#101722}
+.neptune-color-scopes figcaption{font-weight:600;margin:8px 0}
+.neptune-color-scopes p{line-height:1.45}

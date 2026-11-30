@@ -1,0 +1,84 @@
+{
+  "preset_id": "moody_noir_01",
+  "display_name": "Moody Noir 01",
+  "category": "moody_dramatic",
+  "family": "moody_dramatic",
+  "strength_class": "STRONG",
+  "lut_file": "look.cube",
+  "description": "Low-key blue-black atmosphere with muted, separated color.",
+  "moods": [
+    "dark",
+    "moody",
+    "dramatic"
+  ],
+  "genres": [
+    "cinematic",
+    "documentary",
+    "fashion"
+  ],
+  "subjects": [
+    "person",
+    "night"
+  ],
+  "best_for": [
+    "NEEDS_MEDIUM_GRADE",
+    "NEEDS_STRONG_GRADE",
+    "FLAT",
+    "VERY_FLAT"
+  ],
+  "avoid_when": [
+    "OVEREXPOSED",
+    "HIGH_SATURATION"
+  ],
+  "preferred_subjects": [
+    "person",
+    "night"
+  ],
+  "character": {
+    "contrast": "strong",
+    "saturation": "muted",
+    "warmth": "cool",
+    "black_depth": "deep"
+  },
+  "min_intensity": 0.0,
+  "default_intensity": 1.0,
+  "max_intensity": 1.0,
+  "skin_safe": true,
+  "highlight_aggression": "moderate",
+  "red_aggression": "low",
+  "version": "3.0.0",
+  "enabled": true,
+  "license_source": "Neptune Edit Studio original asset; CC0-1.0",
+  "license_verified": true,
+  "reference_asset": false,
+  "library_role": "production_curated",
+  "stylization": "strong",
+  "search_intensities": [
+    0.8,
+    0.9,
+    1.0
+  ],
+  "replace_or_supplement_with_licensed": false,
+  "input_primaries": "bt709",
+  "input_transfer": "bt709",
+  "temperature_character": "cool",
+  "contrast_character": "strong",
+  "saturation_character": "muted",
+  "skin_behavior": "protected by shared compositor",
+  "highlight_behavior": "soft shoulder",
+  "shadow_behavior": "textured",
+  "red_behavior": "controlled",
+  "green_behavior": "controlled",
+  "preferred_source_conditions": [
+    "FLAT",
+    "LOW_SATURATION",
+    "LOW_CONTRAST",
+    "WASHED_BLACKS"
+  ],
+  "autonomous_min_intensity": 0.8,
+  "autonomous_max_intensity": 1.0,
+  "license": "CC0-1.0",
+  "source": "Neptune Edit Studio",
+  "hash": "3e6573fbf2a8a0c374fd4c4ad31578e6949be61a4d014aadedfbbae8482487c5",
+  "preview_file": "preview.png"
+}

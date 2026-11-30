@@ -1,0 +1,557 @@
+{
+  "catalog_version": "1.0.0",
+  "title": "Global Color Grading Intelligence & Platform Ranking Catalog",
+  "generated_at": "2026-09-03",
+  "top_ranked_platforms": [
+    {
+      "rank": 1,
+      "name": "Mixing Light",
+      "domain": "mixinglight.com",
+      "category": "Professional Colorist Authority",
+      "authority_score": 98.5,
+      "description": "The gold standard resource for working colorists in Hollywood, episodic television, and commercial finishing. Emphasizes color-managed workflows (ACES, DaVinci YRGB Color Managed), display-referred transformations, and non-destructive node architecture.",
+      "key_contributions": [
+        "ACES 1.3 display transforms",
+        "Fixed node tree architecture for rapid shot-matching",
+        "Subtractive density color modeling",
+        "HDR delivery standards (Dolby Vision, HLG)"
+      ],
+      "primary_tools": ["DaVinci Resolve Studio", "Baselight", "Nucoda"]
+    },
+    {
+      "rank": 2,
+      "name": "Dehancer",
+      "domain": "dehancer.com",
+      "category": "Photochemical & Analog Film Emulation",
+      "authority_score": 96.0,
+      "description": "The undisputed industry leader for authentic photochemical film emulation. Built on physical laboratory measurements of actual film stocks, developers, print papers, and optical phenomena.",
+      "key_contributions": [
+        "True optical halation (red dispersion around high-contrast edges)",
+        "Highlight bloom with spectral roll-off",
+        "Color head subtractive CMY print modeling",
+        "Kodak 2383 and Fuji 3513 print stock profiling"
+      ],
+      "primary_tools": ["Dehancer Pro", "OFX Film Profile Suite"]
+    },
+    {
+      "rank": 3,
+      "name": "StudioBinder",
+      "domain": "studiobinder.com",
+      "category": "Narrative Color Psychology & Director Palettes",
+      "authority_score": 94.0,
+      "description": "The definitive educational platform for narrative visual storytelling and color theory in cinema. Focuses on how directors like David Fincher, Wes Anderson, Christopher Nolan, and Denis Villeneuve manipulate human psychology with color palettes.",
+      "key_contributions": [
+        "Psychological color wheels (Warmth vs. Isolation, Nostalgia vs. Dystopia)",
+        "Fincher clinical green-cyan grading rules",
+        "Complementary and split-complementary color harmony frameworks",
+        "Monochromatic and discordance accents"
+      ],
+      "primary_tools": ["Visual Storytelling Guides", "Cinematography Breakdowns"]
+    },
+    {
+      "rank": 4,
+      "name": "FilmConvert Nitrate",
+      "domain": "filmconvert.com",
+      "category": "Sensor-Specific Film Stock Matching",
+      "authority_score": 92.5,
+      "description": "Pioneered camera-sensor-specific color profiling. Analyzes the exact spectral response of individual camera sensors (Sony FX3, ARRI Alexa, RED, Apple iPhone) to transform native digital sensor data into organic photochemical film response.",
+      "key_contributions": [
+        "Precision camera sensor LUT matching",
+        "Physical 6K scanned 35mm and 16mm grain structures",
+        "Cineon Log to film print curve translation"
+      ],
+      "primary_tools": ["FilmConvert Nitrate OFX", "CineMatch"]
+    },
+    {
+      "rank": 5,
+      "name": "Lowepost",
+      "domain": "lowepost.com",
+      "category": "High-End Masterclasses & Commercial Finishing",
+      "authority_score": 91.0,
+      "description": "High-end post-production training platform featuring real case studies from senior colorists on major feature films, high-budget commercials, and music videos.",
+      "key_contributions": [
+        "Commercial beauty grading and skin-texture refinement",
+        "Bleach bypass and ENR silver retention modeling",
+        "Look Design workflows in high dynamic range"
+      ],
+      "primary_tools": ["DaVinci Resolve", "Flame", "Baselight"]
+    },
+    {
+      "rank": 6,
+      "name": "Cullen Kelly / Frame.io Insider",
+      "domain": "cullenkelly.com",
+      "category": "Modern Color Science & Subtractive Color",
+      "authority_score": 90.0,
+      "description": "Senior colorist and color scientist known for breaking down complex mathematics into actionable, display-referred workflows. Leading proponent of subtractive saturation over additive digital boosting.",
+      "key_contributions": [
+        "Subtractive saturation: darkening colors as they saturate",
+        "Voyager Color Science and custom DCTL transforms",
+        "Separation of exposure, contrast, and color split"
+      ],
+      "primary_tools": ["DCTL Shaders", "DaVinci Resolve Color Management"]
+    },
+    {
+      "rank": 7,
+      "name": "Alexis Van Hurkman",
+      "domain": "colorcorrectionhandbook.com",
+      "category": "Fundamental Color Correction Bible",
+      "authority_score": 89.0,
+      "description": "Author of the 'Color Correction Handbook', the foundational textbook used by universities and professional post houses worldwide.",
+      "key_contributions": [
+        "Strict Order of Operations (Correction -> Shot Match -> Creative Grade)",
+        "Vectorscope Skin-Tone Line (58° I-Line) protection rule",
+        "Waveform monitor analysis for legal contrast and broadcast safe delivery"
+      ],
+      "primary_tools": ["Scopes (Waveform, Vectorscope, RGB Parade)"]
+    },
+    {
+      "rank": 8,
+      "name": "Lift Gamma Gain",
+      "domain": "liftgammagain.com",
+      "category": "Global Colorist Guild & Peer Review",
+      "authority_score": 87.5,
+      "description": "The premier global forum where professional colorists peer-review new camera profiles, stress-test LUTs, and discuss hardware monitoring calibration.",
+      "key_contributions": [
+        "Peer-reviewed LUT quality metrics (banding, inversion, clipping tests)",
+        "Monitor calibration standards (D65 white point, 100 nits SDR / 1000 nits HDR)"
+      ],
+      "primary_tools": ["Community Knowledge Base", "Hardware Standards"]
+    }
+  ],
+  "color_grading_profiles": {
+    "kodak_2383": {
+      "name": "Kodak 2383 Hollywood Print",
+      "category": "Cinematic Film Print",
+      "rule_id": "RULE_COLOR_03",
+      "description": "The signature Hollywood look used on 90% of cinema releases. Strong filmic S-curve, warm highlights, deep cyan-tinted shadows, and deep black roll-off.",
+      "matrix": {
+        "red_scale": 1.08,
+        "green_scale": 0.98,
+        "blue_scale": 0.88,
+        "shadow_tint": [0.0, 0.04, 0.08],
+        "highlight_tint": [0.06, 0.03, 0.0]
+      },
+      "tone_curve": {
+        "contrast": 1.25,
+        "lift": 0.0,
+        "gamma": 0.96,
+        "gain": 1.05
+      },
+      "subtractive_saturation": 1.20,
+      "halation": 0.15
+    },
+    "teal_orange": {
+      "name": "Blockbuster Teal & Orange Split",
+      "category": "Complementary Contrast",
+      "rule_id": "RULE_COLOR_04",
+      "description": "High-impact visual separation between warm skin tones (55-60 deg on vectorscope) and cool cyan environmental shadows (180 deg opposite).",
+      "matrix": {
+        "red_scale": 1.14,
+        "green_scale": 1.00,
+        "blue_scale": 0.82,
+        "shadow_tint": [-0.06, 0.05, 0.14],
+        "highlight_tint": [0.10, 0.04, -0.04]
+      },
+      "tone_curve": {
+        "contrast": 1.28,
+        "lift": -0.02,
+        "gamma": 0.98,
+        "gain": 1.08
+      },
+      "subtractive_saturation": 1.15,
+      "halation": 0.0
+    },
+    "subtractive_saturation": {
+      "name": "Cullen Kelly Subtractive Density",
+      "category": "Color Science",
+      "rule_id": "RULE_COLOR_05",
+      "description": "Mimics photochemical film dyes where colors get progressively darker as they saturate, avoiding electronic neon clipping and preserving highlight texture.",
+      "matrix": {
+        "red_scale": 1.02,
+        "green_scale": 1.01,
+        "blue_scale": 0.98,
+        "shadow_tint": [0.0, 0.0, 0.0],
+        "highlight_tint": [0.0, 0.0, 0.0]
+      },
+      "tone_curve": {
+        "contrast": 1.12,
+        "lift": 0.0,
+        "gamma": 1.0,
+        "gain": 1.0
+      },
+      "subtractive_saturation": 1.35,
+      "halation": 0.05
+    },
+    "bleach_bypass": {
+      "name": "Bleach Bypass / ENR Silver Retention",
+      "category": "High-Contrast Gritty",
+      "rule_id": "RULE_COLOR_06",
+      "description": "Replicates film developed without bleaching the silver halide crystals. Crushed blacks, gritty microcontrast, and desaturated midtones (-35%).",
+      "matrix": {
+        "red_scale": 0.95,
+        "green_scale": 0.95,
+        "blue_scale": 0.95,
+        "shadow_tint": [-0.02, -0.01, 0.02],
+        "highlight_tint": [0.02, 0.02, -0.01]
+      },
+      "tone_curve": {
+        "contrast": 1.45,
+        "lift": -0.05,
+        "gamma": 0.90,
+        "gain": 1.15
+      },
+      "saturation_scale": 0.62,
+      "halation": 0.0
+    },
+    "vintage_70s": {
+      "name": "Vintage 1970s Warm Nostalgia (Kodachrome)",
+      "category": "Vintage Analogue",
+      "rule_id": "RULE_COLOR_07",
+      "description": "Creamy amber-gold highlights, faded lifted blacks (+14 offset), olive-tinted shadows, and dreamy nostalgic warmth.",
+      "matrix": {
+        "red_scale": 1.12,
+        "green_scale": 1.04,
+        "blue_scale": 0.80,
+        "shadow_tint": [0.04, 0.06, -0.02],
+        "highlight_tint": [0.12, 0.06, -0.04]
+      },
+      "tone_curve": {
+        "contrast": 1.08,
+        "lift": 0.07,
+        "gamma": 1.02,
+        "gain": 0.98
+      },
+      "subtractive_saturation": 1.10,
+      "halation": 0.28
+    },
+    "cyberpunk_neon": {
+      "name": "Neo-Tokyo Cyberpunk / Electric Dual",
+      "category": "Stylized Nighttime",
+      "rule_id": "RULE_COLOR_08",
+      "description": "Deep purple-magenta shadows with electric cyan highlights. Hyper-contrast punch optimized for nighttime neon cityscapes.",
+      "matrix": {
+        "red_scale": 1.10,
+        "green_scale": 0.88,
+        "blue_scale": 1.22,
+        "shadow_tint": [0.08, -0.04, 0.16],
+        "highlight_tint": [-0.06, 0.12, 0.15]
+      },
+      "tone_curve": {
+        "contrast": 1.35,
+        "lift": -0.04,
+        "gamma": 0.94,
+        "gain": 1.12
+      },
+      "subtractive_saturation": 1.25,
+      "halation": 0.35
+    },
+    "fincher_green": {
+      "name": "Fincher Neo-Noir Clinical Green",
+      "category": "Moody Psychological",
+      "rule_id": "RULE_COLOR_09",
+      "description": "David Fincher signature psychological mood (Seven, Fight Club, The Social Network). Low-key contrast, desaturated olive-cyan midtones, deep clean blacks.",
+      "matrix": {
+        "red_scale": 0.94,
+        "green_scale": 1.05,
+        "blue_scale": 0.92,
+        "shadow_tint": [-0.04, 0.06, 0.03],
+        "highlight_tint": [-0.02, 0.04, -0.02]
+      },
+      "tone_curve": {
+        "contrast": 1.28,
+        "lift": -0.02,
+        "gamma": 0.94,
+        "gain": 1.04
+      },
+      "subtractive_saturation": 0.90,
+      "halation": 0.0
+    },
+    "fuji_eterna": {
+      "name": "Fujifilm ETERNA Pastel Minimalist",
+      "category": "Soft Editorial",
+      "rule_id": "RULE_COLOR_10",
+      "description": "Fuji ETERNA 8543 motion picture stock. Low-contrast gentle tone curve, soft organic greens, high shadow latitude, and delicate skin tones.",
+      "matrix": {
+        "red_scale": 1.01,
+        "green_scale": 1.03,
+        "blue_scale": 0.96,
+        "shadow_tint": [-0.02, 0.02, 0.01],
+        "highlight_tint": [0.02, 0.01, -0.01]
+      },
+      "tone_curve": {
+        "contrast": 0.92,
+        "lift": 0.03,
+        "gamma": 1.05,
+        "gain": 0.98
+      },
+      "subtractive_saturation": 0.88,
+      "halation": 0.10
+    },
+    "royal_champagne": {
+      "name": "Royal Champagne Gold / Sangeet Luxury",
+      "category": "Wedding & Celebration",
+      "rule_id": "RULE_COLOR_11",
+      "description": "Indian royal wedding & festive celebration grade. Rich warm golden highlights, vibrant jewel-tone emeralds and pinks, specular jewelry halation bloom.",
+      "matrix": {
+        "red_scale": 1.10,
+        "green_scale": 1.03,
+        "blue_scale": 0.86,
+        "shadow_tint": [0.03, 0.02, -0.04],
+        "highlight_tint": [0.12, 0.06, -0.02]
+      },
+      "tone_curve": {
+        "contrast": 1.18,
+        "lift": 0.02,
+        "gamma": 1.00,
+        "gain": 1.06
+      },
+      "subtractive_saturation": 1.22,
+      "halation": 0.30
+    },
+    "portra_400": {
+      "name": "Kodak Portra 400 Golden Halation",
+      "category": "Cinematic Analogue",
+      "rule_id": "RULE_COLOR_01",
+      "description": "Iconic portrait and travel film stock. Natural skin-tone warmth, smooth highlight roll-off, and subtle organic halation.",
+      "matrix": {
+        "red_scale": 1.09,
+        "green_scale": 1.00,
+        "blue_scale": 0.92,
+        "shadow_tint": [0.02, 0.01, -0.03],
+        "highlight_tint": [0.08, 0.04, -0.02]
+      },
+      "tone_curve": {
+        "contrast": 1.15,
+        "lift": 0.04,
+        "gamma": 1.01,
+        "gain": 1.04
+      },
+      "subtractive_saturation": 1.16,
+      "halation": 0.22
+    },
+    "cinematic_master": {
+      "name": "Cinematic Master Rec.709",
+      "category": "Cinematic Portrait & Architecture",
+      "rule_id": "RULE_COLOR_12",
+      "description": "Full Rec.709 dynamic range expansion, warm golden-rose skin tone isolation, neutral alabaster highlights, deep espresso shadows, and vibrant jewel-tone saturation.",
+      "matrix": {
+        "red_scale": 1.05,
+        "green_scale": 1.00,
+        "blue_scale": 0.94,
+        "shadow_tint": [0.02, -0.01, -0.02],
+        "highlight_tint": [0.02, 0.01, -0.01]
+      },
+      "tone_curve": {
+        "contrast": 1.20,
+        "lift": 0.0,
+        "gamma": 1.0,
+        "gain": 1.05,
+        "input_black": 0.20,
+        "input_white": 0.82
+      },
+      "saturation_scale": 1.50,
+      "subtractive_saturation": 1.20,
+      "halation": 0.0
+    },
+    "rec709_log_expansion": {
+      "name": "Rec.709 Flat / Log Expansion",
+      "category": "Sensor & Log Normalization",
+      "rule_id": "RULE_COLOR_02",
+      "description": "Mathematical Rec.709 de-milking transformation for flat, log, or compressed dynamic range source footage.",
+      "matrix": {
+        "red_scale": 1.0,
+        "green_scale": 1.0,
+        "blue_scale": 1.0,
+        "shadow_tint": [0.0, 0.0, 0.0],
+        "highlight_tint": [0.0, 0.0, 0.0]
+      },
+      "tone_curve": {
+        "contrast": 1.10,
+        "lift": 0.0,
+        "gamma": 1.0,
+        "gain": 1.0,
+        "input_black": 0.20,
+        "input_white": 0.82
+      },
+      "saturation_scale": 1.30,
+      "subtractive_saturation": 1.0,
+      "halation": 0.0
+    },
+    "warm_rose": {
+      "name": "Warm Golden Rose Portrait",
+      "category": "Portrait & Fashion",
+      "rule_id": "RULE_COLOR_12",
+      "description": "Flattering golden-rose portrait grade designed for Indian skin tones, traditional bridal wear, and warm architectural lighting.",
+      "matrix": {
+        "red_scale": 1.08,
+        "green_scale": 1.01,
+        "blue_scale": 0.92,
+        "shadow_tint": [0.03, 0.0, -0.03],
+        "highlight_tint": [0.04, 0.02, -0.01]
+      },
+      "tone_curve": {
+        "contrast": 1.15,
+        "lift": 0.02,
+        "gamma": 1.0,
+        "gain": 1.04
+      },
+      "saturation_scale": 1.35,
+      "subtractive_saturation": 1.15,
+      "halation": 0.10
+    },
+    "neutral_corrected": {
+      "name": "Neutral Clean Corrected",
+      "category": "Reference Baseline",
+      "rule_id": "RULE_COLOR_00",
+      "description": "Clean, natural, distortion-free baseline color with balanced midtones and preserved highlight texture.",
+      "matrix": {
+        "red_scale": 1.0,
+        "green_scale": 1.0,
+        "blue_scale": 1.0,
+        "shadow_tint": [0.0, 0.0, 0.0],
+        "highlight_tint": [0.0, 0.0, 0.0]
+      },
+      "tone_curve": {
+        "contrast": 1.05,
+        "lift": 0.0,
+        "gamma": 1.0,
+        "gain": 1.0
+      },
+      "saturation_scale": 1.05,
+      "subtractive_saturation": 1.0,
+      "halation": 0.0
+    },
+    "cinematic_warm": {
+      "name": "Cinematic Warm Gold",
+      "category": "Cinematic Narrative",
+      "rule_id": "RULE_COLOR_03",
+      "description": "Rich golden complexion, controlled fabric reds, deep espresso shadows, gentle warm highlights, and restrained greens.",
+      "matrix": {
+        "red_scale": 1.06,
+        "green_scale": 1.00,
+        "blue_scale": 0.90,
+        "shadow_tint": [-0.02, 0.02, 0.06],
+        "highlight_tint": [0.05, 0.03, -0.01]
+      },
+      "tone_curve": {
+        "contrast": 1.18,
+        "lift": -0.01,
+        "gamma": 0.98,
+        "gain": 1.04
+      },
+      "saturation_scale": 1.25,
+      "subtractive_saturation": 1.20,
+      "halation": 0.08
+    },
+    "cinematic_cool": {
+      "name": "Cinematic Cool Atmospheric",
+      "category": "Cinematic Narrative",
+      "rule_id": "RULE_COLOR_07",
+      "description": "Subtle cool environmental shadows with protected natural warm skin and restrained global saturation.",
+      "matrix": {
+        "red_scale": 0.94,
+        "green_scale": 1.00,
+        "blue_scale": 1.12,
+        "shadow_tint": [-0.04, 0.02, 0.08],
+        "highlight_tint": [0.01, 0.01, 0.02]
+      },
+      "tone_curve": {
+        "contrast": 1.15,
+        "lift": 0.0006,
+        "gamma": 1.0,
+        "gain": 1.02
+      },
+      "saturation_scale": 1.10,
+      "subtractive_saturation": 1.15,
+      "halation": 0.02
+    },
+    "clean_social": {
+      "name": "Clean Punchy Social",
+      "category": "Commercial & Social",
+      "rule_id": "RULE_COLOR_08",
+      "description": "Bright, punchy midtones, crisp selective vibrance, radiant clean skin, and moderate contrast for mobile screens.",
+      "matrix": {
+        "red_scale": 1.02,
+        "green_scale": 1.01,
+        "blue_scale": 1.00,
+        "shadow_tint": [0.0, 0.0, 0.0],
+        "highlight_tint": [0.02, 0.01, 0.0]
+      },
+      "tone_curve": {
+        "contrast": 1.15,
+        "lift": 0.01,
+        "gamma": 1.02,
+        "gain": 1.06
+      },
+      "saturation_scale": 1.30,
+      "subtractive_saturation": 1.05,
+      "halation": 0.0
+    },
+    "moody": {
+      "name": "Moody Nordic Noir",
+      "category": "Dramatic & Moody",
+      "rule_id": "RULE_COLOR_09",
+      "description": "Slightly underexposed aesthetic, deep rich shadows, desaturated cool backdrop with preserved face luminance.",
+      "matrix": {
+        "red_scale": 0.98,
+        "green_scale": 1.00,
+        "blue_scale": 0.96,
+        "shadow_tint": [-0.03, 0.01, 0.04],
+        "highlight_tint": [0.03, 0.01, -0.02]
+      },
+      "tone_curve": {
+        "contrast": 1.28,
+        "lift": -0.04,
+        "gamma": 0.94,
+        "gain": 0.96
+      },
+      "saturation_scale": 0.95,
+      "subtractive_saturation": 1.25,
+      "halation": 0.03
+    },
+    "golden_warm": {
+      "name": "Golden Hour Outdoor",
+      "category": "Warm Daylight",
+      "rule_id": "RULE_COLOR_10",
+      "description": "Luminous outdoor golden hour warmth, rich golds and reds, and smooth highlight compression.",
+      "matrix": {
+        "red_scale": 1.10,
+        "green_scale": 1.02,
+        "blue_scale": 0.88,
+        "shadow_tint": [0.02, 0.01, -0.02],
+        "highlight_tint": [0.06, 0.04, -0.02]
+      },
+      "tone_curve": {
+        "contrast": 1.16,
+        "lift": 0.01,
+        "gamma": 1.0,
+        "gain": 1.05
+      },
+      "saturation_scale": 1.35,
+      "subtractive_saturation": 1.18,
+      "halation": 0.12
+    },
+    "natural_punch": {
+      "name": "Natural Punch Vivid",
+      "category": "High-Fidelity Punch",
+      "rule_id": "RULE_COLOR_11",
+      "description": "Strong dynamic contrast and rich true-to-life colors with minimal artificial hue rotation.",
+      "matrix": {
+        "red_scale": 1.02,
+        "green_scale": 1.01,
+        "blue_scale": 1.00,
+        "shadow_tint": [0.0, 0.0, 0.0],
+        "highlight_tint": [0.0, 0.0, 0.0]
+      },
+      "tone_curve": {
+        "contrast": 1.25,
+        "lift": -0.01,
+        "gamma": 0.98,
+        "gain": 1.05
+      },
+      "saturation_scale": 1.35,
+      "subtractive_saturation": 1.10,
+      "halation": 0.0
+    }
+  }
+}

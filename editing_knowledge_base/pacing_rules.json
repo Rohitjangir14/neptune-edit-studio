@@ -1,0 +1,110 @@
+{
+  "schema_version": "1.0.0",
+  "catalog_name": "Neptune Pacing Intelligence Rules",
+  "rules": [
+    {
+      "rule_id": "pacing.remove_dead_air",
+      "version": "1.0.0",
+      "category": "pacing",
+      "priority": 700,
+      "required_observations": ["pause_classification", "transcript_words"],
+      "optional_observations": ["story_signals", "audio_energy", "user_markers"],
+      "unknown_data_policy": "ABSTAIN",
+      "supported_signal_types": ["DEAD_AIR"],
+      "supported_action_types": ["REMOVE_RANGE"],
+      "story_signal_dependencies": ["HOOK", "KEY_STATEMENT", "EMOTIONAL_MOMENT", "CTA", "ENDING"],
+      "capability_requirements": ["timeline_cut", "audio_ripple"],
+      "tunable_parameters": {
+        "minimum_dead_air_ms": 850,
+        "pre_padding_ms": 80,
+        "post_padding_ms": 120,
+        "min_cut_duration_ms": 200,
+        "default_confidence": 0.90,
+        "default_editorial_benefit": 0.85
+      },
+      "explanation_template": "Detected {duration_sec:.2f}s of confirmed eligible dead air from {start_sec:.2f}s to {end_sec:.2f}s. Proposing conservative REMOVE_RANGE candidate with {pre_padding_ms}ms / {post_padding_ms}ms speech padding."
+    },
+    {
+      "rule_id": "pacing.tighten_hesitation",
+      "version": "1.0.0",
+      "category": "pacing",
+      "priority": 680,
+      "required_observations": ["hesitation_intervals", "transcript_words"],
+      "optional_observations": ["story_signals"],
+      "unknown_data_policy": "ABSTAIN",
+      "supported_signal_types": ["HESITATION"],
+      "supported_action_types": ["REMOVE_RANGE"],
+      "story_signal_dependencies": ["HOOK", "KEY_STATEMENT", "EMOTIONAL_MOMENT", "CTA", "ENDING"],
+      "capability_requirements": ["timeline_cut", "audio_ripple"],
+      "tunable_parameters": {
+        "min_filler_duration_ms": 250,
+        "story_overlap_penalty": 0.3,
+        "pre_padding_ms": 40,
+        "post_padding_ms": 40,
+        "default_confidence": 0.82,
+        "default_editorial_benefit": 0.75
+      },
+      "explanation_template": "Detected expendable hesitation '{token}' at {start_sec:.2f}s-{end_sec:.2f}s. Proposing conservative REMOVE_RANGE candidate with safe boundary."
+    },
+    {
+      "rule_id": "pacing.static_section",
+      "version": "1.0.0",
+      "category": "pacing",
+      "priority": 620,
+      "required_observations": ["visual_stability"],
+      "optional_observations": ["broll_overlays", "shot_boundaries"],
+      "unknown_data_policy": "ABSTAIN",
+      "supported_signal_types": ["STATIC_SECTION"],
+      "supported_action_types": [],
+      "story_signal_dependencies": [],
+      "capability_requirements": [],
+      "tunable_parameters": {
+        "static_duration_threshold_ms": 4000,
+        "min_confidence": 0.70,
+        "default_importance": 0.80
+      },
+      "explanation_template": "Visually static section detected between {start_sec:.2f}s and {end_sec:.2f}s (duration: {duration_sec:.2f}s) without camera/framing changes or B-roll."
+    },
+    {
+      "rule_id": "pacing.content_energy",
+      "version": "1.0.0",
+      "category": "pacing",
+      "priority": 640,
+      "required_observations": ["speech_rate"],
+      "optional_observations": ["audio_energy", "story_signals", "emotion_annotations"],
+      "unknown_data_policy": "ABSTAIN",
+      "supported_signal_types": ["PACING_FAST", "PACING_NORMAL", "PACING_SLOW"],
+      "supported_action_types": [],
+      "story_signal_dependencies": ["HOOK", "EMOTIONAL_MOMENT", "KEY_STATEMENT", "CTA"],
+      "capability_requirements": [],
+      "tunable_parameters": {
+        "fast_wpm_threshold": 170,
+        "slow_wpm_threshold": 120,
+        "high_energy_threshold": 0.75,
+        "low_energy_threshold": 0.30,
+        "default_confidence": 0.85
+      },
+      "explanation_template": "Section pacing evaluated as {pacing_character} based on speech rate ({wpm:.1f} WPM), energy ({energy:.2f}), and story signals."
+    },
+    {
+      "rule_id": "pacing.cut_cooldown",
+      "version": "1.0.0",
+      "category": "pacing",
+      "priority": 780,
+      "required_observations": ["candidate_cuts"],
+      "optional_observations": [],
+      "unknown_data_policy": "ABSTAIN",
+      "supported_signal_types": [],
+      "supported_action_types": ["REMOVE_RANGE", "SPLIT_CLIP"],
+      "story_signal_dependencies": [],
+      "capability_requirements": [],
+      "tunable_parameters": {
+        "min_cut_spacing_ms": 1000,
+        "min_shot_duration_ms": 1500,
+        "window_duration_ms": 3000,
+        "max_cuts_in_window": 2
+      },
+      "explanation_template": "Enforced cut cooldown spacing (min {min_cut_spacing_ms}ms) across {candidate_count} candidates. Retained {surviving_count} candidates."
+    }
+  ]
+}

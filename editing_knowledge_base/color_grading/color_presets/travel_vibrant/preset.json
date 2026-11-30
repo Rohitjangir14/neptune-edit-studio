@@ -1,0 +1,51 @@
+{
+  "preset_id": "travel_vibrant",
+  "display_name": "Travel Vibrant",
+  "category": "travel",
+  "lut_file": "look.cube",
+  "description": "High-color travel finish with vivid sky and foliage separation. Internal evaluation asset.",
+  "best_for": [
+    "NEEDS_SLIGHT_PUNCH",
+    "FLAT",
+    "LOW_CONTRAST",
+    "LOW_SATURATION"
+  ],
+  "avoid_when": [
+    "HIGH_SATURATION",
+    "OVEREXPOSED"
+  ],
+  "preferred_subjects": [
+    "outdoor",
+    "travel"
+  ],
+  "character": {
+    "contrast": "moderate",
+    "saturation": "strong",
+    "warmth": "neutral",
+    "black_depth": "moderate"
+  },
+  "min_intensity": 0.15,
+  "default_intensity": 0.5,
+  "max_intensity": 0.8,
+  "skin_safe": true,
+  "highlight_aggression": "low",
+  "red_aggression": "moderate",
+  "version": "2-eval-1",
+  "enabled": true,
+  "license_source": "Neptune internally authored evaluation asset; CC0-1.0",
+  "license_verified": true,
+  "reference_asset": true,
+  "library_role": "v2_evaluation",
+  "stylization": "strong",
+  "search_intensities": [
+    0.15,
+    0.25,
+    0.35,
+    0.5,
+    0.65,
+    0.8
+  ],
+  "replace_or_supplement_with_licensed": true,
+  "input_primaries": "bt709",
+  "input_transfer": "bt709"
+}

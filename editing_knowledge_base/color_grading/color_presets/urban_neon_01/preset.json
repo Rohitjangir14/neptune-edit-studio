@@ -1,0 +1,84 @@
+{
+  "preset_id": "urban_neon_01",
+  "display_name": "Urban Neon 01",
+  "category": "night_urban",
+  "family": "night_urban",
+  "strength_class": "STRONG",
+  "lut_file": "look.cube",
+  "description": "Deep violet-cyan night separation with protected bright signs.",
+  "moods": [
+    "dark",
+    "dramatic",
+    "cool"
+  ],
+  "genres": [
+    "night",
+    "urban",
+    "cinematic"
+  ],
+  "subjects": [
+    "night",
+    "city"
+  ],
+  "best_for": [
+    "NEEDS_MEDIUM_GRADE",
+    "NEEDS_STRONG_GRADE",
+    "FLAT",
+    "VERY_FLAT"
+  ],
+  "avoid_when": [
+    "OVEREXPOSED",
+    "HIGH_SATURATION"
+  ],
+  "preferred_subjects": [
+    "night",
+    "city"
+  ],
+  "character": {
+    "contrast": "strong",
+    "saturation": "balanced",
+    "warmth": "cool",
+    "black_depth": "deep"
+  },
+  "min_intensity": 0.0,
+  "default_intensity": 1.0,
+  "max_intensity": 1.0,
+  "skin_safe": true,
+  "highlight_aggression": "moderate",
+  "red_aggression": "low",
+  "version": "3.0.0",
+  "enabled": true,
+  "license_source": "Neptune Edit Studio original asset; CC0-1.0",
+  "license_verified": true,
+  "reference_asset": false,
+  "library_role": "production_curated",
+  "stylization": "strong",
+  "search_intensities": [
+    0.8,
+    0.9,
+    1.0
+  ],
+  "replace_or_supplement_with_licensed": false,
+  "input_primaries": "bt709",
+  "input_transfer": "bt709",
+  "temperature_character": "cool",
+  "contrast_character": "strong",
+  "saturation_character": "balanced",
+  "skin_behavior": "protected by shared compositor",
+  "highlight_behavior": "soft shoulder",
+  "shadow_behavior": "textured",
+  "red_behavior": "controlled",
+  "green_behavior": "controlled",
+  "preferred_source_conditions": [
+    "FLAT",
+    "LOW_SATURATION",
+    "LOW_CONTRAST",
+    "WASHED_BLACKS"
+  ],
+  "autonomous_min_intensity": 0.8,
+  "autonomous_max_intensity": 1.0,
+  "license": "CC0-1.0",
+  "source": "Neptune Edit Studio",
+  "hash": "54ae6206cbfc36c6d48a965442dd995dadc9106a16f64855defc1fbde53fd29f",
+  "preview_file": "preview.png"
+}

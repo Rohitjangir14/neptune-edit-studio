@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0.0",
+  "parameters": {
+    "spoken_word_max_snap_us": 120000,
+    "semantic_tokens": {
+      "negations": ["no", "not", "never", "don't", "didn't", "isn't", "wasn't", "cannot", "can't"],
+      "qualifiers": ["only", "unless", "except", "approximately", "almost", "maybe"],
+      "connectors": ["but", "however", "therefore", "because", "although", "yet"]
+    },
+    "obscuring_overlay_modes": ["fullscreen", "cover", "replace", "opaque"]
+  },
+  "rules": [
+    {
+      "rule_id": "protection.locked_edits", "version": "1.0.0", "category": "protection",
+      "protection_level": "hard", "priority": 1000, "required_observations": [],
+      "applicable_actions": ["SPLIT_CLIP", "TRIM_CLIP_START", "TRIM_CLIP_END", "REMOVE_RANGE", "MOVE_CLIP", "SET_TRANSFORM", "ADD_BROLL", "UPDATE_CAPTION_STYLE", "UPDATE_OVERLAY", "REMOVE_ITEM", "ADD_COMPOSITION_LAYER", "UPDATE_COMPOSITION_LAYER", "REMOVE_COMPOSITION_LAYER"],
+      "unknown_policy": "REJECT", "tunable_parameters": {},
+      "explanation": "Automated edits cannot change a locked track or item.",
+      "supported_capabilities": ["canonical_timeline_locks", "target_and_interval_collision"]
+    },
+    {
+      "rule_id": "protection.spoken_word_boundary", "version": "1.0.0", "category": "protection",
+      "protection_level": "hard", "priority": 950, "required_observations": ["transcript_words"],
+      "applicable_actions": ["SPLIT_CLIP", "TRIM_CLIP_START", "TRIM_CLIP_END", "REMOVE_RANGE"],
+      "unknown_policy": "ABSTAIN", "tunable_parameters": {"max_snap_us": "spoken_word_max_snap_us"},
+      "explanation": "Cuts inside spoken words are snapped to a nearby word edge or rejected.",
+      "supported_capabilities": ["word_timestamps", "deterministic_boundary_snap"]
+    },
+    {
+      "rule_id": "protection.meaningful_pause", "version": "1.0.0", "category": "protection",
+      "protection_level": "hard", "priority": 900, "required_observations": ["pause_classification"],
+      "applicable_actions": ["REMOVE_RANGE"], "unknown_policy": "ABSTAIN", "tunable_parameters": {},
+      "explanation": "Only pauses explicitly classified as eligible dead air may be removed automatically.",
+      "supported_capabilities": ["explicit_pause_classification"]
+    },
+    {
+      "rule_id": "protection.semantic_meaning", "version": "1.0.0", "category": "protection",
+      "protection_level": "hard", "priority": 875, "required_observations": ["transcript_words"],
+      "applicable_actions": ["TRIM_CLIP_START", "TRIM_CLIP_END", "REMOVE_RANGE", "REMOVE_ITEM"],
+      "unknown_policy": "ABSTAIN", "tunable_parameters": {"token_groups": "semantic_tokens"},
+      "explanation": "Cuts cannot remove known negations, critical numbers, qualifiers, or meaning-changing connectors.",
+      "supported_capabilities": ["deterministic_token_guard", "explicit_critical_number_flag"]
+    },
+    {
+      "rule_id": "protection.important_visual_moment", "version": "1.0.0", "category": "protection",
+      "protection_level": "hard", "priority": 850, "required_observations": ["visual_importance"],
+      "applicable_actions": ["ADD_BROLL", "UPDATE_OVERLAY", "UPDATE_COMPOSITION_LAYER"], "unknown_policy": "ABSTAIN",
+      "tunable_parameters": {"obscuring_modes": "obscuring_overlay_modes"},
+      "explanation": "An obscuring overlay cannot cover an interval explicitly marked visually important.",
+      "supported_capabilities": ["explicit_visual_importance", "overlay_overlap"]
+    },
+    {
+      "rule_id": "protection.missing_analysis", "version": "1.0.0", "category": "protection",
+      "protection_level": "hard", "priority": 1100, "required_observations": [],
+      "applicable_actions": ["SPLIT_CLIP", "TRIM_CLIP_START", "TRIM_CLIP_END", "REMOVE_RANGE", "REMOVE_ITEM", "ADD_BROLL", "UPDATE_OVERLAY", "UPDATE_COMPOSITION_LAYER"],
+      "unknown_policy": "ABSTAIN", "tunable_parameters": {},
+      "explanation": "Missing, unsupported, or failed required analysis causes automation to abstain.",
+      "supported_capabilities": ["explicit_observation_state", "conservative_abstention"]
+    }
+  ]
+}

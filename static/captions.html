@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Neptune · Caption and text review</title>
+  <style>
+    :root{color-scheme:dark}body{font:16px/1.5 system-ui;background:#11151e;color:#f4f5f7;max-width:1100px;margin:24px auto;padding:20px}a{color:#c4bcff}button,input,select{font:inherit;padding:8px;margin:6px;background:#242d40;color:#fff;border:1px solid #8991a6;border-radius:5px}button:disabled{opacity:.5}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #c4bcff;outline-offset:2px}article{padding:16px;border:1px solid #626d87;margin:14px 0;border-radius:8px}label{display:inline-block}img{max-height:580px;max-width:100%}.warning{color:#ffdc9f}.error{color:#ffb5b5}.muted{color:#b7c0d1}.words input{width:135px}#status{min-height:1.5em}#items p{white-space:pre-wrap}#delivery a{display:inline-block;margin:8px}#frame[hidden],#package-accept-label[hidden],#package-download[hidden]{display:none}
+  </style>
+</head>
+<body>
+  <a href="/">← Return to Studio</a>
+  <h1>Caption and text review</h1><p><a href="/static/creative-library.html">Browse the creative template library</a></p>
+  <p id="project-identity" class="muted"></p>
+  <p>Check the final edit, correct timed words and download caption files. Creative titles stay separate from spoken captions.</p>
+  <p id="status" role="status" aria-live="polite">Loading project…</p>
+  <button id="refresh" type="button">Refresh project</button>
+  <button id="undo-project" type="button">Undo last project edit</button>
+  <button id="redo-project" type="button">Redo last project edit</button>
+  <label>Reading profile <select id="profile"><option value="social_review">Social review</option><option value="netflix_en_adult">Netflix English · adults</option><option value="netflix_en_children">Netflix English · children</option></select></label>
+  <p class="muted">Profiles check reading limits, not delivery certification. Use “Review reading repair” within a caption's split/merge editor to compare proposed word groups. Original word times and manual work are protected. Hindi/Hinglish and final moving-video contrast need review.</p>
+  <section aria-labelledby="design-title" id="caption-design-controls">
+    <h2 id="design-title">Caption style and brand</h2>
+    <p>Compare the actual native rendering before applying. Keep steady phrases or choose saved-clock word animation. Hindi uses bundled Noto Devanagari. <a href="/static/caption-motion-templates.html">Browse and review animated caption templates</a>.</p>
+    <label>Mode <select id="design-mode"><option value="clean_professional">Clean Professional</option><option value="expressive_creator">Expressive Creator</option><option value="cinematic_minimal">Cinematic Minimal</option></select></label>
+    <label>Animation <select id="design-motion"><option value="">Existing steady style</option><option value="phrase_fade">Quiet phrase fade</option><option value="phrase_slide">Soft phrase arrival</option><option value="active_colour">Spoken word accent</option><option value="active_box">Moving word marker</option><option value="cumulative_reveal">Words build in place</option><option value="cumulative_pop">Words pop and hold</option><option value="active_pop">Current word pulse</option><option value="word_spotlight">Single-word spotlight</option></select></label>
+    <label>Glyph support <select id="design-motion-support"><option value="none">No support</option><option value="outline">Narrow glyph outline</option><option value="panel">Local support panel</option></select></label><label><input id="design-motion-reduced" type="checkbox">Keep the full phrase still</label>
+    <label>Apply to <select id="design-scope"><option value="all">All unlocked captions</option><option value="one">One caption / manual layout</option></select></label>
+    <label>Caption <select id="design-target"></select></label>
+    <label>Saved brand <select id="design-saved-brand"><option value="">Choose a saved project brand</option></select></label>
+    <label>Brand name <input id="design-brand-name" value="Neptune" maxlength="120"></label>
+    <label>Caption font <select id="design-font"><option value="inter">Inter</option><option value="playfair">Playfair Display</option><option value="noto_devanagari">Noto Devanagari</option></select></label>
+    <label>Cinematic font <select id="design-display-font"><option value="playfair">Playfair Display</option><option value="inter">Inter</option><option value="noto_devanagari">Noto Devanagari</option></select></label>
+    <label>Text color <input id="design-foreground" type="color" value="#f5f5f5"></label>
+    <label>Accent color <input id="design-accent" type="color" value="#f5c842"></label>
+    <label>Support color <input id="design-background" type="color" value="#0e121a"></label>
+    <label>Expressive intensity <input id="design-intensity" type="range" min="0" max="1" step=".05" value=".35"></label>
+    <label>Text size / canvas height <input id="design-size" type="number" step=".001" min=".025" max=".08" value=".043"></label>
+    <details><summary>Layout and reviewed safe area</summary>
+      <p>Coordinates are fractions of the output canvas. These are customer review bounds, not certified platform UI margins.</p>
+      <fieldset><legend>Caption box</legend>
+        <label>X <input id="design-box-x" type="number" step=".01" value=".10"></label><label>Y <input id="design-box-y" type="number" step=".01" value=".66"></label>
+        <label>Width <input id="design-box-width" type="number" step=".01" value=".80"></label><label>Height <input id="design-box-height" type="number" step=".01" value=".18"></label>
+      </fieldset>
+      <fieldset><legend>Reviewed safe area</legend>
+        <label>X <input id="design-safe-x" type="number" step=".01" value=".06"></label><label>Y <input id="design-safe-y" type="number" step=".01" value=".12"></label>
+        <label>Width <input id="design-safe-width" type="number" step=".01" value=".88"></label><label>Height <input id="design-safe-height" type="number" step=".01" value=".76"></label>
+      </fieldset>
+    </details>
+    <label><input id="design-preserve-layout" type="checkbox" checked> Keep existing manual caption layouts</label>
+    <label><input id="design-save-defaults" type="checkbox" checked> Use as defaults for future generated captions</label>
+    <label><input id="design-save-brand" type="checkbox" checked> Save reusable brand in this project</label>
+    <label>Preview at output seconds <input id="design-time" type="number" min="0" step=".001" value="0"></label>
+    <button id="design-review" type="button">Preview caption design</button>
+    <button id="design-export-brand" type="button">Download brand JSON</button>
+    <details><summary>Reuse a brand from another project</summary><textarea id="design-import-json" aria-label="Brand JSON" rows="4" style="width:95%"></textarea><button id="design-import-brand" type="button">Load brand into controls</button></details>
+    <div id="design-proposal" hidden>
+      <p id="design-status" role="status" aria-live="polite"></p>
+      <pre id="design-summary" style="white-space:pre-wrap"></pre>
+      <img id="design-frame" alt="Proposed caption mode rendered by the native export text renderer" hidden>
+      <button id="design-apply" type="button">Apply reviewed design</button><button id="design-discard" type="button">Discard design</button>
+    </div>
+  </section>
+  <h2>Generate captions for the full edit</h2>
+  <p>Uses the primary source clips, including repeated recordings. Existing manually corrected captions are protected. A cut through a spoken word needs alignment review.</p>
+  <label>Speech source <select id="sequence-source"><option value="primary_video">Primary video clips</option><option value="voice">Selected voice audio</option></select></label>
+  <div id="voice-source-picker" hidden>
+    <label>Voice recordings <select id="voice-source-ids" multiple size="4" aria-describedby="voice-source-help"></select></label>
+    <p id="voice-source-help" class="muted">Select the voice occurrences you want captioned. This replaces generated captions on the primary caption track; manual work stays protected. Other recordings and overlapping speakers are not automatically included or identified. Review the final mix afterwards.</p>
+  </div>
+  <label>Speech model <select id="sequence-model"><option value="large-v3">Large v3</option><option value="medium">Medium</option><option value="small">Small</option></select></label>
+  <label>Speech language <select id="sequence-language"><option value="auto">Auto · review code-switching</option><option value="hi">Hindi</option><option value="en">English</option></select></label>
+  <button id="generate-sequence" type="button">Generate full-edit captions</button>
+  <button id="cancel-sequence" type="button" hidden>Cancel generation</button>
+  <p id="sequence-status" role="status" aria-live="polite"></p>
+  <h2>Final text checks</h2>
+  <p id="summary"></p>
+  <div id="items"></div>
+  <section id="edit-proposal" hidden aria-labelledby="proposal-title">
+    <h2 id="proposal-title">Review caption edit</h2>
+    <p>These changes have not been saved. Check the words and intervals, then apply or discard.</p>
+    <pre id="proposal-summary" style="white-space:pre-wrap"></pre>
+    <button id="apply-edit" type="button">Apply reviewed edit</button>
+    <button id="discard-edit" type="button">Discard proposal</button>
+  </section>
+  <section aria-labelledby="sequence-review-title"><h2 id="sequence-review-title">Sequence text decisions</h2>
+    <p>Review where faithful captions, creative typography or no additional text serve this edit. Suggestions use existing timeline evidence and your intent. Missing transcription remains unknown; existing speech and manual text are preserved.</p>
+    <div id="sequence-review-brief">
+      <label>Purpose <select id="sequence-review-purpose"><option value="advertisement">Advertisement</option><option value="creator">Creator video</option><option value="interview">Interview</option><option value="narrative">Narrative film</option><option value="other">Other</option></select></label>
+      <label>Audience <input id="sequence-review-audience" value="General audience" maxlength="160"></label>
+      <label>Platform <input id="sequence-review-platform" value="Unspecified player" maxlength="160"></label>
+      <label>Language <select id="sequence-review-language"><option value="hinglish">Hinglish</option><option value="hi">Hindi</option><option value="en">English</option></select></label>
+      <label>Instructions <textarea id="sequence-review-instructions" maxlength="1500" placeholder="Story, approved facts, brand preferences and desired restraint"></textarea></label>
+      <label>Preferred mode <select id="sequence-review-mode"><option value="">Suggest from project style and purpose</option><option value="clean_professional">Clean Professional</option><option value="expressive_creator">Expressive Creator</option><option value="cinematic_minimal">Cinematic Minimal</option></select></label>
+      <label><input id="sequence-review-accessible" type="checkbox" checked> Plan an accessible caption rendition</label>
+    </div>
+    <button id="sequence-review-prepare" type="button">Prepare sequence review</button>
+    <p id="sequence-review-saved" role="status" aria-live="polite"></p><div id="sequence-review-sections"></div>
+    <button id="sequence-review-plan" type="button">Review sequence decisions</button>
+    <div id="sequence-review-proposal" hidden><pre id="sequence-review-summary" style="white-space:pre-wrap"></pre>
+      <button id="sequence-review-preview" type="button">Preview proposed captions at output time below</button>
+      <button id="sequence-review-apply" type="button">Save reviewed decisions</button><button id="sequence-review-discard" type="button">Discard proposal</button>
+    </div><img id="sequence-review-frame" alt="Native proposed sequence caption design" hidden>
+    <div id="sequence-review-handoffs"></div>
+  </section>
+  <h2>Native text preview</h2>
+  <p>The caption, heading and visual postlayers use the export renderer at the final canvas size. Designed captions also use native text in Studio; legacy-only projects retain their earlier Canvas path.</p>
+  <label>Output time (seconds) <input id="time" type="number" min="0" step=".033333" value="0"></label>
+  <button id="preview" type="button">Preview export text</button>
+  <p id="preview-status" role="status" aria-live="polite"></p>
+  <img id="frame" alt="Native export text review at the selected output time" hidden>
+  <h2>Listen to the edit</h2>
+  <p>Use the final output audio to review legacy output-time captions. For source-bound alignment, use the original recording controls shown with that caption.</p>
+  <audio id="output-audio" controls preload="none"></audio>
+  <button id="stop-audition" type="button">Stop replay</button>
+  <p id="audition-status" role="status" aria-live="polite"></p>
+  <p class="muted">Use “Listen to phrase” or “Listen to word” to replay saved output timing with up to 0.25 seconds of context. Check names, amounts and words such as “nahi” carefully. Replay does not verify recognition or word boundaries; unsaved timing changes are not used.</p>
+  <h2>Caption delivery</h2>
+  <p>Only enabled captions from the selected track are included. Advertising titles and other Type layers are excluded. Review words and sound cues against the audio before delivery.</p>
+  <label>Caption track <select id="track"></select></label>
+  <div id="delivery"></div>
+  <section aria-labelledby="package-title"><h3 id="package-title">Video and sidecar package</h3>
+    <p>Ordinary Studio exports burn in enabled captions. This package uses the saved revision to render a video without caption burn-in, with separate SRT/VTT and a manifest. Apply pending edits first. Creative Type and brand headings remain.</p>
+    <button id="package-review" type="button">Review video + sidecar package</button>
+    <div id="package-proposal" hidden><pre id="package-summary" style="white-space:pre-wrap"></pre>
+      <label id="package-accept-label" hidden><input id="package-accept" type="checkbox"> I reviewed these findings and accept this delivery with the listed exceptions. This does not claim profile compliance.</label>
+      <button id="package-export" type="button">Export reviewed package</button><button id="package-discard" type="button">Discard package review</button></div>
+    <p id="package-status" role="status" aria-live="polite"></p><button id="package-cancel" type="button" hidden>Cancel package export</button>
+    <a id="package-download" hidden download>Download video + captions ZIP</a>
+  </section>
+  <p><a href="/static/typography.html">Edit creative typography</a> · Caption style controls are above.</p>
+  <section aria-labelledby="annotation-title"><h2 id="annotation-title">Reviewed audio information</h2>
+    <p>Use the current output mix above. Apply a caption design first. Speaker and sound labels are your reviewed descriptions; speech words stay separate.</p>
+    <div id="new-sound-editor"></div>
+    <div id="annotation-proposal" hidden><p id="annotation-status" role="status" aria-live="polite"></p><pre id="annotation-summary" style="white-space:pre-wrap"></pre>
+      <button id="annotation-apply" type="button">Apply reviewed audio annotation</button><button id="annotation-discard" type="button">Discard audio annotation</button></div>
+  </section>
+  <script src="/static/caption-design.js?v=2"></script>
+  <script src="/static/caption-accessibility.js?v=2"></script>
+  <script src="/static/caption-package.js?v=3"></script>
+  <script src="/static/caption-sequence-review.js?v=1"></script>
+  <script src="/static/caption-audition.js?v=1"></script>
+  <script src="/static/captions.js?v=11"></script>
+</body>
+</html>

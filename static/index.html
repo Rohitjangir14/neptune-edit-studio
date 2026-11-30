@@ -1,0 +1,1456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <title>Neptune Edit — Professional AI NLE Video Studio</title>
+  <meta name="description" content="Broadcast-grade autonomous AI video editor with smart Whisper transcription, 60 FPS real-time subtitle sync, and Pixabay B-roll matching.">
+  <link rel="stylesheet" href="/static/style.css?v=2.5.2">
+  <link rel="stylesheet" href="/static/color-tools.css?v=2">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Bodoni+Moda:ital,wght@0,700;1,700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Montserrat:wght@700;800;900&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/editor-polish.css?v=1">
+</head>
+<body class="dark-theme">
+
+  <!-- ==========================================================================
+       1. Desktop NLE Master Header & Toolbars
+       ========================================================================== -->
+  <header class="app-master-header">
+    <div class="header-left-cluster">
+      <div class="brand-suite-badge">
+        <div class="brand-icon-chip" title="Neptune Edit Studio">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+          </svg>
+        </div>
+        <div class="brand-titles">
+          <span class="brand-app-title">NEPTUNE EDIT</span>
+          <span class="project-tag-pill" id="projectNameDisplay">Project • Episode 2</span>
+          <span class="save-status-indicator saving" id="saveStatusIndicator" role="status" aria-live="polite" title="Project Save Status (Click to save / retry)">Loading…</span>
+        </div>
+      </div>
+
+      <!-- Desktop Menu Strip with Interactive Dropdowns -->
+      <nav class="desktop-menu-strip" aria-label="Menu Strip">
+        <a class="menu-item-btn" href="/static/template-studio.html" style="text-decoration:none;color:#c4b5fd;display:flex;align-items:center;padding:0 12px">Templates</a>
+        <a class="menu-item-btn" href="/static/creative-library.html" style="text-decoration:none;color:#e6d5ad;display:flex;align-items:center;padding:0 12px">Creative Library</a>
+        <a class="menu-item-btn" href="/static/color-studio.html" style="text-decoration:none;color:#c4b5fd;display:flex;align-items:center;padding:0 12px">Color</a>
+        <a class="menu-item-btn" href="/static/audio-intelligence.html" style="text-decoration:none;color:#83edcf;display:flex;align-items:center;padding:0 12px">Soundtrack</a>
+        <a class="menu-item-btn" href="/static/template-studio.html#reference-library" style="text-decoration:none;color:#83edcf;display:flex;align-items:center;padding:0 12px">Reference Library</a>
+        <!-- 1. File Menu -->
+        <div class="menu-dropdown-group" id="groupMenuFile">
+          <button class="menu-item-btn" id="menuBtnFile" aria-haspopup="true" aria-expanded="false">File</button>
+          <div class="menu-dropdown-panel" id="menuPanelFile">
+            <div class="menu-dropdown-item" id="menuActionNewProject">
+              <span class="menu-item-text">New Project</span>
+              <span class="menu-item-shortcut mono">Ctrl+N</span>
+            </div>
+            <div class="menu-dropdown-item" id="menuActionSaveProject">
+              <span class="menu-item-text">Save Project State</span>
+              <span class="menu-item-shortcut mono">Ctrl+S</span>
+            </div>
+            <div class="menu-dropdown-item" id="menuActionRevertProject">
+              <span class="menu-item-text">Revert to Saved</span>
+              <span class="menu-item-shortcut mono">Ctrl+R</span>
+            </div>
+            <div class="menu-dropdown-divider"></div>
+            <div class="menu-dropdown-item" id="menuActionImportMedia">
+              <span class="menu-item-text">Import Video Asset...</span>
+              <span class="menu-item-shortcut mono">Ctrl+I</span>
+            </div>
+            <div class="menu-dropdown-divider"></div>
+            <div class="menu-dropdown-item" id="menuActionExportMP4">
+              <span class="menu-item-text">Render & Export MP4...</span>
+              <span class="menu-item-shortcut mono">Ctrl+E</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Edit Menu -->
+        <div class="menu-dropdown-group" id="groupMenuEdit">
+          <button class="menu-item-btn" id="menuBtnEdit" aria-haspopup="true" aria-expanded="false">Edit</button>
+          <div class="menu-dropdown-panel" id="menuPanelEdit">
+            <div class="menu-dropdown-item" id="menuActionUndo">
+              <span class="menu-item-text">Undo</span>
+              <span class="menu-item-shortcut mono">Ctrl+Z</span>
+            </div>
+            <div class="menu-dropdown-item" id="menuActionRedo">
+              <span class="menu-item-text">Redo</span>
+              <span class="menu-item-shortcut mono">Ctrl+Y</span>
+            </div>
+            <div class="menu-dropdown-divider"></div>
+            <div class="menu-dropdown-item" id="menuActionRazorSplit">
+              <span class="menu-item-text">Razor Split at Playhead</span>
+              <span class="menu-item-shortcut mono">C</span>
+            </div>
+            <div class="menu-dropdown-item" id="menuActionRippleDelete">
+              <span class="menu-item-text">Ripple Delete Selected</span>
+              <span class="menu-item-shortcut mono">Del</span>
+            </div>
+            <div class="menu-dropdown-divider"></div>
+            <div class="menu-dropdown-item" id="menuActionToggleHistory">
+              <span class="menu-item-text">Edit History Records...</span>
+              <span class="menu-item-shortcut mono">Ctrl+H</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Clip Menu -->
+        <div class="menu-dropdown-group" id="groupMenuClip">
+          <button class="menu-item-btn" id="menuBtnClip" aria-haspopup="true" aria-expanded="false">Clip</button>
+          <div class="menu-dropdown-panel" id="menuPanelClip">
+            <div class="menu-dropdown-item" id="menuActionAddBRoll">
+              <span class="menu-item-text">Insert B-Roll at Playhead...</span>
+              <span class="menu-item-shortcut mono">B</span>
+            </div>
+            <div class="menu-dropdown-divider"></div>
+            <div class="menu-dropdown-item" id="menuActionToggleBold">
+              <span class="menu-item-text">Toggle Subtitle Bold</span>
+              <span class="menu-item-shortcut mono">Ctrl+B</span>
+            </div>
+            <div class="menu-dropdown-item" id="menuActionToggleItalic">
+              <span class="menu-item-text">Toggle Subtitle Italic</span>
+              <span class="menu-item-shortcut mono">Ctrl+I</span>
+            </div>
+            <div class="menu-dropdown-divider"></div>
+            <div class="menu-dropdown-item" id="menuActionToggleV2">
+              <span class="menu-item-text">Toggle Subtitle Track (V2)</span>
+              <span class="menu-item-shortcut mono">👁 V2</span>
+            </div>
+            <div class="menu-dropdown-item" id="menuActionToggleV1">
+              <span class="menu-item-text">Toggle Visuals Track (V1)</span>
+              <span class="menu-item-shortcut mono">👁 V1</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Timeline Menu -->
+        <div class="menu-dropdown-group" id="groupMenuTimeline">
+          <button class="menu-item-btn" id="menuBtnTimeline" aria-haspopup="true" aria-expanded="false">Timeline</button>
+          <div class="menu-dropdown-panel" id="menuPanelTimeline">
+            <div class="menu-dropdown-item" id="menuActionToggleSnap">
+              <span class="menu-item-text">Toggle Magnetic Snapping</span>
+              <span class="menu-item-shortcut mono">S</span>
+            </div>
+            <div class="menu-dropdown-item" id="menuActionFitTimeline">
+              <span class="menu-item-text">Fit Sequence to Screen</span>
+              <span class="menu-item-shortcut mono">Shift+Z</span>
+            </div>
+            <div class="menu-dropdown-divider"></div>
+            <div class="menu-dropdown-item" id="menuActionZoomIn">
+              <span class="menu-item-text">Zoom In Timeline</span>
+              <span class="menu-item-shortcut mono">+</span>
+            </div>
+            <div class="menu-dropdown-item" id="menuActionZoomOut">
+              <span class="menu-item-text">Zoom Out Timeline</span>
+              <span class="menu-item-shortcut mono">−</span>
+            </div>
+            <div class="menu-dropdown-item" id="menuActionZoomReset">
+              <span class="menu-item-text">Reset Zoom (100%)</span>
+              <span class="menu-item-shortcut mono">0</span>
+            </div>
+            <div class="menu-dropdown-divider"></div>
+            <div class="menu-dropdown-item" id="menuActionLockVideo">
+              <span class="menu-item-text">Toggle Video Tracks Lock</span>
+              <span class="menu-item-shortcut mono">🔒 V1/V2</span>
+            </div>
+            <div class="menu-dropdown-item" id="menuActionLockAudio">
+              <span class="menu-item-text">Toggle Audio Tracks Lock</span>
+              <span class="menu-item-shortcut mono">🔒 A1/A2</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. View Menu -->
+        <div class="menu-dropdown-group" id="groupMenuView">
+          <button class="menu-item-btn" id="menuBtnView" aria-haspopup="true" aria-expanded="false">View</button>
+          <div class="menu-dropdown-panel" id="menuPanelView">
+            <div class="menu-dropdown-item" id="menuActionViewSubtitles">
+              <span class="menu-item-text">Workspace: Subtitles</span>
+              <span class="menu-item-shortcut mono">Alt+1</span>
+            </div>
+            <div class="menu-dropdown-item" id="menuActionViewBRoll">
+              <span class="menu-item-text">Workspace: B-Roll Media</span>
+              <span class="menu-item-shortcut mono">Alt+2</span>
+            </div>
+            <div class="menu-dropdown-item" id="menuActionViewAudio">
+              <span class="menu-item-text">Workspace: Audio Mix</span>
+              <span class="menu-item-shortcut mono">Alt+3</span>
+            </div>
+            <div class="menu-dropdown-divider"></div>
+            <div class="menu-dropdown-item" id="menuActionToggleSafeArea">
+              <span class="menu-item-text">Toggle 9:16 Safe Margins</span>
+              <span class="menu-item-shortcut mono">Alt+S</span>
+            </div>
+            <div class="menu-dropdown-item" id="menuActionToggleFullscreen">
+              <span class="menu-item-text">Toggle Fullscreen Monitor</span>
+              <span class="menu-item-shortcut mono">F</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6. Playback Menu -->
+        <div class="menu-dropdown-group" id="groupMenuPlayback">
+          <button class="menu-item-btn" id="menuBtnPlayback" aria-haspopup="true" aria-expanded="false">Playback</button>
+          <div class="menu-dropdown-panel" id="menuPanelPlayback">
+            <div class="menu-dropdown-item" id="menuActionPlayPause">
+              <span class="menu-item-text">Play / Pause</span>
+              <span class="menu-item-shortcut mono">Space</span>
+            </div>
+            <div class="menu-dropdown-item" id="menuActionToStart">
+              <span class="menu-item-text">Jump to Beginning</span>
+              <span class="menu-item-shortcut mono">Home</span>
+            </div>
+            <div class="menu-dropdown-item" id="menuActionToEnd">
+              <span class="menu-item-text">Jump to End</span>
+              <span class="menu-item-shortcut mono">End</span>
+            </div>
+            <div class="menu-dropdown-divider"></div>
+            <div class="menu-dropdown-item" id="menuActionStepBack">
+              <span class="menu-item-text">Step 1 Frame Backward</span>
+              <span class="menu-item-shortcut mono">◀ / J</span>
+            </div>
+            <div class="menu-dropdown-item" id="menuActionStepForward">
+              <span class="menu-item-text">Step 1 Frame Forward</span>
+              <span class="menu-item-shortcut mono">▶ / L</span>
+            </div>
+            <div class="menu-dropdown-divider"></div>
+            <div class="menu-dropdown-item" id="menuActionToggleLoop">
+              <span class="menu-item-text">Toggle Loop Playback</span>
+              <span class="menu-item-shortcut mono">Ctrl+L</span>
+            </div>
+            <div class="menu-dropdown-item" id="menuActionToggleMute">
+              <span class="menu-item-text">Mute Master Audio</span>
+              <span class="menu-item-shortcut mono">M</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 7. Help Menu -->
+        <div class="menu-dropdown-group" id="groupMenuHelp">
+          <button class="menu-item-btn" id="menuBtnHelp" aria-haspopup="true" aria-expanded="false">Help</button>
+          <div class="menu-dropdown-panel" id="menuPanelHelp">
+            <div class="menu-dropdown-item" id="menuActionAIDecisions">
+              <span class="menu-item-text">AI Director Decision Audit Log...</span>
+              <span class="menu-item-shortcut mono">🤖</span>
+            </div>
+            <div class="menu-dropdown-divider"></div>
+            <div class="menu-dropdown-item" id="menuActionShortcuts">
+              <span class="menu-item-text">Keyboard Shortcuts Cheatsheet</span>
+              <span class="menu-item-shortcut mono">?</span>
+            </div>
+            <div class="menu-dropdown-item" id="menuActionAbout">
+              <span class="menu-item-text">About Neptune Edit Studio 2.0</span>
+              <span class="menu-item-shortcut mono">ℹ</span>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </div>
+
+    <!-- Center Workspace Switcher (Subtitles, B-Roll, Audio Mix, AI Director) -->
+    <nav class="workspace-switcher-strip" role="tablist" aria-label="Workspaces">
+      <button class="workspace-mode-btn active" data-step="1" id="wsBtnSubtitles" role="tab" aria-selected="true" title="Subtitle & Typography Workspace">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+          <path d="M7 15h4M15 15h2M7 11h2M13 11h4"></path>
+        </svg>
+        <span>Subtitles</span>
+      </button>
+      <button class="workspace-mode-btn" data-step="3" id="wsBtnBRoll" role="tab" aria-selected="false" title="Visual B-Roll Media Workspace">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"></rect>
+          <line x1="7" y1="2" x2="7" y2="22"></line>
+          <line x1="17" y1="2" x2="17" y2="22"></line>
+          <line x1="2" y1="12" x2="22" y2="12"></line>
+        </svg>
+        <span>B-Roll Media</span>
+      </button>
+      <button class="workspace-mode-btn" data-step="4" id="wsBtnAudio" role="tab" aria-selected="false" title="Audio Mix & Mastering Workspace">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+        </svg>
+        <span>Audio Mix</span>
+      </button>
+      <button class="workspace-mode-btn" id="wsBtnAIDirector" role="tab" aria-selected="false" title="AI Reel Director Inspector">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"></path>
+        </svg>
+        <span>AI Director</span>
+      </button>
+    </nav>
+
+    <!-- Header Right Cluster (AI Director, History, Export) -->
+    <div class="header-right-cluster">
+      <!-- AI Director Toolbar -->
+      <div class="ai-director-cluster">
+        <span class="ai-label-caption">Reel Director</span>
+        <button id="btnAutoAIEdit" class="btn-ai-auto-sparkle" title="Create and review an editable multi-source Reel">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"></path>
+          </svg>
+          <span>Auto AI Edit</span>
+        </button>
+        <button id="btnViewAIDecisions" class="btn-ai-inspect" title="Inspect AI Decision Audit Log">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span>Decisions</span>
+        </button>
+      </div>
+
+      <!-- History Cluster -->
+      <div class="history-button-cluster">
+        <button id="btnUndo" class="btn-icon-square" title="Undo (Ctrl+Z)" disabled>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 7v6h6"></path>
+            <path d="M21 17a9 9 0 00-9-9 9 9 0 00-6 2.3L3 13"></path>
+          </svg>
+        </button>
+        <button id="btnRedo" class="btn-icon-square" title="Redo (Ctrl+Y)" disabled>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 7v6h-6"></path>
+            <path d="M3 17a9 9 0 019-9 9 9 0 016 2.3l3 2.7"></path>
+          </svg>
+        </button>
+        <button id="btnToggleHistory" class="btn-history-text" title="View History Records">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polyline points="12 6 12 12 16 14"></polyline>
+          </svg>
+          <span>History</span>
+          <span id="historyBadge" class="pill-counter-badge">0</span>
+        </button>
+      </div>
+
+      <!-- Primary Export Button -->
+      <button id="btnHeaderExport" class="btn-primary-export" title="Render and Export MP4">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+        </svg>
+        <span>Export MP4</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ==========================================================================
+       2. Studio Workspace (Left Inspector + Center Viewport)
+       ========================================================================== -->
+  <main class="studio-main-workspace">
+
+    <!-- LEFT SIDEBAR: Pro Studio Inspector -->
+    <aside class="inspector-sidebar">
+      <section id="canonicalObjectInspector" class="canonical-inspector" aria-label="Selected canonical object" hidden></section>
+      <!-- Inspector Tabbed Navigation (Subtitles, B-Roll, Audio) -->
+      <div class="inspector-tab-strip" role="tablist" style="display: none !important;">
+        <button class="inspector-tab-btn active pipe-step" data-step="1" id="stepBtn1" role="tab" aria-selected="true">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+            <path d="M7 15h4M15 15h2M7 11h2M13 11h4"></path>
+          </svg>
+          <span>Subtitles</span>
+        </button>
+        <button class="inspector-tab-btn pipe-step" data-step="3" id="stepBtn3" role="tab" aria-selected="false">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"></rect>
+            <line x1="7" y1="2" x2="7" y2="22"></line>
+            <line x1="17" y1="2" x2="17" y2="22"></line>
+            <line x1="2" y1="12" x2="22" y2="12"></line>
+          </svg>
+          <span>B-Roll Media</span>
+        </button>
+        <button class="inspector-tab-btn pipe-step" data-step="4" id="stepBtn4" role="tab" aria-selected="false">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          </svg>
+          <span>Audio & Mastering</span>
+        </button>
+        <!-- Step 2 hidden button alias for script compatibility -->
+        <button class="pipe-step" data-step="2" id="stepBtn2" style="display: none;"></button>
+      </div>
+
+      <!-- Tab Views Container -->
+      <div class="inspector-views-body">
+
+        <!-- TAB 1: Subtitles & Typography (Merged Steps 1 & 2) -->
+        <div id="stepView1" class="inspector-view-pane step-view active">
+          <div class="pane-head-bar">
+            <div class="pane-title-group">
+              <h2>Whisper AI Transcription</h2>
+              <p>Speech-to-text with word-level sync</p>
+            </div>
+            <span class="tech-spec-tag">Whisper Pro</span>
+          </div>
+
+          <div class="elevated-module-card">
+            <div class="card-metadata-row">
+              <span class="field-label">Source Video Asset</span>
+              <span class="timecode-highlight mono" id="sourceVideoName">video.mp4</span>
+            </div>
+            <p id="transcriptionSourceNote" class="canonical-caption-clock">Inspect the source interval before transcription.</p>
+
+            <div class="two-column-inputs">
+              <div class="form-control-group">
+                <label class="field-label" for="whisperModelSelect">Model Engine</label>
+                <select id="whisperModelSelect" class="studio-select">
+                  <option value="large-v3" selected>Large-v3 (Broadcast Pro)</option>
+                  <option value="medium">Medium (Balanced)</option>
+                  <option value="small">Small (Fast)</option>
+                  <option value="base">Base (Ultra-fast)</option>
+                </select>
+              </div>
+              <div class="form-control-group">
+                <label class="field-label" for="whisperLangSelect">Audio Language</label>
+                <select id="whisperLangSelect" class="studio-select">
+                  <option value="auto" selected>Auto-Detect</option>
+                  <option value="hi">Hindi / Hinglish</option>
+                  <option value="en">English</option>
+                  <option value="es">Spanish</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="silence-splitter-strip">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="6" cy="6" r="3"></circle>
+                <circle cx="6" cy="18" r="3"></circle>
+                <line x1="20" y1="4" x2="8.12" y2="15.88"></line>
+                <line x1="14.47" y1="14.48" x2="20" y2="20"></line>
+                <line x1="8.12" y1="8.12" x2="12" y2="12"></line>
+              </svg>
+              <span><strong>Smart Silence Splitter:</strong> Auto-chunks speech pauses near ~30-35s</span>
+            </div>
+
+            <button id="btnRunTranscription" class="btn-action-wide">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                <line x1="12" y1="19" x2="12" y2="23"></line>
+                <line x1="8" y1="23" x2="16" y2="23"></line>
+              </svg>
+              <span>Transcribe in Smart Chunks</span>
+            </button>
+          </div>
+
+          <!-- Transcription Progress Box -->
+          <div id="transcribeProgressBox" class="elevated-module-card" style="display: none; border-color: var(--color-workstation-blue);">
+            <div class="card-metadata-row">
+              <span id="transcribeStatusMsg" role="status" aria-live="polite" style="font-size: 0.72rem; color: var(--color-muted-gray);">Processing audio in chunks...</span>
+              <span id="transcribeProgressPct" class="mono" style="font-weight: 700; color: var(--color-workstation-blue);">0%</span>
+            </div>
+            <div class="vu-track-gauge" style="height: 6px;">
+              <div id="transcribeProgressBar" class="vu-meter-fill" style="width: 0%; background: var(--color-workstation-blue);"></div>
+            </div>
+            <div class="chunk-status-lane" id="chunkProgressLane" style="display: flex; gap: 4px; flex-wrap: wrap;"></div>
+            <button id="btnCancelTranscription" class="btn-subtle-outline" hidden>Cancel transcription</button>
+          </div>
+
+          <!-- Curated Trending Subtitle Presets (12 Viral Styles) -->
+          <div class="section-headline-strip">
+            <span>Subtitle Presets</span>
+            <span class="tech-spec-tag">12 Trending</span>
+          </div>
+
+          <div class="template-cards-2col subtitle-preset-grid">
+            <!-- 1. Hormozi Viral -->
+            <div class="preset-template-card template-item" data-template="hormozi_viral">
+              <div class="preset-render-preview" style="background: #14151B; font-family: 'Montserrat', sans-serif; font-weight: 800; text-transform: uppercase; font-size: 0.72rem; letter-spacing: 0.5px;">
+                <span style="color: #FFE600;">BEAUTY <span style="background: #00F5D4; color: #000; padding: 1px 5px; border-radius: 4px;">AUR</span> PLEASURES</span>
+              </div>
+              <div class="preset-meta-footer">
+                <span class="preset-title-name">Hormozi Viral</span>
+                <span class="preset-desc-hint">Yellow impact pill</span>
+              </div>
+            </div>
+
+            <!-- 2. CapCut Neon -->
+            <div class="preset-template-card template-item" data-template="capcut_neon">
+              <div class="preset-render-preview" style="background: #14151B; font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 0.74rem;">
+                <span style="color: #00F5D4; text-shadow: 0 0 8px rgba(0,245,212,0.7);">Beauty <span style="background: #FF007F; color: #FFF; padding: 1px 5px; border-radius: 4px; text-shadow: none;">aur</span> pleasures</span>
+              </div>
+              <div class="preset-meta-footer">
+                <span class="preset-title-name">CapCut Neon</span>
+                <span class="preset-desc-hint">Cyan & pink glow</span>
+              </div>
+            </div>
+
+            <!-- 3. MrBeast Hype -->
+            <div class="preset-template-card template-item" data-template="mrbeast_hype">
+              <div class="preset-render-preview" style="background: #14151B; font-family: 'Anton', sans-serif; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 0.5px;">
+                <span style="color: #FACC15; text-shadow: 2px 2px 0px #000;">BEAUTY <span style="background: #EF4444; color: #FFF; padding: 1px 5px; border-radius: 4px; text-shadow: none;">AUR</span> PLEASURES</span>
+              </div>
+              <div class="preset-meta-footer">
+                <span class="preset-title-name">MrBeast Hype</span>
+                <span class="preset-desc-hint">Punchy yellow bold</span>
+              </div>
+            </div>
+
+            <!-- 4. Ali Abdaal Clean -->
+            <div class="preset-template-card template-item" data-template="ali_abdaal">
+              <div class="preset-render-preview" style="background: #14151B; font-family: 'Inter', sans-serif; font-weight: 600; font-size: 0.74rem;">
+                <span style="color: #FFFFFF;">Beauty <span style="background: #FDE047; color: #1E1B4B; padding: 1px 5px; border-radius: 3px; font-weight: 700;">aur</span> pleasures</span>
+              </div>
+              <div class="preset-meta-footer">
+                <span class="preset-title-name">Ali Abdaal Clean</span>
+                <span class="preset-desc-hint">Pastel highlighter</span>
+              </div>
+            </div>
+
+            <!-- 5. Bebas Punch -->
+            <div class="preset-template-card template-item" data-template="bebas_punch">
+              <div class="preset-render-preview" style="background: #14151B; font-family: 'Bebas Neue', sans-serif; font-size: 0.95rem; letter-spacing: 1px;">
+                <span style="color: #FFFFFF;">BEAUTY <span style="background: #FB923C; color: #000; padding: 1px 5px; border-radius: 3px;">AUR</span> PLEASURES</span>
+              </div>
+              <div class="preset-meta-footer">
+                <span class="preset-title-name">Bebas Punch</span>
+                <span class="preset-desc-hint">Tall flame punch</span>
+              </div>
+            </div>
+
+            <!-- 6. Golden Luxury Glow -->
+            <div class="preset-template-card template-item" data-template="gold_bold">
+              <div class="preset-render-preview" style="background: #14151B; color: #F59E0B; font-family: 'Playfair Display', serif; font-weight: 700; font-style: italic; font-size: 0.74rem;">
+                Beauty aur pleasures
+              </div>
+              <div class="preset-meta-footer">
+                <span class="preset-title-name">Golden Luxury Glow</span>
+                <span class="preset-desc-hint">Warm gold cinematic</span>
+              </div>
+            </div>
+
+            <!-- 7. Cyberpunk Glitch -->
+            <div class="preset-template-card template-item" data-template="cyberpunk_glitch">
+              <div class="preset-render-preview" style="background: #14151B; font-family: 'Bebas Neue', sans-serif; font-size: 0.95rem; letter-spacing: 1px;">
+                <span style="color: #C084FC; text-shadow: 0 0 8px rgba(192,132,252,0.6);">BEAUTY <span style="background: #F43F5E; color: #FFF; padding: 1px 5px; border-radius: 3px; text-shadow: none;">AUR</span> PLEASURES</span>
+              </div>
+              <div class="preset-meta-footer">
+                <span class="preset-title-name">Cyberpunk 2077</span>
+                <span class="preset-desc-hint">Electric violet & rose</span>
+              </div>
+            </div>
+
+            <!-- 8. Pure White Serif -->
+            <div class="preset-template-card active template-item" data-template="pure_white_serif">
+              <div class="preset-render-preview" style="background: #14151B; color: #FFFFFF; font-family: Georgia, serif; font-style: italic; font-size: 0.75rem;">
+                Beauty aur pleasures
+              </div>
+              <div class="preset-meta-footer">
+                <span class="preset-title-name">Pure White Serif</span>
+                <span class="preset-desc-hint">Clean italic editorial</span>
+              </div>
+            </div>
+
+            <!-- 9. Karaoke Active Pill -->
+            <div class="preset-template-card template-item" data-template="karaoke_badge">
+              <div class="preset-render-preview" style="background: #14151B; color: #FFFFFF; font-family: Georgia, serif; font-size: 0.74rem;">
+                Beauty <span style="background: #E11D48; padding: 1px 5px; border-radius: 3px; color: #FFF;">aur</span> pleasures
+              </div>
+              <div class="preset-meta-footer">
+                <span class="preset-title-name">Karaoke Active Pill</span>
+                <span class="preset-desc-hint">Word highlight badge</span>
+              </div>
+            </div>
+
+            <!-- 10. Viral Reels Bold -->
+            <div class="preset-template-card template-item" data-template="viral_reels">
+              <div class="preset-render-preview" style="background: #14151B; color: #FFFFFF; font-family: 'Inter', sans-serif; font-weight: 800; text-transform: uppercase; font-size: 0.72rem; letter-spacing: 0.5px;">
+                BEAUTY AUR PLEASURES
+              </div>
+              <div class="preset-meta-footer">
+                <span class="preset-title-name">Viral Reels Bold</span>
+                <span class="preset-desc-hint">Uppercase bold punch</span>
+              </div>
+            </div>
+
+            <!-- 11. Devin Terminal -->
+            <div class="preset-template-card template-item" data-template="devin_terminal">
+              <div class="preset-render-preview" style="background: #0D1117; color: #10B981; font-family: 'JetBrains Mono', monospace; font-weight: 600; font-size: 0.68rem; letter-spacing: -0.2px;">
+                &gt; beauty_aur_pleasures
+              </div>
+              <div class="preset-meta-footer">
+                <span class="preset-title-name">Devin Terminal</span>
+                <span class="preset-desc-hint">Emerald monospace</span>
+              </div>
+            </div>
+
+            <!-- 12. Vogue Editorial -->
+            <div class="preset-template-card template-item" data-template="bodoni_editorial">
+              <div class="preset-render-preview" style="background: #14151B; color: #F8FAFC; font-family: 'Bodoni Moda', serif; font-weight: 700; font-style: italic; font-size: 0.74rem;">
+                Beauty aur pleasures
+              </div>
+              <div class="preset-meta-footer">
+                <span class="preset-title-name">Vogue Editorial</span>
+                <span class="preset-desc-hint">Bodoni luxury high-end</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Typography Inspector Controls -->
+          <div class="elevated-module-card">
+            <div class="inspector-control-row" style="align-items: flex-start; flex-direction: column; gap: 6px;">
+              <div style="display: flex; justify-content: space-between; width: 100%; align-items: center;">
+                <label class="field-label" style="margin-bottom: 0;">Font Family</label>
+                <span style="font-size: 0.62rem; color: var(--color-workstation-blue); text-transform: uppercase; font-weight: 600;">10 Trending Fonts</span>
+              </div>
+              <div class="segmented-pill-group font-pill-group" style="flex-wrap: wrap; width: 100%;">
+                <button class="segmented-pill-btn font-btn" data-font="Montserrat">Montserrat</button>
+                <button class="segmented-pill-btn font-btn" data-font="Poppins">Poppins</button>
+                <button class="segmented-pill-btn font-btn" data-font="Bebas Neue">Bebas Neue</button>
+                <button class="segmented-pill-btn font-btn" data-font="Anton">Anton</button>
+                <button class="segmented-pill-btn font-btn" data-font="Playfair">Playfair</button>
+                <button class="segmented-pill-btn font-btn" data-font="Bodoni">Bodoni</button>
+                <button class="segmented-pill-btn font-btn" data-font="Inter">Inter</button>
+                <button class="segmented-pill-btn font-btn" data-font="JetBrains Mono">JetBrains</button>
+                <button class="segmented-pill-btn font-btn active" data-font="Georgia">Georgia</button>
+                <button class="segmented-pill-btn font-btn" data-font="Arial">Arial</button>
+              </div>
+            </div>
+
+            <div class="inspector-control-row">
+              <label class="field-label">Style & Align</label>
+              <div style="display: flex; gap: 4px; align-items: center;">
+                <button id="btnToggleBold" class="segmented-pill-btn btn-toggle"><strong>B</strong></button>
+                <button id="btnToggleItalic" class="segmented-pill-btn btn-toggle active"><em>I</em></button>
+                <button id="btnToggleUnderline" class="segmented-pill-btn btn-toggle"><u>U</u></button>
+                <div style="width: 1px; height: 14px; background: var(--border-subtle); margin: 0 2px;"></div>
+                <button class="segmented-pill-btn align-btn" data-align="left" title="Align Left">Left</button>
+                <button class="segmented-pill-btn align-btn active" data-align="center" title="Align Center">Center</button>
+                <button class="segmented-pill-btn align-btn" data-align="right" title="Align Right">Right</button>
+              </div>
+            </div>
+
+            <!-- Color Palette & Swatches -->
+            <div class="inspector-control-row">
+              <label class="field-label">Text Color</label>
+              <div class="color-picker-cluster">
+                <div class="color-picker-input-box" title="Pick Custom Color">
+                  <input type="color" id="textColorPicker" value="#FFFFFF">
+                </div>
+                <div class="color-swatches-strip">
+                  <div class="color-swatch-circle color-preset active" data-color="#FFFFFF" style="background: #FFFFFF;" title="Pure White"></div>
+                  <div class="color-swatch-circle color-preset" data-color="#F59E0B" style="background: #F59E0B;" title="Amber Gold"></div>
+                  <div class="color-swatch-circle color-preset" data-color="#38BDF8" style="background: #38BDF8;" title="Sky Blue"></div>
+                  <div class="color-swatch-circle color-preset" data-color="#E11D48" style="background: #E11D48;" title="Rose Red"></div>
+                  <div class="color-swatch-circle color-preset" data-color="#FACC15" style="background: #FACC15;" title="Lemon Yellow"></div>
+                  <div class="color-swatch-circle color-preset" data-color="#A855F7" style="background: #A855F7;" title="Electric Lilac"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Font Size Slider -->
+            <div class="slider-parameter-block">
+              <div class="slider-labels-meta">
+                <label class="field-label">Font Size</label>
+                <span id="fontSizeValue" class="slider-metric-number mono">105 px</span>
+              </div>
+              <input type="range" id="fontSizeSlider" min="40" max="140" value="105" class="studio-range-slider">
+            </div>
+
+            <!-- Vertical Position Slider & Quick Pills -->
+            <div class="slider-parameter-block">
+              <div class="slider-labels-meta">
+                <label class="field-label">Vertical Position (Y-Offset)</label>
+                <span id="positionYValue" class="slider-metric-number mono">1050 px</span>
+              </div>
+              <div class="segmented-pill-group" style="margin-bottom: 4px;">
+                <button class="segmented-pill-btn pos-btn" data-y="400">Top</button>
+                <button class="segmented-pill-btn pos-btn" data-y="750">Upper-Mid</button>
+                <button class="segmented-pill-btn pos-btn active" data-y="1050">Center</button>
+                <button class="segmented-pill-btn pos-btn" data-y="1400">Lower-Third</button>
+                <button class="segmented-pill-btn pos-btn" data-y="1650">Bottom</button>
+              </div>
+              <input type="range" id="positionYSlider" min="300" max="1750" value="1050" class="studio-range-slider">
+            </div>
+          </div>
+
+          <!-- Subtitle Phrases List -->
+          <div class="section-headline-strip">
+            <span>Subtitles on Timeline</span>
+            <span id="phraseCountBadge" class="pill-counter-badge">0</span>
+          </div>
+          <a href="/static/captions.html" class="btn-subtle-outline" target="_blank" rel="noopener">Review text quality &amp; download captions</a>
+          <div id="transcriptList" class="scrollable-items-list"></div>
+          <button id="btnAddPhrase" class="btn-subtle-outline" style="display: none;">+ Add Subtitle Phrase</button>
+        </div>
+
+        <!-- Hidden Step 2 view placeholder for legacy script routing -->
+        <div id="stepView2" class="step-view" style="display: none;"></div>
+
+        <!-- TAB 2: Visual B-Rolls & Pixabay (Step 3) -->
+        <div id="stepView3" class="inspector-view-pane step-view">
+          <div class="pane-head-bar">
+            <div class="pane-title-group">
+              <h2>Visual B-Rolls & Media</h2>
+              <p>AI Auto-Matching, Project Clips & Pixabay Media</p>
+            </div>
+            <span class="tech-spec-tag">AI Director</span>
+          </div>
+
+          <!-- 1. AI Autonomous B-Roll Action Banner -->
+          <div class="broll-ai-hero-card">
+            <div class="broll-ai-hero-header">
+              <div class="broll-ai-icon">🤖</div>
+              <div class="broll-ai-text">
+                <div class="broll-ai-title">AI Smart B-Roll Matcher</div>
+                <div class="broll-ai-desc">Auto-analyze speech cues and place best-suited 9:16 clips across the timeline</div>
+              </div>
+            </div>
+            <div class="broll-ai-actions">
+              <button id="btnAIAutoMatchBRoll" class="btn-broll-hero-btn" type="button">
+                <span>⚡ Auto-Match & Place All B-Roll</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 2. Clips Ready for this Video (Catalog & Insights) -->
+          <div class="elevated-module-card">
+            <div class="card-metadata-row" style="margin-bottom: 8px;">
+              <span class="field-label">Clips Ready for this Video</span>
+              <span id="catalogCountBadge" class="pill-counter-badge">Loading...</span>
+            </div>
+            <div class="broll-filter-bar">
+              <button class="broll-filter-pill active" data-filter="all" type="button">All</button>
+              <button class="broll-filter-pill" data-filter="video" type="button">Videos</button>
+              <button class="broll-filter-pill" data-filter="image" type="button">Photos</button>
+              <button class="broll-filter-pill" data-filter="matched" type="button">Speech Cues</button>
+            </div>
+            <input type="text" id="brollCatalogSearch" class="studio-input" placeholder="Search clips, cues or themes..." style="margin-bottom: 10px; font-size: 0.72rem; height: 28px;">
+            <div id="brollCatalogList" class="broll-catalog-scrollable">
+              <div style="text-align: center; color: var(--color-muted-gray); padding: 1rem; font-size: 0.75rem;">Loading matching B-roll clips...</div>
+            </div>
+          </div>
+
+          <!-- 3. Manual Insert at Playhead -->
+          <div class="elevated-module-card">
+            <div class="card-metadata-row">
+              <span class="field-label">Insert at Playhead (Custom / Search)</span>
+              <span id="currentTimeCueBadge" class="timecode-highlight mono">At 00:00.0</span>
+            </div>
+            <button id="btnOpenVisualAdder" class="btn-action-wide" style="margin-top: 6px;">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+              <span>Add B-Roll at Current Time</span>
+            </button>
+          </div>
+
+          <!-- 4. Active Visual Overlays -->
+          <div class="section-headline-strip">
+            <span>Active Timeline Overlays</span>
+            <span id="overlayCountText" class="pill-counter-badge">0</span>
+          </div>
+          <div id="overlaysList" class="scrollable-items-list"></div>
+        </div>
+
+        <!-- TAB 3: Audio Mastering & Final Export (Step 4) -->
+        <div id="stepView4" class="inspector-view-pane step-view">
+          <div class="pane-head-bar">
+            <div class="pane-title-group">
+              <h2>Audio & Mastering</h2>
+              <p>Voice, BGM, dynamic sidechain & broadcast mix</p>
+            </div>
+            <span class="tech-spec-tag">Mastering</span>
+          </div>
+
+          <div class="elevated-module-card">
+            <p id="legacyAudioControlsNotice" role="status" hidden style="font-size: 0.75rem; color: var(--color-off-white); line-height: 1.5; margin: 0 0 12px;">
+              This project uses authored soundtrack controls. Edit levels and source-based automation in
+              <a href="/static/audio-intelligence.html" target="_blank" rel="noopener" style="color: #83edcf;">Soundtrack</a>.
+            </p>
+            <!-- Voice Volume Slider -->
+            <div class="slider-parameter-block">
+              <div class="slider-labels-meta">
+                <label class="field-label">Speaker Voice Volume</label>
+                <span id="voiceVolValue" class="slider-metric-number mono">100%</span>
+              </div>
+              <input type="range" id="voiceVolSlider" min="0" max="150" value="100" class="studio-range-slider">
+            </div>
+
+            <!-- BGM Volume Slider -->
+            <div class="slider-parameter-block">
+              <div class="slider-labels-meta">
+                <label class="field-label">Background Music (BGM)</label>
+                <span id="bgmVolValue" class="slider-metric-number mono">45%</span>
+              </div>
+              <input type="range" id="bgmVolSlider" min="0" max="100" value="45" class="studio-range-slider">
+            </div>
+
+            <!-- Fade-in / Fade-out -->
+            <div class="two-column-inputs">
+              <div class="form-control-group">
+                <label class="field-label" for="bgmFadeInInput">BGM Fade-In (s)</label>
+                <input type="number" id="bgmFadeInInput" step="0.1" min="0" max="10" value="0.5" class="studio-input mono">
+              </div>
+              <div class="form-control-group">
+                <label class="field-label" for="bgmFadeOutInput">BGM Fade-Out (s)</label>
+                <input type="number" id="bgmFadeOutInput" step="0.1" min="0" max="10" value="1.8" class="studio-input mono">
+              </div>
+            </div>
+
+            <!-- Live Stereo VU Meter -->
+            <div class="live-vu-meter-module">
+              <div class="vu-meter-header">
+                <span>Stereo Master Output Level</span>
+                <span class="mono" id="vuLevelDbText">-6.2 dBFS</span>
+              </div>
+              <div class="vu-meter-bars-stack">
+                <div class="vu-channel-row">
+                  <span class="vu-channel-tag">L</span>
+                  <div class="vu-track-gauge">
+                    <div class="vu-meter-fill" id="vuMeterL" style="width: 65%;"></div>
+                  </div>
+                </div>
+                <div class="vu-channel-row">
+                  <span class="vu-channel-tag">R</span>
+                  <div class="vu-track-gauge">
+                    <div class="vu-meter-fill" id="vuMeterR" style="width: 62%;"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Series Heading Banner Settings -->
+          <div class="elevated-module-card">
+            <div class="card-metadata-row">
+              <div>
+                <div style="font-size: 0.78rem; font-weight: 700; color: var(--color-off-white);">Series Heading Banner</div>
+                <div style="font-size: 0.68rem; color: var(--color-muted-gray);">Overlay context title at top of video</div>
+              </div>
+              <input type="checkbox" id="headingToggle" checked style="width: 15px; height: 15px; accent-color: var(--color-workstation-blue);">
+            </div>
+            <div class="form-control-group">
+              <label class="field-label" for="headingTitleInput">Main Title</label>
+              <input type="text" id="headingTitleInput" value="Atmakaraka Series" class="studio-input">
+            </div>
+            <div class="form-control-group">
+              <label class="field-label" for="headingSubtitleInput">Episode Subtitle</label>
+              <input type="text" id="headingSubtitleInput" value="EPISODE 2 - VENUS" class="studio-input">
+            </div>
+          </div>
+
+          <!-- Export Render Action Card -->
+          <div class="elevated-module-card" style="background: linear-gradient(135deg, rgba(59, 130, 246, 0.08), rgba(37, 99, 235, 0.04)); border-color: rgba(59, 130, 246, 0.25);">
+            <div style="font-size: 0.82rem; font-weight: 700; color: var(--color-off-white);">Render Broadcast MP4</div>
+            <p style="font-size: 0.7rem; color: var(--color-muted-gray);">Full 1080x1920 60 FPS hardware accelerated export with subtitles and dynamic audio mix.</p>
+            <button id="btnExportVideo" class="btn-action-wide">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+              </svg>
+              <span>Export Broadcast MP4</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </aside>
+
+    <!-- ==========================================================================
+         3. CENTER PREVIEW: 9:16 Video Player & Floating Dock
+         ========================================================================== -->
+    <section class="viewport-stage-section">
+      <div class="viewport-canvas-wrapper">
+        <div class="player-916-frame" id="videoContainer">
+          <video id="baseVideoPlayer" class="master-video-element" playsinline preload="auto">
+            <source src="/video/base" type="video/mp4">
+          </video>
+          <audio id="bgmAudioPlayer" preload="auto" style="display:none;"></audio>
+
+          <!-- 60 FPS Real-Time Overlay Canvas with Mouse Drag Support -->
+          <canvas id="overlayCanvas" class="canvas-direct-overlay" width="1080" height="1920"></canvas>
+
+          <!-- Safe Area Guide Overlay -->
+          <div id="safeAreaGuide" class="safe-margins-overlay">
+            <div class="safe-margins-box"></div>
+          </div>
+        </div>
+
+        <!-- Precision Symmetrical Floating Transport Dock -->
+        <div class="transport-dock-bar" role="toolbar" aria-label="Playback Transport Controls">
+          <button id="previewCaptions" class="transport-btn" style="width:auto;padding:0 8px" type="button" aria-pressed="true" title="Show captions in preview only">Captions</button>
+          <button id="previewVisuals" class="transport-btn" style="width:auto;padding:0 8px" type="button" aria-pressed="true" title="Show B-roll in preview only">B-roll</button>
+          <button id="btnToStart" class="transport-btn" title="Go to Start (Home / |◀)">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="5" y1="5" x2="5" y2="19"></line>
+              <polygon points="19 19 8 12 19 5 19 19"></polygon>
+            </svg>
+          </button>
+          <button id="btnStepBack" class="transport-btn" title="Step Back 1 Frame (◀)">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="19 19 8 12 19 5 19 19"></polygon>
+            </svg>
+          </button>
+          <button id="btnPlayPause" class="transport-play-btn" title="Play / Pause (Space)">
+            <span id="playPauseIcon">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+                <polygon points="5 3 19 12 5 21 5 3"></polygon>
+              </svg>
+            </span>
+          </button>
+          <button id="btnStepForward" class="transport-btn" title="Step Forward 1 Frame (▶)">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="5 5 16 12 5 19 5 5"></polygon>
+            </svg>
+          </button>
+          <button id="btnToEnd" class="transport-btn" title="Go to End (End / ▶|)">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="5 5 16 12 5 19 5 5"></polygon>
+              <line x1="19" y1="5" x2="19" y2="19"></line>
+            </svg>
+          </button>
+          <button id="btnLoop" class="transport-btn" title="Toggle Loop Playback (🔁)">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M17 2l4 4-4 4"></path>
+              <path d="M3 11v-1a4 4 0 0 1 4-4h14"></path>
+              <path d="M7 22l-4-4 4-4"></path>
+              <path d="M21 13v1a4 4 0 0 1-4 4H3"></path>
+            </svg>
+          </button>
+
+          <div class="dock-divider-v"></div>
+
+          <div class="dock-timecode-readout mono" title="Current Playhead / Total Duration">
+            <span id="currentTimeDisplay">00:00.0</span> / <span id="durationDisplay">00:00.0</span>
+          </div>
+
+          <div class="dock-divider-v"></div>
+
+          <button id="btnMuteToggle" class="transport-btn" title="Mute / Unmute Audio (M)">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            </svg>
+          </button>
+          <button id="btnToggleSafeArea" class="transport-btn active" title="Toggle 9:16 Action Safe Margins">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+              <line x1="9" y1="3" x2="9" y2="21"></line>
+              <line x1="15" y1="3" x2="15" y2="21"></line>
+              <line x1="3" y1="9" x2="21" y2="9"></line>
+              <line x1="3" y1="15" x2="21" y2="15"></line>
+            </svg>
+          </button>
+          <span id="studioAspectLabel" class="viewer-aspect-pill mono">Project canvas</span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==========================================================================
+       4. BOTTOM PANEL: Professional Multi-Track NLE Timeline
+       ========================================================================== -->
+  <footer class="nle-timeline-panel">
+    <!-- Timeline Toolbar Strip: Tools, Playhead Timecode, Zoom -->
+    <div class="timeline-toolbar-strip">
+      <!-- Left: NLE Editing Tools Palette + Operations -->
+      <div class="timeline-tools-left">
+        <div class="nle-tool-palette" role="toolbar" aria-label="Timeline Editing Tools">
+          <button class="palette-tool-btn active" id="toolSelect" title="Selection Tool (V)">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M3 3l7.07 16.97 2.51-7.39 7.39-2.51L3 3z"></path>
+            </svg>
+          </button>
+          <button class="palette-tool-btn" id="toolRazor" title="Razor Cut Tool (C)">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="6" cy="6" r="3"></circle>
+              <circle cx="6" cy="18" r="3"></circle>
+              <line x1="20" y1="4" x2="8.12" y2="15.88"></line>
+              <line x1="14.47" y1="14.48" x2="20" y2="20"></line>
+              <line x1="8.12" y1="8.12" x2="12" y2="12"></line>
+            </svg>
+          </button>
+          <button class="palette-tool-btn" id="toolSlip" title="Slip Tool (Y)">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="7 8 3 12 7 16"></polyline>
+              <polyline points="17 8 21 12 17 16"></polyline>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+            </svg>
+          </button>
+          <button class="palette-tool-btn" id="toolType" title="Type / Subtitle Tool (T)">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="4 7 4 4 20 4 20 7"></polyline>
+              <line x1="9" y1="20" x2="15" y2="20"></line>
+              <line x1="12" y1="4" x2="12" y2="20"></line>
+            </svg>
+          </button>
+          <button class="palette-tool-btn" id="toolHand" title="Hand / Pan Tool (H)">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 11V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v3"></path>
+              <path d="M14 10V4a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v8"></path>
+              <path d="M10 10.5V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v8"></path>
+              <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"></path>
+            </svg>
+          </button>
+        </div>
+
+        <div class="toolbar-v-divider"></div>
+
+        <div class="timeline-edit-actions">
+          <button class="timeline-sub-tool-btn active" id="btnSnapToggle" title="Toggle Magnetic Snapping (S)">
+            <span class="btn-tool-icon">🧲</span>
+            <span class="btn-text-label">Snap</span>
+          </button>
+          <button class="timeline-sub-tool-btn" id="btnRazorSplit" title="Razor Split Clip at Playhead (C)">
+            <span class="btn-tool-icon">✂️</span>
+            <span class="btn-text-label">Split</span>
+          </button>
+          <button class="timeline-sub-tool-btn" id="btnRippleDelete" title="Delete Selected Clip (Del)">
+            <span class="btn-tool-icon">🗑️</span>
+            <span class="btn-text-label">Delete</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Center: Precise Playhead Timecode -->
+      <div class="timeline-center-timecode">
+        <span class="timecode-badge-needle mono" id="timelinePlayheadTimecode">00:00:00:00</span>
+        <span class="timecode-divider-slash">/</span>
+        <span class="timecode-badge-total mono" id="timelineTotalTimecode">00:01:49:10</span>
+        <span class="timeline-fps-badge mono">60 FPS</span>
+      </div>
+
+      <!-- Right: Navigation & Zoom -->
+      <div class="timeline-tools-right">
+        <button class="timeline-sub-tool-btn" id="btnFitTimeline" title="Fit Entire Sequence to Screen (Shift+Z)">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="4 14 10 14 10 20"></polyline>
+            <polyline points="20 10 14 10 14 4"></polyline>
+            <line x1="14" y1="10" x2="21" y2="3"></line>
+            <line x1="3" y1="21" x2="10" y2="14"></line>
+          </svg>
+          <span class="btn-text-label">Fit</span>
+        </button>
+        <div class="toolbar-v-divider"></div>
+        <button id="btnZoomOut" class="timeline-sub-tool-btn" title="Zoom Out Timeline (−)">−</button>
+        <input type="range" id="timelineZoomSlider" min="50" max="300" value="100" class="timeline-zoom-slider" title="Timeline Zoom Scale">
+        <span id="zoomLevelText" class="timeline-zoom-text mono">100%</span>
+        <button id="btnZoomIn" class="timeline-sub-tool-btn" title="Zoom In Timeline (+)">+</button>
+      </div>
+    </div>
+
+    <!-- Timeline Body Split: Pinned Left Track Headers & Scrollable Stage -->
+    <div class="timeline-body-split">
+      <!-- Fixed Left Track Headers Column -->
+      <div class="timeline-fixed-headers-column" id="timelineTrackHeaders">
+        <div class="timeline-header-corner">
+          <span class="track-header-caption mono">TRACKS</span>
+        </div>
+        <div id="canonicalTrackHeaders" hidden></div>
+        <div class="track-control-header">
+          <div class="track-tag-cluster">
+            <span class="track-chip-color" style="background: var(--color-workstation-blue);"></span>
+            <span class="track-id-badge">V2 Subtitles</span>
+          </div>
+          <div class="track-mini-actions">
+            <button class="track-action-btn active" id="btnToggleVisV2" title="Toggle Subtitles Visibility">👁</button>
+            <button class="track-action-btn" id="btnLockV2" title="Lock Subtitles Track">🔒</button>
+          </div>
+        </div>
+        <div class="track-control-header">
+          <div class="track-tag-cluster">
+            <span class="track-chip-color" style="background: var(--color-sky-blue);"></span>
+            <span class="track-id-badge">V1 Visuals</span>
+          </div>
+          <div class="track-mini-actions">
+            <button class="track-action-btn active" id="btnToggleVisV1" title="Toggle Visuals Visibility">👁</button>
+            <button class="track-action-btn" id="btnLockV1" title="Lock Visuals Track">🔒</button>
+          </div>
+        </div>
+        <div class="track-control-header">
+          <div class="track-tag-cluster">
+            <span class="track-chip-color" style="background: var(--color-waveform-green);"></span>
+            <span class="track-id-badge">A1 Speech</span>
+          </div>
+          <div class="track-mini-actions">
+            <button class="track-action-btn" id="btnMuteA1" title="Mute Speech Audio">M</button>
+            <button class="track-action-btn" id="btnSoloA1" title="Solo Speech Audio">S</button>
+            <button class="track-action-btn" id="btnLockA1" title="Lock Speech Track">🔒</button>
+          </div>
+        </div>
+        <div class="track-control-header">
+          <div class="track-tag-cluster">
+            <span class="track-chip-color" style="background: #8B5CF6;"></span>
+            <span class="track-id-badge">A2 Music</span>
+          </div>
+          <div class="track-mini-actions">
+            <button class="track-action-btn" id="btnMuteA2" title="Mute BGM Audio">M</button>
+            <button class="track-action-btn" id="btnSoloA2" title="Solo BGM Audio">S</button>
+            <button class="track-action-btn" id="btnLockA2" title="Lock BGM Track">🔒</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scrollable Tracks & Ruler Stage -->
+      <div class="timeline-scroll-viewport" id="timelineScrollContainer">
+        <div class="timeline-tracks-stage" id="timelineTracksWrapper">
+          <!-- Timecode Ruler -->
+          <div class="timecode-ruler-track" id="timelineRuler"></div>
+          <div id="canonicalTimelineLanes" hidden></div>
+
+          <!-- Iconic Amber Needle Playhead -->
+          <div id="timelinePlayhead" class="playhead-needle-line timeline-needle">
+            <svg class="playhead-cap-svg needle-cap" width="11" height="12" viewBox="0 0 11 12" fill="none">
+              <path d="M0 0 H11 V5 L5.5 11 L0 5 Z" fill="#F59E0B"></path>
+            </svg>
+            <div class="playhead-needle-stem needle-stem"></div>
+          </div>
+
+          <!-- Track 1 Lane: Subtitles -->
+          <div class="nle-track-lane" id="laneSubtitles">
+            <div class="track-lane-content track-items-lane" id="trackSubtitlesContent"></div>
+          </div>
+
+          <!-- Track 2 Lane: Visuals -->
+          <div class="nle-track-lane" id="laneVisuals">
+            <div class="track-lane-content track-items-lane" id="trackVisualsContent"></div>
+          </div>
+
+          <!-- Track 3 Lane: Speech Audio -->
+          <div class="nle-track-lane" id="laneSpeech">
+            <div class="track-lane-content track-items-lane" id="trackSpeechContent">
+              <div class="timeline-event-block audio-waveform speech-segment-block" style="left: 0%; width: 100%;">
+                <span id="studioVoiceLabel">Source audio</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Track 4 Lane: Music Audio -->
+          <div class="nle-track-lane" id="laneAudio">
+            <div class="track-lane-content track-items-lane" id="trackAudioContent">
+              <div class="timeline-event-block audio-waveform audio-segment-block" style="left: 0%; width: 100%;">
+                <span id="studioMusicLabel">No soundtrack selected</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==========================================================================
+       5. Bottom Studio Status Bar
+       ========================================================================== -->
+  <aside class="studio-bottom-status-bar" aria-label="Studio Status Bar">
+    <div class="status-bar-left">
+      <span class="status-pill-active">
+        <svg width="8" height="8" viewBox="0 0 24 24" fill="currentColor">
+          <circle cx="12" cy="12" r="10"></circle>
+        </svg>
+        Shared composition
+      </span>
+      <span id="studioCanvasLabel">Project canvas</span>
+      <span id="studioFpsLabel">Project frame rate</span>
+    </div>
+    <div class="status-bar-right">
+      <span id="studioDurationLabel">Duration: 00:00.0</span>
+      <span id="studioAudioLabel">Project audio</span>
+      <span>Ready to Export</span>
+    </div>
+  </aside>
+
+  <!-- ==========================================================================
+       6. Modals & Slide-out Drawers
+       ========================================================================== -->
+
+  <!-- Slide-Out Edit History Drawer -->
+  <div id="historyDrawer" class="history-drawer">
+    <div class="drawer-header">
+      <div style="font-weight: 700; font-size: 0.88rem; color: var(--color-off-white);">Edit History Records</div>
+      <button id="btnCloseHistory" class="modal-close">&times;</button>
+    </div>
+    <div class="drawer-body" id="historyItemsList"></div>
+  </div>
+
+  <!-- Pixabay & Local Asset Search Modal -->
+  <div id="searchModal" class="modal-overlay">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modalTitle" class="modal-title">Insert Visual B-Roll Media</h3>
+        <button id="modalCloseBtn" class="modal-close">&times;</button>
+      </div>
+
+      <!-- Modal Source Tabs -->
+      <div class="modal-tabs-strip">
+        <button id="modalTabLocal" class="modal-tab-btn active" type="button">Project Asset Library</button>
+        <button id="modalTabPixabay" class="modal-tab-btn" type="button">Search Pixabay Online</button>
+      </div>
+
+      <!-- Add Timing Row -->
+      <div id="modalTimingRow" class="modal-timing-strip" style="display: none;">
+        <div class="time-field">
+          <label>Start (s):</label>
+          <input type="number" id="modalStartSec" step="0.1" min="0" class="mini-input mono">
+        </div>
+        <div class="time-field">
+          <label>End (s):</label>
+          <input type="number" id="modalEndSec" step="0.1" min="0" class="mini-input mono">
+        </div>
+        <div class="time-field" style="flex: 1;">
+          <label>Cue Tag:</label>
+          <input type="text" id="modalCueName" placeholder="e.g. Luxury Portrait" class="mini-input">
+        </div>
+      </div>
+
+      <!-- TAB A: Local Project Asset Library -->
+      <div id="modalLocalTabContent" style="display: flex; flex-direction: column; gap: 8px;">
+        <input type="text" id="modalLocalSearchInput" class="studio-input" placeholder="Search project clips & images..." style="height: 32px;">
+        <div id="modalLocalGrid" class="search-grid-layout" style="max-height: 380px; overflow-y: auto;"></div>
+      </div>
+
+      <!-- TAB B: Pixabay Online Search -->
+      <div id="modalPixabayTabContent" style="display: none; flex-direction: column; gap: 10px;">
+        <div class="modal-search-row">
+          <input type="text" id="modalSearchInput" class="studio-input" placeholder="Search millions of vertical photos & videos (e.g. aesthetic, luxury, travel, nature)..." style="flex: 1; height: 32px;">
+          <select id="modalTypeSelect" class="studio-select" style="width: 140px; height: 32px;">
+            <option value="image">Photos (9:16)</option>
+            <option value="video">Videos</option>
+          </select>
+          <button id="modalSearchBtn" class="btn-action-wide" style="width: auto; height: 32px; padding: 0 16px;">Search</button>
+        </div>
+        <div id="searchResultsGrid" class="search-grid-layout" style="max-height: 360px; overflow-y: auto;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Export Progress Modal -->
+  <style>#exportModal [hidden], #transcribeProgressBox [hidden]{display:none!important}</style>
+  <div id="exportModal" class="modal-overlay">
+    <div class="modal-card" style="max-width: 440px; text-align: center;">
+      <div class="modal-header" style="justify-content: center;">
+        <h3 class="modal-title">Exporting Broadcast Video</h3>
+      </div>
+      <div style="padding: 1.5rem 1.25rem;">
+        <div id="exportProgressPct" class="mono" style="font-size: 2rem; font-weight: 800; color: var(--color-workstation-blue); margin-bottom: 0.5rem;">0%</div>
+        <div id="exportStatusMessage" role="status" aria-live="polite" style="font-size: 0.76rem; color: var(--color-muted-gray); margin-bottom: 1rem;">Starting video compositor...</div>
+
+        <div class="vu-track-gauge" style="height: 8px;">
+          <div id="exportProgressBar" class="vu-meter-fill" style="width: 0%; background: var(--color-workstation-blue);"></div>
+        </div>
+
+        <details id="exportPerformanceDetails" hidden style="text-align:left;font-size:.75rem;margin-top:1rem;">
+          <summary>Processing details</summary>
+          <p data-performance-summary role="status"></p>
+          <pre data-performance-times style="white-space:pre-wrap;font:inherit;"></pre>
+        </details>
+        <div id="exportActionsRow" style="display: flex; gap: 0.6rem; justify-content: center; margin-top: 1.5rem;">
+          <a id="btnDownloadExported" hidden download="final_video.mp4" class="btn-action-wide" style="text-decoration: none; width: auto; padding: 0 16px;">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span>Download MP4</span>
+          </a>
+          <button id="btnCancelExport" class="btn-subtle-outline" hidden>Cancel export</button>
+          <button id="btnCloseExportModal" class="btn-subtle-outline">Close</button>
+        </div>
+        <p style="font-size: 0.7rem; color: var(--color-muted-gray); margin-top: 0.8rem;">Close leaves the job running. Cancel waits for the worker to stop.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Keyboard Shortcuts Cheatsheet Modal -->
+  <div id="shortcutsModal" class="modal-overlay" style="display: none;">
+    <div class="modal-card" style="max-width: 620px; max-height: 85vh;">
+      <div class="modal-header">
+        <div style="display: flex; align-items: center; gap: 0.5rem;">
+          <span style="font-size: 1.1rem;">⌨️</span>
+          <h3 class="modal-title" style="margin: 0;">Keyboard Shortcuts Reference</h3>
+        </div>
+        <button id="btnCloseShortcutsModal" class="modal-close">&times;</button>
+      </div>
+      <div class="modal-body" style="padding: 1.25rem; overflow-y: auto; display: flex; flex-direction: column; gap: 1rem; font-size: 0.78rem;">
+        <div>
+          <div style="font-size: 0.72rem; font-weight: 700; color: var(--color-workstation-blue); text-transform: uppercase; margin-bottom: 0.5rem; letter-spacing: 0.05em;">Playback & Transport</div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.4rem;">
+            <div style="display: flex; justify-content: space-between; padding: 4px 8px; background: var(--color-input-well); border-radius: 4px;">
+              <span>Play / Pause</span> <kbd class="mono" style="background: rgba(255,255,255,0.08); padding: 1px 6px; border-radius: 3px; font-size: 0.7rem;">Space</kbd>
+            </div>
+            <div style="display: flex; justify-content: space-between; padding: 4px 8px; background: var(--color-input-well); border-radius: 4px;">
+              <span>Jump to Start / End</span> <kbd class="mono" style="background: rgba(255,255,255,0.08); padding: 1px 6px; border-radius: 3px; font-size: 0.7rem;">Home / End</kbd>
+            </div>
+            <div style="display: flex; justify-content: space-between; padding: 4px 8px; background: var(--color-input-well); border-radius: 4px;">
+              <span>Step 1 Frame Back / Fwd</span> <kbd class="mono" style="background: rgba(255,255,255,0.08); padding: 1px 6px; border-radius: 3px; font-size: 0.7rem;">◀ / ▶ (J / L)</kbd>
+            </div>
+            <div style="display: flex; justify-content: space-between; padding: 4px 8px; background: var(--color-input-well); border-radius: 4px;">
+              <span>Toggle Audio Mute</span> <kbd class="mono" style="background: rgba(255,255,255,0.08); padding: 1px 6px; border-radius: 3px; font-size: 0.7rem;">M</kbd>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div style="font-size: 0.72rem; font-weight: 700; color: var(--color-workstation-blue); text-transform: uppercase; margin-bottom: 0.5rem; letter-spacing: 0.05em;">Timeline & Editing Operations</div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.4rem;">
+            <div style="display: flex; justify-content: space-between; padding: 4px 8px; background: var(--color-input-well); border-radius: 4px;">
+              <span>Razor Split Clip</span> <kbd class="mono" style="background: rgba(255,255,255,0.08); padding: 1px 6px; border-radius: 3px; font-size: 0.7rem;">C</kbd>
+            </div>
+            <div style="display: flex; justify-content: space-between; padding: 4px 8px; background: var(--color-input-well); border-radius: 4px;">
+              <span>Ripple Delete Selected</span> <kbd class="mono" style="background: rgba(255,255,255,0.08); padding: 1px 6px; border-radius: 3px; font-size: 0.7rem;">Del</kbd>
+            </div>
+            <div style="display: flex; justify-content: space-between; padding: 4px 8px; background: var(--color-input-well); border-radius: 4px;">
+              <span>Selection Tool (Pointer)</span> <kbd class="mono" style="background: rgba(255,255,255,0.08); padding: 1px 6px; border-radius: 3px; font-size: 0.7rem;">V</kbd>
+            </div>
+            <div style="display: flex; justify-content: space-between; padding: 4px 8px; background: var(--color-input-well); border-radius: 4px;">
+              <span>Insert B-Roll at Playhead</span> <kbd class="mono" style="background: rgba(255,255,255,0.08); padding: 1px 6px; border-radius: 3px; font-size: 0.7rem;">B</kbd>
+            </div>
+            <div style="display: flex; justify-content: space-between; padding: 4px 8px; background: var(--color-input-well); border-radius: 4px;">
+              <span>Toggle Magnetic Snapping</span> <kbd class="mono" style="background: rgba(255,255,255,0.08); padding: 1px 6px; border-radius: 3px; font-size: 0.7rem;">S</kbd>
+            </div>
+            <div style="display: flex; justify-content: space-between; padding: 4px 8px; background: var(--color-input-well); border-radius: 4px;">
+              <span>Fit Entire Sequence</span> <kbd class="mono" style="background: rgba(255,255,255,0.08); padding: 1px 6px; border-radius: 3px; font-size: 0.7rem;">Shift + Z</kbd>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div style="font-size: 0.72rem; font-weight: 700; color: var(--color-workstation-blue); text-transform: uppercase; margin-bottom: 0.5rem; letter-spacing: 0.05em;">Project & System</div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.4rem;">
+            <div style="display: flex; justify-content: space-between; padding: 4px 8px; background: var(--color-input-well); border-radius: 4px;">
+              <span>Save Project State</span> <kbd class="mono" style="background: rgba(255,255,255,0.08); padding: 1px 6px; border-radius: 3px; font-size: 0.7rem;">Ctrl + S</kbd>
+            </div>
+            <div style="display: flex; justify-content: space-between; padding: 4px 8px; background: var(--color-input-well); border-radius: 4px;">
+              <span>Undo / Redo</span> <kbd class="mono" style="background: rgba(255,255,255,0.08); padding: 1px 6px; border-radius: 3px; font-size: 0.7rem;">Ctrl + Z / Y</kbd>
+            </div>
+            <div style="display: flex; justify-content: space-between; padding: 4px 8px; background: var(--color-input-well); border-radius: 4px;">
+              <span>Render & Export MP4</span> <kbd class="mono" style="background: rgba(255,255,255,0.08); padding: 1px 6px; border-radius: 3px; font-size: 0.7rem;">Ctrl + E</kbd>
+            </div>
+            <div style="display: flex; justify-content: space-between; padding: 4px 8px; background: var(--color-input-well); border-radius: 4px;">
+              <span>Workspaces (Sub/B-Roll/Audio)</span> <kbd class="mono" style="background: rgba(255,255,255,0.08); padding: 1px 6px; border-radius: 3px; font-size: 0.7rem;">Alt + 1 / 2 / 3</kbd>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div style="padding: 0.75rem 1.1rem; border-top: 1px solid var(--border-subtle); display: flex; justify-content: flex-end;">
+        <button id="btnDismissShortcutsModal" class="btn-action-wide" style="width: auto; padding: 0 20px;">Got It</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- About Neptune Edit Modal -->
+  <div id="aboutModal" class="modal-overlay" style="display: none;">
+    <div class="modal-card" style="max-width: 480px; text-align: center;">
+      <div class="modal-header" style="justify-content: center; position: relative;">
+        <div style="display: flex; align-items: center; gap: 0.5rem;">
+          <span style="font-size: 1.2rem;">✨</span>
+          <h3 class="modal-title" style="margin: 0;">Neptune Edit Studio 2.0</h3>
+        </div>
+        <button id="btnCloseAboutModal" class="modal-close" style="position: absolute; right: 1rem;">&times;</button>
+      </div>
+      <div class="modal-body" style="padding: 1.25rem; display: flex; flex-direction: column; gap: 0.85rem; font-size: 0.78rem; color: var(--color-muted-gray);">
+        <p style="color: var(--color-off-white); font-weight: 600;">Autonomous Professional AI NLE Video Studio</p>
+        <p>Built on the ergonomics of DaVinci Resolve Studio 19 and Adobe Premiere Pro 2024, engineered for 9:16 vertical broadcast reels.</p>
+        <div style="background: var(--color-input-well); border: 1px solid var(--border-subtle); border-radius: var(--radius-xs); padding: 0.75rem; text-align: left; font-size: 0.72rem; display: flex; flex-direction: column; gap: 0.35rem;">
+          <div><strong style="color: var(--color-off-white);">Transcription:</strong> OpenAI Whisper Large-v3 with Smart Silence Chunking</div>
+          <div><strong style="color: var(--color-off-white);">Hardware Encoder:</strong> NVENC 60 FPS H.264 / Rec.709 Broadcast</div>
+          <div><strong style="color: var(--color-off-white);">B-Roll Engine:</strong> Pixabay High-Res Vertical Video & Photo API</div>
+          <div><strong style="color: var(--color-off-white);">AI Director:</strong> Autonomous Rule-Based Style & Cut Classification</div>
+        </div>
+      </div>
+      <div style="padding: 0.75rem 1.1rem; border-top: 1px solid var(--border-subtle); display: flex; justify-content: center;">
+        <button id="btnDismissAboutModal" class="btn-action-wide" style="width: auto; padding: 0 24px;">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden File Input for Import Video -->
+  <input type="file" id="mediaFileInput" accept="video/mp4,video/quicktime,video/webm" style="display: none;">
+
+  <!-- Floating Studio Toast Notification -->
+  <div id="studioToast" class="studio-toast">
+    <span id="studioToastIcon">✓</span>
+    <span id="studioToastMsg">Action completed</span>
+  </div>
+
+  <script src="/static/native-playback.js?v=1"></script>
+  <script src="/static/timeline-preview.js?v=3"></script>
+  <link rel="stylesheet" href="/static/reel-workflow.css?v=1">
+  <style>#reelWorkflow [hidden]{display:none!important}#reelWorkflow fieldset{min-width:0}#reelWorkflow audio{width:100%;margin:8px 0}</style>
+  <section id="reelWorkflow" role="dialog" aria-modal="true" aria-labelledby="reelTitle" hidden>
+    <div class="reel-card">
+      <header class="reel-header"><div><h2 id="reelTitle">Create an editable Reel</h2><span class="reel-note">Neptune Creative Director · source evidence, music, draft and review</span></div><button id="reelClose" aria-label="Close Reel workflow">Close</button></header>
+      <div class="reel-body">
+        <p id="reelProvider" class="reel-note">Checking available creative assistance…</p>
+        <p id="reelError" class="reel-error" role="alert" hidden></p>
+        <p id="reelStatus" class="reel-status" role="status" aria-live="polite">Import your footage and provide a creative brief.</p>
+        <div id="reelFinishingMount"></div>
+        <div id="reelCreationGrid" class="reel-grid">
+          <section class="reel-section">
+            <h3>1. Source library</h3>
+            <label>Raw videos or photos<input id="reelSourcesInput" type="file" multiple accept="video/*,image/jpeg,image/png,image/webp"></label>
+            <p class="reel-note">Choose up to 12 sources. Library imports preserve the current timeline.</p>
+            <ul id="reelSources" class="reel-imports"></ul>
+            <div class="reel-row"><button id="reelClearSources">Clear source selection</button></div>
+            <label>Optional soundtrack<input id="reelMusicInput" type="file" accept="audio/*"></label>
+            <p id="reelMusicName" class="reel-note">No soundtrack selected.</p>
+            <div class="reel-row"><label>Soundtrack permission<select id="reelMusicRights"><option value="user_supplied">Authorized user-supplied audio</option><option value="licensed">Licensed for this edit</option><option value="owned">I own this audio</option></select></label></div>
+            <label>Rights source or license details<input id="reelRightsSource" placeholder="Describe your permission to use this song"></label>
+            <button id="reelRemoveMusic">Remove soundtrack</button>
+          </section>
+          <section class="reel-section">
+            <h3>2. Editing direction</h3>
+            <label>Creative brief<textarea id="reelBrief" placeholder="Describe the story, mood, useful moments and any things to preserve."></textarea></label>
+            <div class="reel-row"><label>Target seconds<input id="reelDuration" type="number" value="28" min="5" max="60" step="1"></label><label>Canvas<select id="reelCanvas"><option value="720x1280">Portrait · 720 × 1280</option><option value="1280x720">Landscape · 1280 × 720</option><option value="720x720">Square · 720 × 720</option></select></label></div>
+            <label>Original video sound<select id="reelSourceAudioPolicy"><option value="preserve">Preserve source audio for review</option><option value="music_only">Music only · mute embedded source audio</option></select></label>
+            <p class="reel-note">Choose Music only when the soundtrack should replace camera sound. Preserve keeps requested dialogue and ambience available for an editable mix.</p>
+            <label class="reel-check"><input id="reelReplace" type="checkbox"><span>Replace the current edit when I apply the reviewed draft. Locked and protected changes remain protected.</span></label>
+            <div class="reel-row"><button id="reelPrepare" class="reel-primary">Inspect sources and prepare evidence</button><button id="reelCancel">Cancel current run</button></div>
+            <p class="reel-note">Technical preparation measures image and acoustic properties. Story, action and aesthetic choices require declared creative judgment.</p>
+          </section>
+        </div>
+        <section id="reelEvidenceSection" class="reel-section" hidden>
+          <h3>3. Actual source evidence</h3>
+          <p class="reel-note">Inspect the real image content. Candidate ranges are opportunities; they do not prove complete actions, story or musical meaning.</p>
+          <div id="reelEvidence" class="reel-evidence"></div>
+          <div class="reel-row"><label>Decision author<select id="reelActorKind"><option value="human">Human creative operator</option><option value="attached_agent">Attached agent</option></select></label><label>Operator name<input id="reelActorName" placeholder="Name the person or attached agent making these decisions"></label></div>
+          <div id="reelMeasuredRow" class="reel-row"><button id="reelMeasured">Build a measured technical draft</button></div>
+          <p id="reelMeasuredNote" class="reel-note">A measured draft uses technical selection and diversity. It is not autonomous cinematic judgment.</p>
+          <details id="reelOperatorProposal"><summary>Creative operator: review source ranges and propose a direction</summary>
+            <label>Specific visual rationale<textarea id="reelRationale" placeholder="Explain the observed moments, order, pace and color choices."></textarea></label>
+            <label>Uncertainties, one per line<textarea id="reelUncertainties" placeholder="What the supplied evidence does not establish"></textarea></label>
+            <label>Focused revision reason, when revising a rendered draft<textarea id="reelRevisionReason" placeholder="Describe the visible or audible weakness in version 1 and the specific improvement proposed."></textarea></label>
+            <label>Editable source-range proposal JSON<textarea id="reelProposal" class="reel-json" spellcheck="false" aria-label="Editable source-range proposal JSON"></textarea></label>
+            <p class="reel-note">Use exact source IDs, microsecond ranges and inspected image IDs. Optional color controls remain editable. No masks or unsupported effects are invented here.</p>
+            <button id="reelPropose">Render this creative direction</button>
+          </details>
+          <details><summary>Preparation and decision audit</summary><pre id="reelAudit" style="white-space:pre-wrap;max-height:300px;overflow:auto"></pre></details>
+        </section>
+        <section id="reelDraftSection" class="reel-section" hidden>
+          <h3>4. Review the actual draft</h3>
+          <p id="reelDraftNote" class="reel-note"></p>
+          <div class="reel-videos"><figure id="reelOriginalFigure"><video id="reelOriginalVideo" controls playsinline preload="metadata"></video><figcaption id="reelOriginalCaption">Ungraded baseline · same selected edit and soundtrack</figcaption></figure><figure><video id="reelDraftVideo" controls playsinline preload="metadata"></video><figcaption>Neptune draft with actual soundtrack</figcaption></figure></div>
+          <div id="reelVersions" class="reel-versions"></div>
+          <label>Specific review assessment<textarea id="reelAssessment" placeholder="Describe what works, weak shots, pace, music timing and any unresolved concerns. At least 30 characters."></textarea></label>
+          <label class="reel-check"><input id="reelReviewed" type="checkbox"><span>I reviewed this draft and its available evidence; this assessment belongs to the declared operator above.</span></label>
+          <div class="reel-row"><button id="reelApply" class="reel-primary">Apply editable draft to Studio</button><button id="reelExport">Export current editable Reel</button><a id="reelExportLink" target="_blank" rel="noopener" hidden>Open finished export</a></div>
+          <p class="reel-note">Apply uses the canonical edit engine and can be undone. An attached-agent review is not human acceptance or autonomous qualification.</p>
+        </section>
+        <nav class="reel-links" aria-label="Specialist editing workspaces"><a href="/static/creative-director.html" target="_blank" rel="noopener">Creative color review</a><a href="/static/sequence-color.html" target="_blank" rel="noopener">Sequence Color</a><a href="/static/audio-intelligence.html" target="_blank" rel="noopener">Soundtrack</a><a href="/static/motion-intelligence.html" target="_blank" rel="noopener">Motion and continuity</a><a href="/static/visual-continuity.html" target="_blank" rel="noopener">Foreground reveal / masks</a><a href="/static/typography.html" target="_blank" rel="noopener">Typography</a></nav>
+      </div>
+    </div>
+  </section>
+  <script src="/static/reel-styles.js?v=1"></script>
+    <script src="/static/color-look-editor.js?v=2"></script><script src="/static/color-progression.js?v=1"></script>
+    <script src="/static/reel-finishing.js?v=6"></script>
+  <script src="/static/reel-editorial.js?v=2"></script>
+  <script src="/static/reel-workflow.js?v=3"></script>
+  <script src="/static/editor-context.js?v=c1"></script>
+  <script src="/static/canonical-project-view.js?v=c1"></script>
+  <script src="/static/render-performance.js?v=1"></script>
+  <script src="/static/app.js?v=2.9.3"></script>
+  <script src="/static/editor-polish.js?v=1"></script>
+<a href="/static/sequence-color.html" style="position:fixed;bottom:12px;right:18px;z-index:1000;color:#b8adff;background:#181e2a;padding:8px;border-radius:6px">Sequence Color</a>
+<a href="/static/typography.html" style="position:fixed;bottom:55px;right:18px;z-index:1000;color:#b8adff;background:#181e2a;padding:8px;border-radius:6px">Typography</a>
+<a href="/static/performance-review.html" style="position:fixed;bottom:98px;right:18px;z-index:1000;color:#b8adff;background:#181e2a;padding:8px;border-radius:6px">Quick review</a>
+</body>
+</html>
+

@@ -1,0 +1,76 @@
+{
+  "preset_id": "creator_clean_01",
+  "display_name": "Creator Clean 01",
+  "category": "social_creator",
+  "family": "social_creator",
+  "strength_class": "SUBTLE",
+  "lut_file": "look.cube",
+  "description": "Bright creator polish with crisp but controlled color.",
+  "moods": [
+    "clean",
+    "bright",
+    "energetic"
+  ],
+  "genres": [
+    "social",
+    "creator",
+    "vlog"
+  ],
+  "subjects": [
+    "person"
+  ],
+  "best_for": [
+    "NEEDS_LIGHT_POLISH"
+  ],
+  "avoid_when": [
+    "OVEREXPOSED"
+  ],
+  "preferred_subjects": [
+    "person"
+  ],
+  "character": {
+    "contrast": "balanced",
+    "saturation": "balanced",
+    "warmth": "neutral",
+    "black_depth": "balanced"
+  },
+  "min_intensity": 0.0,
+  "default_intensity": 1.0,
+  "max_intensity": 1.0,
+  "skin_safe": true,
+  "highlight_aggression": "low",
+  "red_aggression": "low",
+  "version": "3.0.0",
+  "enabled": true,
+  "license_source": "Neptune Edit Studio original asset; CC0-1.0",
+  "license_verified": true,
+  "reference_asset": false,
+  "library_role": "production_curated",
+  "stylization": "subtle",
+  "search_intensities": [
+    0.8,
+    0.9,
+    1.0
+  ],
+  "replace_or_supplement_with_licensed": false,
+  "input_primaries": "bt709",
+  "input_transfer": "bt709",
+  "temperature_character": "neutral",
+  "contrast_character": "balanced",
+  "saturation_character": "balanced",
+  "skin_behavior": "protected by shared compositor",
+  "highlight_behavior": "soft shoulder",
+  "shadow_behavior": "textured",
+  "red_behavior": "controlled",
+  "green_behavior": "controlled",
+  "preferred_source_conditions": [
+    "HEALTHY",
+    "NEEDS_LIGHT_POLISH"
+  ],
+  "autonomous_min_intensity": 0.8,
+  "autonomous_max_intensity": 1.0,
+  "license": "CC0-1.0",
+  "source": "Neptune Edit Studio",
+  "hash": "b39a595a4e4d6b38aa34c0f1e3c7785818c32f0e5ca3e9644c95ad0ddccd2e44",
+  "preview_file": "preview.png"
+}

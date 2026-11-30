@@ -1,0 +1,2 @@
+# Optional visual compute acceleration; ordinary CPU installation remains valid.
+pyopencl>=2026.1.4,<2027

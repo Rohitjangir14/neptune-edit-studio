@@ -1,0 +1,40 @@
+{
+  "preset_id": "rich_portrait",
+  "display_name": "Rich Portrait",
+  "category": "portrait",
+  "lut_file": "look.cube",
+  "description": "Neptune internally generated reference look; not a commercial preset.",
+  "best_for": [
+    "NEEDS_SLIGHT_PUNCH",
+    "FLAT",
+    "VERY_FLAT",
+    "LOW_CONTRAST",
+    "LOW_SATURATION"
+  ],
+  "avoid_when": [
+    "HIGH_SATURATION",
+    "OVEREXPOSED"
+  ],
+  "preferred_subjects": [
+    "person"
+  ],
+  "character": {
+    "contrast": "moderate",
+    "saturation": "moderate",
+    "warmth": "warm",
+    "black_depth": "moderate"
+  },
+  "min_intensity": 0.05,
+  "default_intensity": 0.28,
+  "max_intensity": 0.55,
+  "skin_safe": true,
+  "highlight_aggression": "low",
+  "red_aggression": "low",
+  "version": "1",
+  "enabled": true,
+  "reference_asset": true,
+  "license_source": "Neptune internally authored; CC0-1.0",
+  "license_verified": true,
+  "input_primaries": "bt709",
+  "input_transfer": "bt709"
+}

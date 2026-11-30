@@ -1,0 +1,360 @@
+{
+  "version": "1.0.0",
+  "generated_at": "2026-09-03T09:38:00Z",
+  "provenance": "Observed across CapCut Desktop/Mobile 2026, Submagic AI, OpusClip Pro, Instagram Reels & TikTok viral shorts",
+  "templates": [
+    {
+      "id": "capcut_hormozi_punch",
+      "name": "Hormozi Viral Punch",
+      "genre": ["High Retention", "Talking Head", "Travel Adventure", "Podcast"],
+      "font_family": "Montserrat-Bold.ttf",
+      "font_fallback": "ariblk.ttf",
+      "font_size_pt": 64,
+      "casing": "ALL_CAPS",
+      "words_per_burst": [2, 3],
+      "active_text_color": "#FFE600",
+      "inactive_text_color": "#FFFFFF",
+      "stroke_width": 5.0,
+      "stroke_color": "#000000",
+      "shadow": {
+        "enabled": true,
+        "offset": [5, 5],
+        "color": "rgba(0, 0, 0, 0.85)"
+      },
+      "animation": {
+        "type": "pop_scale",
+        "active_scale": 1.12,
+        "duration_ms": 120
+      },
+      "background_box": null,
+      "vertical_position_percent": 75.0,
+      "safe_area_margins": {"bottom": 280, "right": 140, "left": 60}
+    },
+    {
+      "id": "capcut_karaoke_glow",
+      "name": "Karaoke Progressive Glow",
+      "genre": ["Music Reel", "Travel Vlog", "Storytelling", "Cinematic"],
+      "font_family": "Montserrat-Bold.ttf",
+      "font_fallback": "Inter-Bold.ttf",
+      "font_size_pt": 58,
+      "casing": "Sentence case",
+      "words_per_burst": [4, 6],
+      "active_text_color": "#FBBF24",
+      "inactive_text_color": "rgba(255, 255, 255, 0.45)",
+      "stroke_width": 3.0,
+      "stroke_color": "#000000",
+      "shadow": {
+        "enabled": true,
+        "offset": [3, 3],
+        "color": "rgba(0, 0, 0, 0.70)"
+      },
+      "animation": {
+        "type": "progressive_fill",
+        "active_scale": 1.05,
+        "duration_ms": 80
+      },
+      "background_box": null,
+      "vertical_position_percent": 78.0,
+      "safe_area_margins": {"bottom": 280, "right": 140, "left": 60}
+    },
+    {
+      "id": "capcut_minimal_pill",
+      "name": "Minimal Aesthetic Pillbox",
+      "genre": ["Luxury Travel", "Clean Aesthetic", "Educational", "Interview"],
+      "font_family": "Inter-Bold.ttf",
+      "font_fallback": "arialbd.ttf",
+      "font_size_pt": 46,
+      "casing": "Sentence case",
+      "words_per_burst": [3, 5],
+      "active_text_color": "#FFFFFF",
+      "inactive_text_color": "#D1D5DB",
+      "stroke_width": 0.0,
+      "stroke_color": "transparent",
+      "shadow": {
+        "enabled": false,
+        "offset": [0, 0],
+        "color": "transparent"
+      },
+      "animation": {
+        "type": "subtle_fade",
+        "active_scale": 1.0,
+        "duration_ms": 60
+      },
+      "background_box": {
+        "enabled": true,
+        "fill_color": "rgba(15, 15, 22, 0.78)",
+        "corner_radius": 16,
+        "padding_h": 22,
+        "padding_v": 12
+      },
+      "vertical_position_percent": 82.0,
+      "safe_area_margins": {"bottom": 280, "right": 140, "left": 60}
+    },
+    {
+      "id": "capcut_cyberpunk_neon",
+      "name": "Cyberpunk Electric Neon",
+      "genre": ["EDM", "Night Travel", "Tech", "Gaming"],
+      "font_family": "Poppins-Bold.ttf",
+      "font_fallback": "Montserrat-Bold.ttf",
+      "font_size_pt": 62,
+      "casing": "ALL_CAPS",
+      "words_per_burst": [2, 4],
+      "active_text_color": "#00F5FF",
+      "inactive_text_color": "#FFFFFF",
+      "stroke_width": 2.5,
+      "stroke_color": "#000000",
+      "shadow": {
+        "enabled": true,
+        "offset": [0, 0],
+        "glow_blur": 16,
+        "color": "#00F5FF"
+      },
+      "animation": {
+        "type": "neon_pulse",
+        "active_scale": 1.08,
+        "duration_ms": 150
+      },
+      "background_box": null,
+      "vertical_position_percent": 74.0,
+      "safe_area_margins": {"bottom": 280, "right": 140, "left": 60}
+    },
+    {
+      "id": "capcut_mrbeast_popbox",
+      "name": "MrBeast Comic Pop-Box",
+      "genre": ["Funny", "High Energy", "Viral Challenge", "Road Trip Chaos"],
+      "font_family": "impact.ttf",
+      "font_fallback": "ariblk.ttf",
+      "font_size_pt": 68,
+      "casing": "ALL_CAPS",
+      "words_per_burst": [2, 3],
+      "active_text_color": "#000000",
+      "inactive_text_color": "#FFFFFF",
+      "stroke_width": 5.5,
+      "stroke_color": "#000000",
+      "shadow": {
+        "enabled": true,
+        "offset": [6, 6],
+        "color": "rgba(0, 0, 0, 0.95)"
+      },
+      "tilt_angle_deg": -3.5,
+      "animation": {
+        "type": "elastic_spring",
+        "active_scale": 1.15,
+        "duration_ms": 140
+      },
+      "background_box": {
+        "enabled": true,
+        "active_only": true,
+        "fill_color": "#FFCC00",
+        "corner_radius": 10,
+        "padding_h": 16,
+        "padding_v": 8
+      },
+      "vertical_position_percent": 72.0,
+      "safe_area_margins": {"bottom": 280, "right": 140, "left": 60}
+    },
+    {
+      "id": "capcut_kinetic_bounce",
+      "name": "Kinetic Spring Bounce",
+      "genre": ["Playful", "Lifestyle", "Quick Tips", "Travel Vlog"],
+      "font_family": "Poppins-Bold.ttf",
+      "font_fallback": "Montserrat-Bold.ttf",
+      "font_size_pt": 60,
+      "casing": "Sentence case",
+      "words_per_burst": [3, 4],
+      "active_text_color": "#22C55E",
+      "inactive_text_color": "#FFFFFF",
+      "stroke_width": 4.0,
+      "stroke_color": "#000000",
+      "shadow": {
+        "enabled": true,
+        "offset": [4, 4],
+        "color": "rgba(0, 0, 0, 0.80)"
+      },
+      "animation": {
+        "type": "spring_bounce",
+        "overshoot": 1.20,
+        "rebound": 0.95,
+        "duration_ms": 220
+      },
+      "background_box": null,
+      "vertical_position_percent": 76.0,
+      "safe_area_margins": {"bottom": 280, "right": 140, "left": 60}
+    },
+    {
+      "id": "capcut_cinematic_classic",
+      "name": "Cinematic Film Subtitle",
+      "genre": ["Cinematic Travel", "Documentary", "Indie Film", "Dramatic"],
+      "font_family": "BodoniModa.ttf",
+      "font_fallback": "georgiab.ttf",
+      "font_size_pt": 48,
+      "casing": "Sentence case",
+      "words_per_burst": [5, 8],
+      "active_text_color": "#FFDF00",
+      "inactive_text_color": "#FFFFFF",
+      "stroke_width": 2.0,
+      "stroke_color": "#111111",
+      "shadow": {
+        "enabled": true,
+        "offset": [2, 2],
+        "color": "rgba(0, 0, 0, 0.75)"
+      },
+      "animation": {
+        "type": "smooth_reveal",
+        "active_scale": 1.0,
+        "duration_ms": 100
+      },
+      "background_box": null,
+      "vertical_position_percent": 84.0,
+      "safe_area_margins": {"bottom": 280, "right": 140, "left": 60}
+    },
+    {
+      "id": "capcut_typewriter",
+      "name": "Vintage Monospace Typewriter",
+      "genre": ["Journal", "Travel Story", "Behind The Scenes", "Nostalgia"],
+      "font_family": "courbd.ttf",
+      "font_fallback": "courier",
+      "font_size_pt": 44,
+      "casing": "Original",
+      "words_per_burst": [4, 6],
+      "active_text_color": "#FFFFFF",
+      "inactive_text_color": "#E5E7EB",
+      "stroke_width": 0.0,
+      "stroke_color": "transparent",
+      "shadow": {
+        "enabled": true,
+        "offset": [2, 2],
+        "color": "rgba(0, 0, 0, 0.90)"
+      },
+      "cursor": {
+        "enabled": true,
+        "char": "\u2588",
+        "blink_rate_hz": 2.0
+      },
+      "background_box": {
+        "enabled": true,
+        "fill_color": "rgba(10, 10, 14, 0.85)",
+        "corner_radius": 6,
+        "padding_h": 18,
+        "padding_v": 10
+      },
+      "vertical_position_percent": 80.0,
+      "safe_area_margins": {"bottom": 280, "right": 140, "left": 60}
+    },
+    {
+      "id": "hook_pov_adventure",
+      "name": "POV Immersive Adventure Hook",
+      "genre": ["Travel", "POV", "Adventure", "Vlog", "Storytelling"],
+      "font_family": "Montserrat-Bold.ttf",
+      "font_fallback": "Inter-Bold.ttf",
+      "font_size_pt": 62,
+      "casing": "ALL_CAPS",
+      "words_per_burst": [2, 3],
+      "active_text_color": "#FFE600",
+      "inactive_text_color": "#FFFFFF",
+      "stroke_width": 4.5,
+      "stroke_color": "#000000",
+      "shadow": {
+        "enabled": true,
+        "offset": [5, 5],
+        "color": "rgba(0, 0, 0, 0.90)"
+      },
+      "animation": {
+        "type": "pop_spring",
+        "active_scale": 1.14,
+        "duration_ms": 110
+      },
+      "background_box": {
+        "enabled": true,
+        "active_only": true,
+        "fill_color": "rgba(15, 15, 20, 0.85)",
+        "corner_radius": 14,
+        "padding_h": 18,
+        "padding_v": 8
+      },
+      "vertical_position_percent": 74.0,
+      "safe_area_margins": {"bottom": 280, "right": 140, "left": 60}
+    },
+    {
+      "id": "hook_contrarian_alert",
+      "name": "Contrarian Pattern Interrupt Alert",
+      "genre": ["Contrarian", "Warning", "Hot Take", "Educational", "Business"],
+      "font_family": "Montserrat-Bold.ttf",
+      "font_fallback": "ariblk.ttf",
+      "font_size_pt": 66,
+      "casing": "ALL_CAPS",
+      "words_per_burst": [1, 2],
+      "active_text_color": "#EF4444",
+      "inactive_text_color": "#FFFFFF",
+      "stroke_width": 5.0,
+      "stroke_color": "#000000",
+      "shadow": {
+        "enabled": true,
+        "offset": [6, 6],
+        "color": "rgba(0, 0, 0, 0.95)"
+      },
+      "animation": {
+        "type": "pop_scale",
+        "active_scale": 1.18,
+        "duration_ms": 90
+      },
+      "background_box": null,
+      "vertical_position_percent": 72.0,
+      "safe_area_margins": {"bottom": 280, "right": 140, "left": 60}
+    },
+    {
+      "id": "hook_curiosity_gap",
+      "name": "Curiosity Open-Loop Neon Glow",
+      "genre": ["Curiosity", "Secret", "Tech", "Science", "Mystery"],
+      "font_family": "Poppins-Bold.ttf",
+      "font_fallback": "Montserrat-Bold.ttf",
+      "font_size_pt": 58,
+      "casing": "Sentence case",
+      "words_per_burst": [2, 4],
+      "active_text_color": "#00F5FF",
+      "inactive_text_color": "rgba(255, 255, 255, 0.50)",
+      "stroke_width": 3.0,
+      "stroke_color": "#000000",
+      "glow": {
+        "enabled": true,
+        "radius": 18,
+        "color": "#00F5FF"
+      },
+      "animation": {
+        "type": "progressive_glow",
+        "active_scale": 1.08,
+        "duration_ms": 100
+      },
+      "background_box": null,
+      "vertical_position_percent": 76.0,
+      "safe_area_margins": {"bottom": 280, "right": 140, "left": 60}
+    },
+    {
+      "id": "hook_value_growth",
+      "name": "Value Drop & Growth Emerald Pop",
+      "genre": ["Finance", "Tips", "Tutorial", "Fitness", "Productivity"],
+      "font_family": "Inter-Bold.ttf",
+      "font_fallback": "Montserrat-Bold.ttf",
+      "font_size_pt": 60,
+      "casing": "ALL_CAPS",
+      "words_per_burst": [2, 3],
+      "active_text_color": "#22C55E",
+      "inactive_text_color": "#FFFFFF",
+      "stroke_width": 4.0,
+      "stroke_color": "#000000",
+      "shadow": {
+        "enabled": true,
+        "offset": [4, 4],
+        "color": "rgba(0, 0, 0, 0.85)"
+      },
+      "animation": {
+        "type": "spring_bounce",
+        "active_scale": 1.15,
+        "duration_ms": 100
+      },
+      "background_box": null,
+      "vertical_position_percent": 75.0,
+      "safe_area_margins": {"bottom": 280, "right": 140, "left": 60}
+    }
+  ]
+}

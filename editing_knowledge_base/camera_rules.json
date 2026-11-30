@@ -1,0 +1,10 @@
+{
+  "schema_version": "1.0.0",
+  "generator_version": "camera_candidate_generator_v1",
+  "rules": {
+    "camera.subtle_hook_punch": {"priority": 720, "scale": 1.055, "enter_us": 280000, "exit_us": 280000, "confidence": 0.86, "benefit": 0.74, "centered_without_tracking": true},
+    "camera.key_statement_emphasis": {"priority": 790, "scale": 1.075, "enter_us": 320000, "exit_us": 350000, "confidence": 0.90, "benefit": 0.84, "centered_without_tracking": true},
+    "camera.static_section_movement": {"priority": 700, "scale": 1.04, "position_shift": 0.06, "enter_us": 500000, "exit_us": 500000, "confidence": 0.82, "benefit": 0.78, "centered_without_tracking": false},
+    "camera.section_reset": {"priority": 660, "scale": 1.0, "enter_us": 250000, "exit_us": 250000, "confidence": 0.78, "benefit": 0.62, "centered_without_tracking": true}
+  }
+}

@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Neptune · Two-source continuity</title>
+<style>
+:root{color-scheme:dark;font:15px system-ui;color:#eef0f8;background:#10151d}*{box-sizing:border-box}body{max-width:1240px;margin:28px auto;padding:0 20px}header{display:flex;align-items:center;gap:22px;flex-wrap:wrap}h1{font-size:28px;margin:8px 0}h2{font-size:20px;margin:0 0 16px}h3{font-size:16px}a{color:#b9afff}section{margin:20px 0;padding:22px;background:#181f2b;border:1px solid #364153;border-radius:13px}p{line-height:1.55;color:#bbc7d9}label{display:block;margin:12px 0;color:#dce3ef}input,textarea,select,button{font:inherit;color:inherit;background:#242e40;border:1px solid #58657e;border-radius:7px;padding:10px}input,textarea,select{width:100%}textarea{min-height:96px;resize:vertical}input[type=checkbox]{width:auto;margin-right:8px}button{cursor:pointer;margin:8px 10px 4px 0}button.primary{background:#6c5ce0;border-color:#9285ff}button:disabled{cursor:default;opacity:.42}.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.controls{display:grid;grid-template-columns:2fr 1fr 1fr;gap:15px}.notice{padding:14px;border-left:3px solid #a49aff;background:#20283b}.error{color:#ffb8b8;white-space:pre-wrap}.small{font-size:12px;color:#aebcd0}.evidence{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:12px}.frame{margin:0;background:#10151d;border:1px solid #384357;border-radius:8px;overflow:hidden}.frame img{display:block;width:100%;height:185px;object-fit:contain;background:#080c12}.frame figcaption{padding:10px;font-size:12px;overflow-wrap:anywhere}.frame label{margin:8px 0}.videos video{display:block;width:100%;max-height:500px;background:#070b11;object-fit:contain}.pill{display:inline-block;font-size:12px;padding:5px 9px;border-radius:20px;background:#2a354b;color:#c4d3ee}pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:420px;overflow:auto;background:#10151d;padding:14px;border-radius:7px;font:12px ui-monospace,monospace}details{margin:15px 0}summary{cursor:pointer;color:#c4c9fb}.mono{font-family:ui-monospace,monospace;overflow-wrap:anywhere}@media(max-width:700px){.row,.controls{grid-template-columns:1fr}body{padding:0 12px}section{padding:17px}.frame img{height:160px}}
+</style>
+</head>
+<body>
+<header><a href="/">Editor</a><h1>Two-source continuity</h1><a href="/static/motion-intelligence.html">Motion review</a></header>
+<p id="status" role="status">Loading project boundaries…</p>
+<p id="error" class="error" role="alert" hidden></p>
+<div class="notice"><strong>Review real footage and preserve useful cuts.</strong><p>Directions come from a human or an explicitly recorded attached agent. Neptune has no autonomous video model connected here. Motion bridges use the existing short directional blur and blend. Foreground reveals require actual source-bound moving masks. Every accepted direction needs a complete moving comparison and human assessment.</p></div>
+
+<section>
+<h2>1 · Choose a boundary</h2>
+<p>Use an isolated timeline of up to ten seconds. Both clips stay independently editable. Existing transitions and locked sources are protected.</p>
+<label>Adjacent source clips <select id="boundary"></select></label>
+<div class="row"><label>Creative brief <textarea id="brief" placeholder="Connect these two scenes with believable movement; preserve the cut if an effect distracts." minlength="10" maxlength="3000"></textarea></label><label>Music and story context <textarea id="music" placeholder="Optional description. This workflow does not listen to the soundtrack." maxlength="1500"></textarea></label></div>
+<button id="refresh">Refresh project</button><button id="prepare" class="primary">Prepare actual visual evidence</button>
+<details><summary>Resume a saved review</summary><label>Review ID <input id="resume-id" class="mono" maxlength="32" pattern="[0-9a-f]{32}"></label><button id="resume">Load review</button></details>
+<p id="review-id" class="small mono"></p><button id="new-review" hidden>Prepare a fresh review for another direction</button><button id="cancel" hidden>Cancel this review</button>
+</section>
+
+<section id="source-section" hidden>
+<h2>2 · Inspect the source pixels</h2><p>These are real graded and reframed source samples near the selected boundary. Open any image for its complete evidence raster. Cite the frames you actually inspect from both clips. The short sample window does not prove action identity or complete camera movement.</p>
+<div id="evidence" class="evidence"></div>
+<details><summary>Measured relationships and source provenance</summary><pre id="measurements"></pre></details>
+</section>
+
+<section id="direction-section" hidden>
+<h2>3 · Record a visual direction</h2>
+<div class="row"><label>Observation origin <select id="actor-kind"><option value="human">Human visual review</option><option value="attached_agent">Attached agent assistance</option></select></label><label>Reviewer or attached-agent name <input id="actor-name" maxlength="150" placeholder="Enter the actual observer's name"></label></div>
+<label>Direction <select id="kind"><option value="clean_cut">Preserve the clean cut</option><option value="composition_match_cut">Composition match · preserve the existing cut</option><option value="motion_bridge">Measured movement · short directional bridge</option><option value="occlusion_reveal">Concealed foreground reveal · real source alpha</option></select></label>
+<p id="kind-note" class="small"></p>
+<div id="effect-controls" class="controls" hidden><label>Duration in milliseconds <input id="duration" type="number" value="400" min="100" max="800" step="1"></label><label id="strength-label">Bridge strength <input id="strength" type="number" value="0.25" min="0" max="0.35" step="0.01"></label></div>
+<label>Specific visible reasons <textarea id="rationale" minlength="30" maxlength="3000" placeholder="Describe the actual movement, framing, occlusion, color or narrative relationship you see in the cited frames."></textarea></label>
+<label id="why-label" hidden>Why is this better than the clean cut? <textarea id="why" maxlength="1500" placeholder="Describe the visible improvement and the cost of adding this treatment."></textarea></label>
+<label>Uncertainties, one per line <textarea id="uncertainties" placeholder="For example: the samples do not show whether the gesture completes."></textarea></label>
+<details id="mask-controls" hidden><summary>Expert · existing transition mask binding</summary><p>Use the real manifest and frame references from the masking workflow. A binding template supplies registered source identity and projection only; it does not produce or approve a mask. The full post-cut interval must have inspected, trustworthy source alpha, a concealed cut and a foreground exit.</p><button id="mask-template">Create source-bound template</button><label>TransitionMaskBinding JSON <textarea id="mask-binding" class="mono" style="min-height:240px" placeholder="Paste a complete validated binding with manifest/evidence hashes, identity, inspected frame indices and actual reviewer."></textarea></label></details>
+<button id="propose" class="primary">Validate and save this direction</button>
+<p id="candidate-status"></p><details id="candidate-details" hidden><summary>Immutable candidate and actor provenance</summary><pre id="candidate-json"></pre></details>
+</section>
+
+<section id="motion-section" hidden>
+<h2>4 · Compare the complete moving boundary</h2>
+<button id="motion" class="primary">Render Original and Proposed</button><button id="motion-refresh">Refresh render status</button><p id="motion-status" role="status"></p>
+<div class="row videos"><article><h3>Original boundary</h3><video id="original" controls playsinline preload="metadata"></video><p id="original-info" class="small"></p></article><article><h3>Proposed boundary</h3><video id="proposed" controls playsinline preload="metadata"></video><p id="proposed-info" class="small"></p></article></div>
+<p id="same-video" class="notice" hidden>The two rendered videos have identical bytes. This direction preserves the existing cut.</p>
+<details><summary>Exact motion receipts and performance</summary><pre id="motion-json"></pre></details>
+</section>
+
+<section id="accept-section" hidden>
+<h2>5 · Human assessment and canonical apply</h2>
+<p>Watch both complete videos. Assess the foreground edge, color and exposure, movement, subject readability and story. Accepting prepares an immutable editable plan; applying it is a separate action.</p>
+<label>Human reviewer name <input id="human-name" maxlength="150"></label>
+<label>Actual moving-image assessment <textarea id="assessment" minlength="30" maxlength="3000" placeholder="State what worked or failed in the moving comparison, and why this direction should be retained."></textarea></label>
+<label><input id="full-motion" type="checkbox">I watched both full moving comparisons and accept this direction.</label>
+<button id="accept" class="primary" disabled>Accept review and prepare canonical plan</button>
+<p id="accept-status"></p><details id="plan-details" hidden><summary>Reviewed editable plan</summary><pre id="plan-json"></pre></details>
+<button id="apply" disabled>Apply accepted editable plan</button>
+</section>
+
+<script>
+(() => {
+  'use strict';
+  const $=id=>document.getElementById(id), api='/api/visual-continuity';
+  let review=null, revision=null, boundaries=[], working=false, motion=null, accepted=null, applied=false, timer=null, generation=0;
+  const notes={clean_cut:'Retains the current boundary. Preservation is a creative outcome, and the comparison still needs review.',composition_match_cut:'Records a visible composition relationship at the existing cut. This candidate does not align objects, alter timing or verify action identity.',motion_bridge:'Requires measured compatible image motion. The effect is a bounded directional blur and blend; camera warping and semantic action continuity are not established.',occlusion_reveal:'Original A continues until the concealed cut. Its actual moving foreground alpha then uncovers real B. Both source pictures keep their own grade and canonical transform.'};
+  async function request(path,body){
+    const response=await fetch(path,body===undefined?{cache:'no-store'}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+    let data;try{data=await response.json();}catch(_){throw Error('Request failed: HTTP '+response.status);}
+    if(!response.ok){const detail=data.error||data.detail||data.message||('HTTP '+response.status);throw Error(typeof detail==='string'?detail:JSON.stringify(detail));}return data;
+  }
+  function failure(error){$('error').textContent=error.message||String(error);$('error').hidden=false;}
+  function status(message){$('status').textContent=message;}
+  function cancelTimer(){if(timer!==null){clearTimeout(timer);timer=null;}generation++;}
+  function update(){
+    const live=review&&!['cancel_requested','cancelled','failed','interrupted','recovery_required'].includes(review.status)&&!applied, editable=live&&!review.candidate;
+    $('prepare').disabled=working||!boundaries.some(b=>!b.protected);
+    $('refresh').disabled=working;$('resume').disabled=working;$('new-review').disabled=working;
+    $('propose').disabled=working||!editable;$('cancel').disabled=working||!live;
+    $('motion').disabled=working||!live||!review.candidate||!!review.motion;
+    $('motion-refresh').disabled=working||!live||!review.motion;
+    $('mask-template').disabled=working||!editable;
+    const ready=live&&motion&&['original','proposed'].every(k=>motion[k]?.receipt&&motion[k]?.phase==='completed');
+    $('accept').disabled=working||!ready||!$('full-motion').checked||$('assessment').value.trim().length<30||!$('human-name').value.trim();
+    $('apply').disabled=working||!live||!accepted||accepted.no_op;
+    for(const id of ['actor-kind','actor-name','kind','duration','strength','rationale','why','uncertainties','mask-binding'])$(id).disabled=working||!editable;
+    document.querySelectorAll('[data-evidence]').forEach(input=>input.disabled=working||!editable);
+  }
+  function action(fn){return async()=>{if(working)return;working=true;$('error').hidden=true;update();try{await fn();}catch(error){failure(error);}finally{working=false;update();}};}
+  function resetAcceptance(){accepted=null;applied=false;$('full-motion').checked=false;$('assessment').value='';$('human-name').value='';$('accept-status').textContent='';$('plan-details').hidden=true;$('plan-json').textContent='';}
+  function kindControls(){const kind=$('kind').value, effect=kind==='motion_bridge'||kind==='occlusion_reveal';$('kind-note').textContent=notes[kind];$('effect-controls').hidden=!effect;$('why-label').hidden=!effect;$('mask-controls').hidden=kind!=='occlusion_reveal';$('strength-label').hidden=kind==='occlusion_reveal';$('duration').max=kind==='occlusion_reveal'?'1500':'800';}
+  function showReview(value){
+    cancelTimer();review=value;revision=value.revision;motion=null;resetAcceptance();
+    $('brief').value=value.request.brief;$('music').value=value.request.music_context||'';$('review-id').textContent='Review '+value.id+' · source revision '+value.revision;$('resume-id').value=value.id;
+    $('source-section').hidden=false;$('direction-section').hidden=false;$('cancel').hidden=false;$('new-review').hidden=false;
+    $('motion-section').hidden=!value.candidate;$('accept-section').hidden=!value.candidate;
+    history.replaceState(null,'','?review='+encodeURIComponent(value.id));
+    $('evidence').replaceChildren();
+    for(const row of value.images){
+      const figure=document.createElement('figure');figure.className='frame';
+      const link=document.createElement('a');link.href=api+'/reviews/'+value.id+'/images/'+row.id;link.target='_blank';link.rel='noopener';
+      const image=document.createElement('img');image.src=link.href;image.alt='Source frame '+row.source_frame+' from '+row.clip_id;link.append(image);
+      const caption=document.createElement('figcaption'), description=document.createElement('div');description.textContent=row.clip_id+' · '+(row.source_us/1e6).toFixed(3)+' s · frame '+row.source_frame;caption.append(description);
+      const label=document.createElement('label'), checkbox=document.createElement('input');checkbox.type='checkbox';checkbox.dataset.evidence=row.id;checkbox.checked=!!value.candidate?.examined_images.includes(row.id);label.append(checkbox,document.createTextNode('I inspected this frame'));caption.append(label);
+      const identifier=document.createElement('div');identifier.className='mono small';identifier.textContent=row.id;caption.append(identifier);figure.append(link,caption);$('evidence').append(figure);
+    }
+    $('measurements').textContent=JSON.stringify({relationship:value.relationship,source_evidence:value.source_evidence,analysis_seconds:value.analysis_seconds},null,2);
+    const candidate=value.candidate;
+    if(candidate){$('actor-kind').value=candidate.actor.kind;$('actor-name').value=candidate.actor.name;$('kind').value=candidate.kind;$('duration').value=candidate.duration_us/1000;$('strength').value=candidate.strength;$('rationale').value=candidate.rationale;$('why').value=candidate.why_not_cut;$('uncertainties').value=candidate.uncertainties.join('\n');$('mask-binding').value=candidate.mask_binding?JSON.stringify(candidate.mask_binding,null,2):'';}
+    $('candidate-details').hidden=!candidate;$('candidate-json').textContent=candidate?JSON.stringify({candidate,candidate_sha256:value.candidate_sha256},null,2):'';
+    $('candidate-status').textContent=candidate?'Saved direction is immutable. Prepare a fresh review to try another direction.':'';
+    $('original').removeAttribute('src');$('proposed').removeAttribute('src');$('original').load();$('proposed').load();$('original-info').textContent='';$('proposed-info').textContent='';$('same-video').hidden=true;$('motion-json').textContent='';$('motion-status').textContent=value.motion?'Loading existing render jobs…':'Render both complete videos to assess this direction.';
+    kindControls();status('Review '+value.status.replaceAll('_',' ')+' · revision '+value.revision);update();
+    if(value.status==='cancel_requested'||value.motion&&!['cancelled','failed','interrupted','recovery_required'].includes(value.status))poll(generation);
+  }
+  async function targets(){const value=await request(api+'/targets');revision=value.revision;boundaries=value.boundaries;$('boundary').replaceChildren();for(let i=0;i<boundaries.length;i++){const row=boundaries[i],option=document.createElement('option');option.value=String(i);option.textContent=row.from_source+' → '+row.to_source+' · cut '+(row.cut_us/1e6).toFixed(3)+' s'+(row.protected?' · locked':'');option.disabled=row.protected;$('boundary').append(option);}if(!boundaries.length){const option=document.createElement('option');option.textContent='No adjacent different-source boundary available';option.disabled=true;$('boundary').append(option);}else{let selected=boundaries.findIndex(row=>!row.protected&&row.from_item_id===review?.request.from_item_id&&row.to_item_id===review?.request.to_item_id);if(selected<0)selected=boundaries.findIndex(row=>!row.protected);if(selected>=0)$('boundary').value=String(selected);}status('Project revision '+revision+' · '+boundaries.length+' adjacent two-source boundaries');update();}
+  async function prepare(){const target=boundaries[Number($('boundary').value)];if(!target||target.protected)throw Error('Choose an editable two-source boundary.');const value=await request(api+'/reviews',{expected_revision:revision,from_item_id:target.from_item_id,to_item_id:target.to_item_id,brief:$('brief').value.trim(),music_context:$('music').value.trim()});showReview(value);}
+  function showMotion(value){
+    motion=value;$('motion-json').textContent=JSON.stringify(value,null,2);
+    const phases=[];for(const kind of ['original','proposed']){const row=value[kind];if(!row)continue;phases.push(kind+': '+row.phase);if(row.error)throw Error(kind+' render: '+row.error);if(row.receipt&&row.phase==='completed'){const src=api+'/reviews/'+review.id+'/videos/'+kind;if($(kind).getAttribute('src')!==src)$(kind).src=src;$(kind+'-info').textContent=row.receipt.frame_count+' frames · '+row.receipt.width+'×'+row.receipt.height+' · exact receipt '+row.receipt.receipt_sha256.slice(0,14);}}
+    $('motion-status').textContent=phases.join(' · ');$('same-video').hidden=!(value.original?.receipt&&value.proposed?.receipt&&value.original.receipt.video_sha256===value.proposed.receipt.video_sha256);update();
+  }
+  async function poll(token){
+    if(!review||token!==generation)return;
+    const id=review.id;
+    try{
+      if(review.status==='cancel_requested'){
+        const current=await request(api+'/reviews/'+encodeURIComponent(id));if(token!==generation||review?.id!==id)return;
+        if(current.id!==id)throw Error('Continuity status returned a different review identity.');
+        review=current;status('Review '+String(review.status).replaceAll('_',' '));update();
+        if(review.status==='cancel_requested')timer=setTimeout(()=>poll(token),1500);
+        return;
+      }
+      const value=await request(api+'/reviews/'+encodeURIComponent(id)+'/motion');if(token!==generation||review?.id!==id)return;showMotion(value);
+      if(['original','proposed'].some(k=>['queued','running','cancel_requested'].includes(value[k]?.phase)))timer=setTimeout(()=>poll(token),1500);
+    }catch(error){if(token===generation)failure(error);}
+  }
+  $('refresh').onclick=action(targets);$('prepare').onclick=action(prepare);$('new-review').onclick=action(async()=>{await targets();await prepare();});
+  $('resume').onclick=action(async()=>showReview(await request(api+'/reviews/'+$('resume-id').value.trim())));
+  $('cancel').onclick=action(async()=>{cancelTimer();await request(api+'/reviews/'+review.id+'/cancel',{expected_revision:review.revision});showReview(await request(api+'/reviews/'+review.id));if(review.status==='cancel_requested')poll(generation);});
+  $('kind').onchange=kindControls;
+  $('mask-template').onclick=action(async()=>{const context=await request(api+'/reviews/'+review.id+'/mask-context');$('mask-binding').value=JSON.stringify({...context,evidence_id:'REQUIRED_REAL_EVIDENCE_ID',evidence_sha256:'REQUIRED_MANIFEST_SHA256',manifest_uri:'data/REQUIRED_REAL_MANIFEST.json',identity_id:'REQUIRED_ACTUAL_IDENTITY',inspected_source_frame_indices:[],reviewed_adjustment:false,reviewer:{actor:$('actor-kind').value,name:$('actor-name').value,edge_assessment:'REQUIRED_ACTUAL_EDGE_ASSESSMENT'}},null,2);const value=JSON.parse($('mask-binding').value);delete value.required_evidence;$('mask-binding').value=JSON.stringify(value,null,2);});
+  $('propose').onclick=action(async()=>{
+    const kind=$('kind').value, body={expected_revision:review.revision,actor:{kind:$('actor-kind').value,name:$('actor-name').value.trim()},kind,rationale:$('rationale').value.trim(),why_not_cut:$('why').value.trim(),examined_images:[...document.querySelectorAll('[data-evidence]:checked')].map(input=>input.dataset.evidence),uncertainties:$('uncertainties').value.split('\n').map(v=>v.trim()).filter(Boolean),duration_us:Math.round(Number($('duration').value)*1000),strength:Number($('strength').value),mask_binding:null};
+    if(kind==='occlusion_reveal'){try{body.mask_binding=JSON.parse($('mask-binding').value);}catch(_){throw Error('Provide valid JSON for the real transition mask binding.');}}
+    showReview(await request(api+'/reviews/'+review.id+'/candidate',body));
+  });
+  $('motion').onclick=action(async()=>{showMotion(await request(api+'/reviews/'+review.id+'/motion',{expected_revision:review.revision}));review.motion={requested:true};poll(generation);});
+  $('motion-refresh').onclick=action(async()=>showMotion(await request(api+'/reviews/'+review.id+'/motion')));
+  for(const id of ['full-motion','assessment','human-name'])$(id).addEventListener('input',()=>{if(accepted){accepted=null;$('plan-details').hidden=true;$('accept-status').textContent='Human assessment changed. Accept the current assessment before applying.';}update();});
+  $('accept').onclick=action(async()=>{
+    accepted=null;
+    accepted=await request(api+'/reviews/'+review.id+'/accept',{expected_revision:review.revision,actor:{kind:'human',name:$('human-name').value.trim()},original_receipt:motion.original.receipt.receipt_sha256,proposed_receipt:motion.proposed.receipt.receipt_sha256,full_motion_reviewed:$('full-motion').checked,assessment:$('assessment').value.trim()});
+    $('plan-json').textContent=JSON.stringify(accepted.plan,null,2);$('plan-details').hidden=false;$('accept-status').textContent=accepted.no_op?'Human assessment saved. The original cut is preserved; no project change is needed.':'Human assessment saved. The canonical plan is ready for a separate apply action.';
+  });
+  $('apply').onclick=action(async()=>{
+    if(!accepted||accepted.no_op)throw Error('No accepted project-changing plan is available.');
+    const result=await request('/api/edit-plan/apply',{plan:accepted.plan,description:'Apply human-reviewed two-source continuity'});applied=true;cancelTimer();status('Accepted editable transition applied at revision '+result.revision+'. Undo and redo remain available in the Editor.');$('accept-status').textContent='Applied through the existing canonical EditEngine.';
+  });
+  (async()=>{try{await request(api+'/capabilities');await targets();const rid=new URLSearchParams(location.search).get('review');if(rid)showReview(await request(api+'/reviews/'+rid));kindControls();update();}catch(error){failure(error);}})();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,205 @@
+{
+  "schema_version": "1.0.0",
+  "parameters": {
+    "hook_max_start_ratio": 0.25,
+    "hook_max_start_us": 15000000,
+    "generic_intro_phrases": [
+      "hi guys",
+      "hello guys",
+      "welcome back",
+      "welcome to my channel",
+      "good morning",
+      "good afternoon",
+      "good evening",
+      "hey everyone",
+      "what's up everyone",
+      "in today's video",
+      "today we are going to talk about",
+      "today i'm going to talk about",
+      "hello friends"
+    ],
+    "question_starters": [
+      "why",
+      "what if",
+      "how do you",
+      "how can you",
+      "have you ever",
+      "did you know",
+      "what happens when",
+      "who else",
+      "where does",
+      "can you",
+      "is it possible"
+    ],
+    "hook_curiosity_phrases": [
+      "the one secret",
+      "this one thing",
+      "nobody talks about",
+      "the truth about",
+      "stop doing",
+      "most people are wrong about",
+      "everything you know about",
+      "the biggest problem with",
+      "the real reason",
+      "never do this",
+      "what they don't want you to know",
+      "the biggest mistake",
+      "sounds crazy but"
+    ],
+    "hook_promise_phrases": [
+      "in this video i will show you",
+      "i'll teach you",
+      "i will teach you",
+      "you will learn",
+      "here is how you can",
+      "here's how you can",
+      "this will change how you",
+      "i guarantee",
+      "how to get"
+    ],
+    "key_statement_phrases": [
+      "the main point",
+      "the important thing",
+      "remember this",
+      "remember that",
+      "remember,",
+      "the reason is",
+      "the real reason is",
+      "the biggest mistake",
+      "what you should do",
+      "what you need to do",
+      "the lesson is",
+      "the answer is",
+      "this means",
+      "here is the takeaway",
+      "key takeaway",
+      "the bottom line",
+      "golden rule",
+      "crucial thing",
+      "the takeaway is"
+    ],
+    "section_transition_cues": [
+      "now let's",
+      "now, let's",
+      "now moving on",
+      "next,",
+      "next up",
+      "secondly,",
+      "second,",
+      "another thing is",
+      "here's the problem",
+      "here is the problem",
+      "on the other hand",
+      "let's talk about",
+      "so what should you do",
+      "finally,",
+      "step two",
+      "in contrast"
+    ],
+    "cta_verbs": [
+      "follow",
+      "subscribe",
+      "comment",
+      "share",
+      "save",
+      "download",
+      "click",
+      "link in bio",
+      "dm me",
+      "check out",
+      "part two"
+    ],
+    "cta_min_position_ratio": 0.40,
+    "ending_phrases": [
+      "in conclusion",
+      "to sum up",
+      "that wraps up",
+      "see you in the next",
+      "thanks for watching",
+      "thank you for watching",
+      "until next time",
+      "and that is why",
+      "that is the lesson"
+    ],
+    "ending_min_position_ratio": 0.70
+  },
+  "rules": [
+    {
+      "rule_id": "story.hook",
+      "version": "1.0.0",
+      "category": "story",
+      "priority": 850,
+      "required_observations": ["transcript_words"],
+      "optional_observations": ["topic_segments", "voice_energy"],
+      "confidence_requirements": {"min_confidence": 0.70},
+      "unknown_data_policy": "ABSTAIN",
+      "explanation_template": "Identified opening hook ({hook_type}) based on '{matched_cue}' (confidence: {confidence:.2f}).",
+      "supported_output_signal_types": ["HOOK"],
+      "tunable_thresholds": {
+        "max_start_ratio": "hook_max_start_ratio",
+        "max_start_us": "hook_max_start_us"
+      }
+    },
+    {
+      "rule_id": "story.key_statement",
+      "version": "1.0.0",
+      "category": "story",
+      "priority": 830,
+      "required_observations": ["transcript_words"],
+      "optional_observations": ["critical_numbers", "emphasis_points"],
+      "confidence_requirements": {"min_confidence": 0.75},
+      "unknown_data_policy": "ABSTAIN",
+      "explanation_template": "Identified key statement based on takeaway indicator '{matched_cue}' (confidence: {confidence:.2f}).",
+      "supported_output_signal_types": ["KEY_STATEMENT"],
+      "tunable_thresholds": {
+        "trigger_phrases": "key_statement_phrases"
+      }
+    },
+    {
+      "rule_id": "story.emotional_moment",
+      "version": "1.0.0",
+      "category": "story",
+      "priority": 840,
+      "required_observations": ["emotion_analysis"],
+      "optional_observations": ["voice_energy", "facial_emotion"],
+      "confidence_requirements": {"min_confidence": 0.65},
+      "unknown_data_policy": "NOT_ANALYZED",
+      "explanation_template": "Observed emotional delivery ({emotion}) with intensity {intensity:.2f} (confidence: {confidence:.2f}).",
+      "supported_output_signal_types": ["EMOTIONAL_MOMENT"],
+      "tunable_thresholds": {}
+    },
+    {
+      "rule_id": "story.section_transition",
+      "version": "1.0.0",
+      "category": "story",
+      "priority": 760,
+      "required_observations": ["transcript_words"],
+      "optional_observations": ["topic_segments"],
+      "confidence_requirements": {"min_confidence": 0.70},
+      "unknown_data_policy": "ABSTAIN",
+      "explanation_template": "Identified section boundary at {start_sec:.2f}s based on '{matched_cue}' (confidence: {confidence:.2f}).",
+      "supported_output_signal_types": ["SECTION_BOUNDARY"],
+      "tunable_thresholds": {
+        "transition_cues": "section_transition_cues"
+      }
+    },
+    {
+      "rule_id": "story.cta_ending",
+      "version": "1.0.0",
+      "category": "story",
+      "priority": 820,
+      "required_observations": ["transcript_words"],
+      "optional_observations": [],
+      "confidence_requirements": {"min_confidence": 0.75},
+      "unknown_data_policy": "ABSTAIN",
+      "explanation_template": "Identified {signal_type} based on '{matched_cue}' at {start_sec:.2f}s (confidence: {confidence:.2f}).",
+      "supported_output_signal_types": ["CTA", "ENDING"],
+      "tunable_thresholds": {
+        "cta_verbs": "cta_verbs",
+        "ending_phrases": "ending_phrases",
+        "cta_min_position_ratio": "cta_min_position_ratio",
+        "ending_min_position_ratio": "ending_min_position_ratio"
+      }
+    }
+  ]
+}

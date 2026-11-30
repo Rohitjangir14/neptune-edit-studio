@@ -1,0 +1,84 @@
+{
+  "preset_id": "vintage_memory_01",
+  "display_name": "Vintage Memory 01",
+  "category": "vintage_nostalgic",
+  "family": "vintage_nostalgic",
+  "strength_class": "STYLIZED",
+  "lut_file": "look.cube",
+  "description": "Faded amber memory palette with lifted blacks and softened blues.",
+  "moods": [
+    "nostalgic",
+    "warm",
+    "soft"
+  ],
+  "genres": [
+    "vintage",
+    "travel",
+    "romantic"
+  ],
+  "subjects": [
+    "person",
+    "outdoor"
+  ],
+  "best_for": [
+    "NEEDS_MEDIUM_GRADE",
+    "NEEDS_STRONG_GRADE",
+    "FLAT",
+    "VERY_FLAT"
+  ],
+  "avoid_when": [
+    "OVEREXPOSED",
+    "HIGH_SATURATION"
+  ],
+  "preferred_subjects": [
+    "person",
+    "outdoor"
+  ],
+  "character": {
+    "contrast": "soft",
+    "saturation": "muted",
+    "warmth": "warm",
+    "black_depth": "lifted"
+  },
+  "min_intensity": 0.0,
+  "default_intensity": 1.0,
+  "max_intensity": 1.0,
+  "skin_safe": true,
+  "highlight_aggression": "moderate",
+  "red_aggression": "low",
+  "version": "3.0.0",
+  "enabled": true,
+  "license_source": "Neptune Edit Studio original asset; CC0-1.0",
+  "license_verified": true,
+  "reference_asset": false,
+  "library_role": "production_curated",
+  "stylization": "strong",
+  "search_intensities": [
+    0.8,
+    0.9,
+    1.0
+  ],
+  "replace_or_supplement_with_licensed": false,
+  "input_primaries": "bt709",
+  "input_transfer": "bt709",
+  "temperature_character": "warm",
+  "contrast_character": "soft",
+  "saturation_character": "muted",
+  "skin_behavior": "protected by shared compositor",
+  "highlight_behavior": "soft shoulder",
+  "shadow_behavior": "textured",
+  "red_behavior": "controlled",
+  "green_behavior": "controlled",
+  "preferred_source_conditions": [
+    "FLAT",
+    "LOW_SATURATION",
+    "LOW_CONTRAST",
+    "WASHED_BLACKS"
+  ],
+  "autonomous_min_intensity": 0.8,
+  "autonomous_max_intensity": 1.0,
+  "license": "CC0-1.0",
+  "source": "Neptune Edit Studio",
+  "hash": "dea8711978b3951a088ae222c2501f11be7de09c7b79cd1a09958954bd729951",
+  "preview_file": "preview.png"
+}

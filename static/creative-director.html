@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Neptune · Creative Color Director</title>
+  <style>
+    :root{color-scheme:dark;--bg:#10141d;--panel:#192131;--line:#39445b;--muted:#aebace;--accent:#cabfff}
+    *{box-sizing:border-box}[hidden]{display:none!important}
+    body{margin:0;background:var(--bg);color:#f0f3fa;font:16px/1.5 system-ui,sans-serif}
+    main{max-width:1280px;margin:auto;padding:24px}nav{display:flex;gap:20px;flex-wrap:wrap}
+    a{color:var(--accent)}h1{font-size:30px;margin:24px 0 8px}h2{font-size:22px;margin:0 0 10px}h3{font-size:18px}
+    p{margin:8px 0 16px}.muted,small{color:var(--muted)}section,.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px;margin:20px 0}
+    label{display:block;margin:12px 0}input,textarea,select,button{font:inherit}input,textarea,select{background:#101725;color:#f0f3fa;border:1px solid #637089;border-radius:6px;padding:9px;width:100%}
+    textarea{resize:vertical}input[type=checkbox]{width:auto;margin-right:8px}input[type=number]{max-width:100px}
+    button{background:#343058;border:1px solid #8d83b8;color:white;border-radius:6px;padding:10px 16px;cursor:pointer;margin:4px 8px 4px 0}button:hover:enabled{background:#49406e}button:disabled{opacity:.45;cursor:default}button.secondary{background:#263148}
+    :focus-visible{outline:3px solid var(--accent);outline-offset:3px}.form-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}.actions{margin-top:16px}
+    #provider-status{border-left:4px solid #8679bc;padding:12px 16px;background:#192131;border-radius:4px}#status{padding:12px 0;min-height:40px;white-space:pre-wrap}#error{background:#482d34;border:1px solid #c78392;padding:12px;border-radius:6px;white-space:pre-wrap}
+    .images{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.images figure{margin:0;background:#101725;border-radius:8px;padding:10px}.images img{display:block;width:100%;height:340px;object-fit:contain;background:#070a10}.images figcaption{font-size:14px;margin-top:9px;overflow-wrap:anywhere}.images a{display:block}.images small{display:block}
+    .candidates{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}.candidate{border:1px solid var(--line);border-radius:9px;padding:14px;min-width:0}.candidate .images{grid-template-columns:1fr}.candidate h3{margin:0 0 10px}.candidate.selected{border:2px solid var(--accent)}
+    .outcome{background:#101725;border-left:4px solid var(--accent);padding:14px}.outcome p{margin-bottom:8px}pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:430px;overflow:auto;background:#101725;padding:12px;border-radius:6px;font-size:13px}details{margin-top:16px}summary{cursor:pointer;color:var(--accent)}video{width:100%;max-height:620px;background:#070a10;margin:14px 0}.inline{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.inline input{width:260px;max-width:100%}
+    @media(max-width:600px){main{padding:16px}section{padding:16px}.images img{height:300px}h1{font-size:26px}}
+  </style>
+</head>
+<body>
+<main>
+  <nav aria-label="Neptune tools"><a href="/">Studio</a><a href="/static/sequence-color.html">Editable color controls</a><a href="/static/performance-review.html">Quick Review</a></nav>
+  <h1>Creative Color Director</h1>
+  <p class="muted">Develop a direction from your footage, compare real Neptune renders, and review the editable result. Keeping the original is a valid creative choice.</p>
+  <div id="provider-status" role="status">Checking visual provider…</div>
+  <p id="status" role="status" aria-live="polite"></p>
+  <p id="error" role="alert" hidden></p>
+
+  <section aria-labelledby="brief-title">
+    <h2 id="brief-title">1 · Creative brief</h2>
+    <form id="brief-form">
+      <label>Source shot <select id="target" required aria-describedby="target-note"></select></label>
+      <small id="target-note">Each run reviews one existing timeline shot. Locked or manually protected content remains protected.</small>
+      <label>What should this feel like? <textarea id="brief" rows="3" required minlength="10" maxlength="3000" placeholder="Describe the intended mood, audience and what should be preserved."></textarea></label>
+      <div class="form-row">
+        <label>Creative freedom <select id="freedom"><option value="open">Choose what suits the footage</option><option value="natural">Keep it natural</option><option value="creative">Explore a creative cinematic grade</option></select></label>
+        <label>Music context <textarea id="music" rows="3" maxlength="1500" placeholder="Optional: describe the supplied track, energy or intended relationship to the picture."></textarea><small>This is your description. This page does not analyze or listen to a track.</small></label>
+      </div>
+      <div class="form-row">
+        <label>Approved preferences <textarea id="preferences" rows="2" placeholder="One explicit preference per line."></textarea><small>Used for this run; no automatic preference learning.</small></label>
+        <label>Creative constraints <textarea id="constraints" rows="2" placeholder="One constraint per line, such as preserve the product color."></textarea></label>
+      </div>
+      <details><summary>Media permission and run limits</summary>
+        <label><input id="external-permission" type="checkbox">Allow this run's visual evidence to be sent to the configured external provider.</label>
+        <p class="muted">External visual inference requires this permission. Provider credentials are configured on the server.</p>
+        <div class="form-row">
+          <label>Creative alternatives <input id="max-candidates" type="number" min="1" max="3" value="2" required></label>
+          <label>Maximum model calls <input id="max-calls" type="number" min="3" max="6" value="6" required><small>Three supports proposal and repeated comparison; six allows a justified revision.</small></label>
+          <label>Revision rounds <input id="max-revisions" type="number" min="0" max="1" value="1" required></label>
+        </div>
+      </details>
+      <div class="actions"><button id="prepare" type="submit">Prepare visual review</button><button id="refresh" class="secondary" type="button">Refresh project and provider</button></div>
+    </form>
+    <details><summary>Resume an existing run</summary><div class="inline"><input id="run-id" aria-label="Existing run ID" placeholder="Run ID"><button id="load-run" class="secondary">Open run</button></div></details>
+  </section>
+
+  <section id="run-panel" hidden aria-labelledby="run-title">
+    <h2 id="run-title">2 · Source and rendered evidence</h2>
+    <p id="run-description" class="muted"></p>
+    <div id="packet-images" class="images"></div>
+    <div class="actions"><button id="advance">Run next visual AI step</button><button id="refresh-run" class="secondary">Refresh run</button><button id="cancel-run" class="secondary">Cancel run</button></div>
+    <p id="advance-note" class="muted"></p>
+    <details><summary>Current visual request and pixel evidence</summary><pre id="request-details"></pre></details>
+    <details><summary>Attached review · development assistance</summary>
+      <p>An attached agent or human can supply the current structured response after inspecting the actual evidence above. This is recorded as assistance, not autonomous model execution.</p>
+      <div class="form-row"><label>Reviewer <select id="actor-kind"><option value="human">Human</option><option value="attached_agent">Attached agent</option></select></label><label>Reviewer name <input id="actor-name" maxlength="150" placeholder="Identify who inspected the evidence"></label></div>
+      <details><summary>Required response schema</summary><pre id="response-schema"></pre></details>
+      <label>Structured response <textarea id="response" rows="10" spellcheck="false" placeholder="Paste the response for this exact visual request."></textarea></label>
+      <button id="submit-response" class="secondary">Submit assisted review</button>
+    </details>
+  </section>
+
+  <section id="candidate-panel" hidden aria-labelledby="candidate-title">
+    <h2 id="candidate-title">3 · Compare actual alternatives</h2>
+    <p class="muted">Neutral labels keep treatment names out of the comparison. Open an image to inspect its full available resolution. Sampled stills do not establish motion quality.</p>
+    <button id="reveal" class="secondary" aria-pressed="false">Reveal treatment names and measurements</button>
+    <div id="candidates" class="candidates"></div>
+    <div id="winner" class="outcome" hidden></div>
+    <div id="human-choice" hidden>
+      <h3>Human selection required</h3>
+      <p class="muted">Review the actual alternatives and make an explicit choice. Treatments with unresolved technical alarms cannot be selected here.</p>
+      <label>Preferred alternative <select id="choice-label"></select></label>
+      <label>Visible reasons for your choice <textarea id="choice-assessment" rows="3" minlength="30" placeholder="Describe what you see and why this alternative suits the brief."></textarea></label>
+      <label>Human reviewer name <input id="choice-name" maxlength="150" placeholder="Your name"></label>
+      <label><input id="choice-seen" type="checkbox">I inspected the actual comparison images shown here.</label>
+      <button id="choose" class="secondary" disabled>Record human choice</button>
+    </div>
+    <details><summary>Visual findings and decision provenance</summary><pre id="decision-details"></pre></details>
+  </section>
+
+  <section id="finish-panel" hidden aria-labelledby="finish-title">
+    <h2 id="finish-title">4 · Review motion and apply</h2>
+    <p id="finish-note" class="muted"></p>
+    <button id="motion" class="secondary">Render selected motion review</button>
+    <p id="motion-status" role="status"></p>
+    <video id="motion-video" controls preload="metadata" hidden aria-label="Selected unapplied Neptune result"></video>
+    <label id="motion-label"><input id="motion-seen" type="checkbox">I inspected the full video, including skin stability, cuts and any mask edges.</label>
+    <label>Human review <textarea id="assessment" rows="3" minlength="30" placeholder="Explain whether the selected result suits the brief and what you observed."></textarea></label>
+    <label>Reviewer name <input id="human-name" maxlength="150" placeholder="Your name"></label>
+    <button id="apply" disabled>Apply reviewed editable result</button>
+    <p class="muted">Application uses Neptune's revision-checked EditPlan. After apply, use the existing color controls, undo and redo.</p>
+  </section>
+</main>
+<script src="/static/creative-director.js?v=2"></script>
+</body>
+</html>

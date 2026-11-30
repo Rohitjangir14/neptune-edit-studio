@@ -1,0 +1,6 @@
+{
+  "format": "neptune-masking-dependency-selection-v1",
+  "path": "data/masking_dependencies_v1",
+  "manifest_sha256": "5c4d589bdc0b89c0d3a24b21087873a66d5561040becaadb3b33d6f9fe438190",
+  "selection": "explicit_offline_managed_redeployment"
+}

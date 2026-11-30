@@ -1,0 +1,38 @@
+{
+  "preset_id": "natural_punch",
+  "display_name": "Natural Punch",
+  "category": "neutral",
+  "lut_file": "look.cube",
+  "description": "Neptune internally generated reference look; not a commercial preset.",
+  "best_for": [
+    "NEEDS_SLIGHT_PUNCH",
+    "FLAT",
+    "VERY_FLAT",
+    "LOW_CONTRAST",
+    "LOW_SATURATION"
+  ],
+  "avoid_when": [
+    "HIGH_SATURATION",
+    "OVEREXPOSED"
+  ],
+  "preferred_subjects": [],
+  "character": {
+    "contrast": "moderate",
+    "saturation": "moderate",
+    "warmth": "neutral",
+    "black_depth": "moderate"
+  },
+  "min_intensity": 0.06,
+  "default_intensity": 0.35,
+  "max_intensity": 0.65,
+  "skin_safe": true,
+  "highlight_aggression": "low",
+  "red_aggression": "low",
+  "version": "1",
+  "enabled": true,
+  "reference_asset": true,
+  "license_source": "Neptune internally authored; CC0-1.0",
+  "license_verified": true,
+  "input_primaries": "bt709",
+  "input_transfer": "bt709"
+}

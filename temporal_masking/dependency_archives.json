@@ -1,0 +1,148 @@
+{
+  "format": "neptune-masking-cached-archives-v1",
+  "source": "Existing pinned package cache; no network or setup execution",
+  "packages": [
+    {
+      "name": "hydra-core",
+      "version": "1.3.2",
+      "path": "data\\masking_pip_cache\\http-v2\\e\\c\\d\\c\\e\\ecdcece68d743fdeec7fcc84302140f8c90f92f9e910ad1c93810a56.body",
+      "metadata_sha256": "399046cbf9ae7ebab8dfd009e2b4f748212c710a0e75ca501a72bbb2d456e2e7",
+      "archive_size": 154547,
+      "license_files": [
+        "hydra_core-1.3.2.dist-info/LICENSE"
+      ],
+      "archive_sha256": "fa0238a9e31df3373b35b0bfb672c34cc92718d21f81311d8996a16de1141d8b",
+      "wheel_record_files_verified": 149,
+      "mode": "cached_exact_version_wheel_extraction"
+    },
+    {
+      "name": "transformers",
+      "version": "4.57.6",
+      "path": "data\\masking_pip_cache\\http-v2\\c\\1\\2\\7\\e\\c127e0e02a423b5487d8b8db0b23e62b5808b225402cd75c2bef43b9.body",
+      "metadata_sha256": "91601044a74fe02571a825356754dbbaa9e1d3e3dd3c2237254c15e903e421e3",
+      "archive_size": 11993498,
+      "license_files": [
+        "transformers-4.57.6.dist-info/licenses/LICENSE"
+      ],
+      "archive_sha256": "4c9e9de11333ddfe5114bc872c9f370509198acf0b87a832a0ab9458e2bd0550",
+      "wheel_record_files_verified": 2245,
+      "mode": "cached_exact_version_wheel_extraction"
+    },
+    {
+      "name": "tokenizers",
+      "version": "0.22.2",
+      "path": "data\\masking_pip_cache\\http-v2\\b\\7\\f\\7\\8\\b7f7861f8a32516814673fb56ef60567db3c901076de9bb8974ef2de.body",
+      "metadata_sha256": "5ad9bccf21ae53d45f812703c80c7c03ecea300823655a2968f9e6778779bdb3",
+      "archive_size": 2747786,
+      "license_files": [],
+      "archive_sha256": "c9ea31edff2968b44a88f97d784c2f16dc0729b8b143ed004699ebca91f05c48",
+      "wheel_record_files_verified": 28,
+      "mode": "cached_exact_version_wheel_extraction"
+    },
+    {
+      "name": "timm",
+      "version": "1.0.25",
+      "path": "data\\masking_pip_cache\\http-v2\\a\\e\\6\\1\\6\\ae6161102a0b455d8c305b038a7dc3b6519a4bb74234e755f6745356.body",
+      "metadata_sha256": "11481ae3ff052c2f21fb3046d5ff87a34942d2de4bdacc1238ff37ec0c226ba3",
+      "archive_size": 2565837,
+      "license_files": [
+        "timm-1.0.25.dist-info/licenses/LICENSE"
+      ],
+      "archive_sha256": "bef7f61dd717cb2dbbb7e326f143e13d660a47ecbd84116e6fe33732bed5c484",
+      "wheel_record_files_verified": 310,
+      "mode": "cached_exact_version_wheel_extraction"
+    },
+    {
+      "name": "omegaconf",
+      "version": "2.3.0",
+      "path": "data\\masking_pip_cache\\http-v2\\a\\0\\5\\9\\2\\a0592b8fadfa8657fb80a66fb7c39e404e66282000d7065995e4dd12.body",
+      "metadata_sha256": "ab2dcbf0e3e70cc75dca1d894f8953e7de8b651dc2dc28f08f350bfa5787badb",
+      "archive_size": 79500,
+      "license_files": [
+        "omegaconf-2.3.0.dist-info/LICENSE"
+      ],
+      "archive_sha256": "7b4df175cdb08ba400f45cae3bdcae7ba8365db4d165fc65fd04b050ab63b46b",
+      "wheel_record_files_verified": 30,
+      "mode": "cached_exact_version_wheel_extraction"
+    },
+    {
+      "name": "portalocker",
+      "version": "3.2.0",
+      "path": "data\\masking_pip_cache\\http-v2\\4\\f\\5\\6\\5\\4f56587baf90dc7f976bed0feb87a06bf67f6ac9733ae450ffd086cf.body",
+      "metadata_sha256": "1a6cc9434cfd4a373630949c8807ab6c30f4783ad2024151eea755f0766ecc03",
+      "archive_size": 22424,
+      "license_files": [
+        "portalocker-3.2.0.dist-info/licenses/LICENSE"
+      ],
+      "archive_sha256": "3cdc5f565312224bc570c49337bd21428bba0ef363bbcf58b9ef4a9f11779968",
+      "wheel_record_files_verified": 14,
+      "mode": "cached_exact_version_wheel_extraction"
+    },
+    {
+      "name": "einops",
+      "version": "0.8.2",
+      "path": "data\\masking_pip_cache\\http-v2\\4\\9\\5\\9\\2\\495927c55304e393cc4dd571fb25e73359c69e8def70cb3c1ee30284.body",
+      "metadata_sha256": "0bd65db043688a44f4a29608c1cba521c932f7ff76f238bbd869441e15012653",
+      "archive_size": 65638,
+      "license_files": [
+        "einops-0.8.2.dist-info/licenses/LICENSE"
+      ],
+      "archive_sha256": "54058201ac7087911181bfec4af6091bb59380360f069276601256a76af08193",
+      "wheel_record_files_verified": 30,
+      "mode": "cached_exact_version_wheel_extraction"
+    },
+    {
+      "name": "huggingface_hub",
+      "version": "0.36.2",
+      "path": "data\\masking_pip_cache\\http-v2\\4\\2\\d\\0\\6\\42d06d173e1f82d3695859a85244d3309fb98847555c9651a4b30d5a.body",
+      "metadata_sha256": "4dc2b0a3fb27bcba8b091f98bccff4b94369d269c9768aeaecd0b99d970665d9",
+      "archive_size": 566395,
+      "license_files": [
+        "huggingface_hub-0.36.2.dist-info/licenses/LICENSE"
+      ],
+      "archive_sha256": "48f0c8eac16145dfce371e9d2d7772854a4f591bcb56c9cf548accf531d54270",
+      "wheel_record_files_verified": 169,
+      "mode": "cached_exact_version_wheel_extraction"
+    },
+    {
+      "name": "safetensors",
+      "version": "0.7.0",
+      "path": "data\\masking_pip_cache\\http-v2\\3\\c\\9\\9\\e\\3c99e6d7ed6d08ae81528dd2fac29447d2d91aeaa33c3f8491d5afa0.body",
+      "metadata_sha256": "8f8c97a6df7b185a07c2b89e7eaf9d13057d657ffb499292efde5b32d614881b",
+      "archive_size": 341380,
+      "license_files": [
+        "safetensors-0.7.0.dist-info/licenses/LICENSE"
+      ],
+      "archive_sha256": "d1239932053f56f3456f32eb9625590cc7582e905021f94636202a864d470755",
+      "wheel_record_files_verified": 13,
+      "mode": "cached_exact_version_wheel_extraction"
+    },
+    {
+      "name": "iopath",
+      "version": "0.1.10",
+      "archive": "data/masking_pip_cache/http-v2/e/a/0/6/d/ea06da2df685f1ffefbea679a073865ea428a263417f28edac926f14.body",
+      "archive_sha256": "3311c16a4d9137223e20f141655759933e1eda24f8bff166af834af3c645ef01",
+      "metadata_sha256": "7e2184f831a9a35687c62788a9ac2d4bd626d3f4dd08b212f1fa8dc766c537cb",
+      "files_copied": 10,
+      "notices": [
+        "data\\masking_dependencies\\iopath-0.1.10.dist-info\\licenses\\LICENSE"
+      ],
+      "mode": "cached_exact_version_pure_python_source_tree_no_setup_executed",
+      "original_installed_metadata": "unreadable; cannot verify equality to original built wheel metadata"
+    },
+    {
+      "name": "antlr4-python3-runtime",
+      "version": "4.9.3",
+      "archive": "data/masking_pip_cache/http-v2/a/7/f/a/f/a7fafbe2218b75a814cbe34794d982aad66dbac56a2da08f2be164eb.body",
+      "archive_sha256": "f224469b4168294902bb1efa80a8bf7855f24c99aef99cbefc1bcd3cce77881b",
+      "metadata_sha256": "e429f7ad3decb95a8255138cec6a1f2d681f75ccc4d08cb052d044c85d1c459b",
+      "files_copied": 56,
+      "notices": [
+        "data\\masking_dependencies\\antlr4_python3_runtime-4.9.3.dist-info\\licenses\\README.txt",
+        "data\\masking_dependencies\\antlr4_python3_runtime-4.9.3.dist-info\\licenses\\RELEASE-4.5.txt"
+      ],
+      "mode": "cached_exact_version_pure_python_source_tree_no_setup_executed",
+      "original_installed_metadata": "unreadable; cannot verify equality to original built wheel metadata"
+    }
+  ]
+}
