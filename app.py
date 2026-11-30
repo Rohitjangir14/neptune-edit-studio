@@ -793,7 +793,7 @@ async def delete_overlay(payload: DeleteOverlayModel):
 async def get_broll_catalog():
     broll_service.pm = project_manager
     state = project_manager.get_state()
-    duration = state.get("video", {}).get("duration", 109.33)
+    duration = state.get("video", {}).get("duration", 0.0)
     catalog = broll_service.get_catalog(video_duration=duration)
     return {"status": "success", "count": len(catalog), "catalog": catalog}
 
@@ -842,7 +842,7 @@ def run_export_task(job_id: str, state_snapshot: dict):
     export_state["progress"] = 5
     export_state["message"] = "Initializing FFmpeg video compositor..."
 
-    vid_src = state_snapshot.get("video", {}).get("source_file", "0830_final.mp4")
+    vid_src = state_snapshot.get("video", {}).get("source_file", "")
     base_name = os.path.splitext(os.path.basename(vid_src))[0]
     out_file = os.path.join("output_videos", f"{base_name}_{job.job_id[-6:]}_with_visuals.mp4")
 
@@ -909,7 +909,7 @@ def run_export_task(job_id: str, state_snapshot: dict):
 async def trigger_export(background_tasks: BackgroundTasks):
     global export_state
     state_snapshot = project_manager.get_state()
-    vid_src = state_snapshot.get("video", {}).get("source_file", "0830_final.mp4")
+    vid_src = state_snapshot.get("video", {}).get("source_file", "")
     try:
         job = job_manager.create_job(
             job_type="export",
@@ -986,7 +986,7 @@ async def get_job_output(job_id: str):
 @app.get("/video/base")
 async def get_base_video():
     state = project_manager.get_state()
-    raw_src = state.get("video", {}).get("source_file", "uploads/0830(1)_with_heading.mp4")
+    raw_src = state.get("video", {}).get("source_file", "")
     src = resolve_video_path(raw_src)
     if os.path.exists(src):
         return FileResponse(src, media_type="video/mp4")
@@ -997,14 +997,6 @@ async def get_output_video():
     global export_state
     if export_state.get("output_file") and os.path.exists(export_state["output_file"]):
         return FileResponse(export_state["output_file"], media_type="video/mp4")
-    candidates = [
-        "output_videos/0830_final_with_pixabay_visuals.mp4",
-        "uploads/0830_final_with_pixabay_visuals.mp4",
-        "0830_final_with_pixabay_visuals.mp4"
-    ]
-    for c in candidates:
-        if os.path.exists(c):
-            return FileResponse(c, media_type="video/mp4")
     return JSONResponse(status_code=404, content={"message": "Rendered video not found"})
 
 # ----------------- AI Reel Editing Knowledge Base & Planner ----------------- #

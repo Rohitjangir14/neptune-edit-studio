@@ -493,6 +493,8 @@ document.addEventListener('DOMContentLoaded', () => {
   // -------------------------------------------------------------
   // 1. Initial Load & Project Synchronization
   // -------------------------------------------------------------
+  let loadedBaseSource = '';
+
   async function initProject(discardLocal = false) {
     const loadGeneration = localEditGeneration;
     try {
@@ -555,6 +557,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function syncUIFromState() {
     if (!projectState) return;
+    const source = projectState.video?.source_file || '';
+    if (source !== loadedBaseSource) {
+      loadedBaseSource = source;
+      if (source) {
+        videoPlayer.src = '/video/base?t=' + Date.now();
+      } else {
+        videoPlayer.removeAttribute('src');
+      }
+      videoPlayer.load();
+    }
     window.NeptuneTimelinePreview?.fitStudioCanvas(videoPlayer, projectState);
     if (timelinePreview?.projectRevision !== projectState.revision) {
       const time = canonicalInitialOutputTime(timelinePreview?.outputTime() || 0);
@@ -650,8 +662,8 @@ document.addEventListener('DOMContentLoaded', () => {
     // Heading
     const hdg = projectState.heading || {};
     if (headingToggle) headingToggle.checked = hdg.enabled !== false;
-    if (headingTitleInput) headingTitleInput.value = hdg.title || 'Atmakaraka Series';
-    if (headingSubtitleInput) headingSubtitleInput.value = hdg.subtitle || 'EPISODE 2 - VENUS';
+    if (headingTitleInput) headingTitleInput.value = hdg.title || '';
+    if (headingSubtitleInput) headingSubtitleInput.value = hdg.subtitle || '';
 
     renderTranscriptList();
     renderOverlaysList();
@@ -1313,8 +1325,8 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function drawHeadingBanner(headingCfg) {
-    const topText = headingCfg.title || "Atmakaraka Series";
-    const subText = headingCfg.subtitle || "EPISODE 2 - VENUS";
+    const topText = headingCfg.title || "";
+    const subText = headingCfg.subtitle || "";
     const pillY = headingCfg.top_offset || 120;
     const key = `${topText}|${subText}|${pillY}|${overlayCanvas.width}`;
 

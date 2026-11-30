@@ -157,13 +157,13 @@ def sanitize_state(state: dict) -> dict:
     if "video" not in clean or not isinstance(clean["video"], dict):
         clean["video"] = {}
     v = clean["video"]
-    v["source_file"] = str(v.get("source_file") or "uploads/0830(1)_with_heading.mp4")
+    v["source_file"] = str(v.get("source_file") or "")
     if "original_name" in v and v["original_name"] is not None:
         v["original_name"] = str(v["original_name"])
     v["width"] = _safe_int(v.get("width"), 1080)
     v["height"] = _safe_int(v.get("height"), 1920)
     v["fps"] = _safe_float(v.get("fps"), 30.0)
-    v["duration"] = max(0.1, _safe_float(v.get("duration"), 109.33))
+    v["duration"] = max(0.0, _safe_float(v.get("duration"), 0.0))
     
     # 2. Heading
     if "heading" not in clean or not isinstance(clean["heading"], dict):
@@ -183,7 +183,7 @@ def sanitize_state(state: dict) -> dict:
         clean["audio"] = {}
     a = clean["audio"]
     a["voice_volume"] = max(0.0, min(2.0, _safe_float(a.get("voice_volume"), 1.0)))
-    a["bgm_file"] = str(a.get("bgm_file") or "background music/leberch-background-581369.mp3")
+    a["bgm_file"] = str(a.get("bgm_file") or "")
     a["bgm_volume"] = max(0.0, min(2.0, _safe_float(a.get("bgm_volume"), 0.45)))
     a["bgm_loop"] = bool(a.get("bgm_loop", True))
     a["fade_in"] = max(0.0, _safe_float(a.get("fade_in"), 0.5))
@@ -370,167 +370,29 @@ class ProjectManager:
             self.recovery_candidate = getattr(exc, 'recovery_candidate', None)
 
     def get_default_state(self):
-        """Construct initial state based on current workspace assets."""
-        # Load transcript if available
-        subtitles = []
-        if os.path.exists("temp_0830_transcription.json"):
-            try:
-                with open("temp_0830_transcription.json", "r", encoding="utf-8") as f:
-                    data = json.load(f)
-                    words = data.get("words", [])
-                    # Group into phrases of 3-4 words for editable subtitle blocks
-                    chunk_size = 3
-                    for i in range(0, len(words), chunk_size):
-                        chunk = words[i:i+chunk_size]
-                        if not chunk:
-                            continue
-                        subtitles.append({
-                            "id": f"sub_{i//chunk_size}",
-                            "start": chunk[0]["start"],
-                            "end": chunk[-1]["end"],
-                            "text": " ".join([w["word"] for w in chunk]),
-                            "words": chunk,
-                            "style": {
-                                "bold": False,
-                                "italic": True if (chunk[0]["start"] >= 77.0 and chunk[-1]["end"] <= 85.0) else False,
-                                "underline": False,
-                                "font_family": "Georgia",
-                                "font_size": 95,
-                                "text_color": "#FFFFFF",
-                                "highlight_color": "#EB0F6E",
-                                "active_badge": False,
-                                "position_y": 1050,
-                                "align": "center"
-                            }
-                        })
-            except Exception as e:
-                print(f"Error loading transcript: {e}")
-
-        # If no transcript found, provide standard fallback
-        if not subtitles:
-            subtitles = [
-                {
-                    "id": "sub_pink_1",
-                    "start": 77.00,
-                    "end": 78.40,
-                    "text": "Content feel karawa",
-                    "style": {
-                        "bold": False,
-                        "italic": True,
-                        "font_family": "Georgia",
-                        "font_size": 105,
-                        "text_color": "#FFFFFF",
-                        "position_y": 1050,
-                        "align": "center"
-                    }
-                },
-                {
-                    "id": "sub_pink_2",
-                    "start": 78.40,
-                    "end": 79.80,
-                    "text": "Sakte hai Shukra",
-                    "style": {
-                        "bold": False,
-                        "italic": True,
-                        "font_family": "Georgia",
-                        "font_size": 105,
-                        "text_color": "#FFFFFF",
-                        "position_y": 1050,
-                        "align": "center"
-                    }
-                },
-                {
-                    "id": "sub_pink_3",
-                    "start": 79.80,
-                    "end": 81.30,
-                    "text": "Aapko sirf love,",
-                    "style": {
-                        "bold": False,
-                        "italic": True,
-                        "font_family": "Georgia",
-                        "font_size": 105,
-                        "text_color": "#FFFFFF",
-                        "position_y": 1050,
-                        "align": "center"
-                    }
-                },
-                {
-                    "id": "sub_pink_4",
-                    "start": 81.30,
-                    "end": 83.10,
-                    "text": "Beauty aur pleasures",
-                    "style": {
-                        "bold": False,
-                        "italic": True,
-                        "font_family": "Georgia",
-                        "font_size": 105,
-                        "text_color": "#FFFFFF",
-                        "position_y": 1050,
-                        "align": "center"
-                    }
-                },
-                {
-                    "id": "sub_pink_5",
-                    "start": 83.10,
-                    "end": 85.00,
-                    "text": "Nahi dene aaya",
-                    "style": {
-                        "bold": False,
-                        "italic": True,
-                        "font_family": "Georgia",
-                        "font_size": 105,
-                        "text_color": "#FFFFFF",
-                        "position_y": 1050,
-                        "align": "center"
-                    }
-                }
-            ]
-
-        # Load Visual Overlays
-        overlays = [
-            {"id": "ov_0", "name": "Diplomatic Leader", "word": "diplomatic person", "start": 8.00, "end": 9.30, "file": "diplomatic_leader.jpg", "type": "image", "motion": "ken_burns"},
-            {"id": "ov_1", "name": "Artistic Painter", "word": "artistic", "start": 10.58, "end": 12.35, "file": "acc_03a_artistic_image.jpg", "type": "image", "motion": "ken_burns"},
-            {"id": "ov_2", "name": "Charming Portrait", "word": "charming", "start": 12.40, "end": 13.08, "file": "acc_03b_charming_image.jpg", "type": "image", "motion": "ken_burns"},
-            {"id": "ov_3", "name": "Romantic Wedding", "word": "romantic", "start": 13.08, "end": 14.30, "file": "acc_03c_romantic_image.jpg", "type": "image", "motion": "ken_burns"},
-            {"id": "ov_4", "name": "Refined Taste", "word": "refined", "start": 18.20, "end": 19.30, "file": "broll_04_refined_image.jpg", "type": "image", "motion": "ken_burns"},
-            {"id": "ov_5", "name": "Delicious Food", "word": "food", "start": 21.16, "end": 22.40, "file": "acc_05a_food_image.jpg", "type": "image", "motion": "ken_burns"},
-            {"id": "ov_6", "name": "Art Gallery", "word": "art", "start": 22.45, "end": 23.30, "file": "acc_05b_art_image.jpg", "type": "image", "motion": "ken_burns"},
-            {"id": "ov_7", "name": "Romantic Couple", "word": "relationships", "start": 23.35, "end": 24.40, "file": "acc_05c_relationships_image.jpg", "type": "image", "motion": "ken_burns"},
-            {"id": "ov_8", "name": "Luxury Lifestyle", "word": "lifestyle", "start": 24.50, "end": 25.80, "file": "acc_05d_lifestyle_image.jpg", "type": "image", "motion": "ken_burns"},
-            {"id": "ov_9", "name": "Keen Observers", "word": "keen observers", "start": 28.20, "end": 30.10, "file": "broll_08_keen_observers_image.jpg", "type": "image", "motion": "ken_burns"},
-            {"id": "ov_10", "name": "Patterns & Symmetry", "word": "patterns", "start": 34.80, "end": 36.20, "file": "patterns.jpg", "type": "image", "motion": "ken_burns"},
-            {"id": "ov_11", "name": "Celebration & Fame", "word": "acknowledgement", "start": 42.70, "end": 44.60, "file": "broll_14_celebration_image.jpg", "type": "image", "motion": "ken_burns"},
-            {"id": "ov_12", "name": "Luxury & Pleasures", "word": "luxury", "start": 53.48, "end": 55.00, "file": "broll_09_luxury_pleasures_image.jpg", "type": "image", "motion": "ken_burns"},
-            {"id": "ov_13", "name": "Inner Peace", "word": "inner satisfaction", "start": 60.50, "end": 62.00, "file": "broll_10_inner_peace_image.jpg", "type": "image", "motion": "ken_burns"},
-            {"id": "ov_14", "name": "Cosmic Depth", "word": "desire", "start": 62.80, "end": 64.20, "file": "broll_13_depth_universe_image.jpg", "type": "image", "motion": "ken_burns"},
-            {"id": "ov_pink", "name": "Pink Aesthetic Background", "word": "Pink Segment", "start": 77.00, "end": 85.00, "type": "solid_color", "color": "#F7ACCA", "motion": "none"},
-            {"id": "ov_18", "name": "Cosmic Depth Part 2", "word": "depth", "start": 86.50, "end": 88.00, "file": "cosmic_depth.jpg", "type": "image", "motion": "ken_burns"},
-            {"id": "ov_19", "name": "Worldly Celebration", "word": "enjoy / celebration", "start": 98.50, "end": 101.50, "file": "worldly_celebration.jpg", "type": "image", "motion": "ken_burns"},
-            {"id": "ov_20", "name": "Chained Slave", "word": "slave", "start": 103.50, "end": 104.80, "file": "slave.jpg", "type": "image", "motion": "ken_burns"}
-        ]
-
+        """Create an empty project ready for the first media import."""
         return {
             "version": "2.0.0",
-            "project_name": "Atmakaraka Venus Episode 2",
+            "project_name": "Untitled project",
             "last_modified": time.time(),
             "video": {
-                "source_file": "uploads/0830(1)_with_heading.mp4",
+                "source_file": "",
                 "width": 1080,
                 "height": 1920,
                 "fps": 30.0,
-                "duration": 109.33
+                "duration": 0.0
             },
             "heading": {
-                "enabled": True,
-                "title": "Atmakaraka Series",
-                "subtitle": "EPISODE 2 - VENUS",
+                "enabled": False,
+                "title": "",
+                "subtitle": "",
                 "top_offset": 120,
                 "title_color": "#B40028",
                 "pill_bg": "#FFDCE6EB"
             },
             "audio": {
                 "voice_volume": 1.0,
-                "bgm_file": "background music/leberch-background-581369.mp3",
+                "bgm_file": "",
                 "bgm_volume": 0.45,
                 "bgm_loop": True,
                 "fade_in": 0.5,
@@ -546,8 +408,8 @@ class ProjectManager:
                 "position_y": 1050,
                 "align": "center"
             },
-            "subtitles": subtitles,
-            "overlays": overlays
+            "subtitles": [],
+            "overlays": []
         }
 
     @staticmethod
